@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 147,
+  "revision": 148,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -7131,7 +7131,7 @@
         "R37": "A generated receipt is scanned with credentials treated as blocking but identity/path patterns as report-only, the baseline holds only non-receipt findings, and the scan exits 0 on the clean tree while a NEW tracked credential still fails it",
         "R38": "The audit document and the test-runtime helper no longer emit literal absolute paths, so regenerated receipts stay clean"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -7381,9 +7381,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:34:10.150344+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:34:22.705982+00:00"
         }
       ],
-      "revision": 10,
+      "revision": 11,
       "created_at": "2026-11-29T11:33:46.164276+00:00",
       "artifact_versions": {
         "spec": [
@@ -7479,7 +7485,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:34:10.150351+00:00",
+      "transitioned_at": "2026-11-29T11:34:22.705992+00:00",
       "claim_history": [
         {
           "claim_id": "9f15a4ca846e496fb287c5bce4fd5cb8",
@@ -7489,7 +7495,12 @@
           "expires_at": "2026-11-29T11:49:09.903956+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-013.md",
+        "document_sha256": "2f5ae26adffe1d7191f5e87ccb54f25892261d3bfa607c253751327dcec1925f",
+        "dispositions_sha256": "3293aeb29030d6fe054d8861f01958741c96a5e418cf66315283481805b6e39d"
+      }
     }
   }
 }
