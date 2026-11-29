@@ -1,0 +1,13 @@
+{
+  "action": "plugin_manager.install_bundle",
+  "target": "git+https://github.com/sh-axiom/dsh-agy-subagent.git#41c7a11fccd85df0c10adb6be4b780bfb893e354",
+  "target_source": "the full pin read from the SERVED index.json (raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json)",
+  "application": "applied",
+  "bundle": "dsh-agy-subagent",
+  "version": "0.1.3",
+  "changed": true,
+  "warnings": [],
+  "packageResult": {"exitCode": 0, "summary": "pnpm v10.33.3, resolved 122, added 1, done in 20.3s"},
+  "observed_at": "2026-11-29T19:28:00+08:00",
+  "also_learned": "pnpm refuses a short sha ('Could not resolve 41c7a11 to a commit'); the market index therefore pins the full 40-hex commit, which is exactly what marketInstallTarget produces."
+}
