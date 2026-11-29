@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 104,
+  "revision": 107,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -4651,7 +4651,7 @@
         "R23": "An actual quota-exhausted run through the provider surfaces stopReason error with the CLI's reset hint in the bounded diagnostic, and that observation is recorded",
         "R24": "The served format-1 index resolves to a commit that exists (the pin matches a reachable commit) and the deferred live run is recorded with the reset window"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -4677,7 +4677,7 @@
           "result": "pass",
           "command": "python3 -c \"import json,pathlib,urllib.request;e=json.loads(pathlib.Path('evidence/INT-007/quota-surface.json').read_text());assert e['stopReason']=='error', 'stop reason';assert 'Individual quota reached' in e['diagnostic'] and 'Resets in' in e['diagnostic'], 'diagnostic';rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];assert any(r.get('task','').startswith('live-quota-surface') for r in rows), 'log row';d=pathlib.Path('delivery/INT-007.md').read_text(); assert 'R23' in d and 'R24' in d, 'delivery';m=json.loads(pathlib.Path('task7.json').read_text()); assert m['intent']['id']=='INT-007', 'manifest';print('live quota surface recorded; rows:', len(rows))\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T11:04:40.426707+00:00",
+          "recorded_at": "2026-11-29T11:05:28.228943+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -4732,10 +4732,18 @@
                 "declared.runtime": "python3-stdlib"
               }
             },
-            "checked_at": "2026-11-29T11:04:40.426717+00:00",
-            "revalidated_at": "2026-11-29T11:04:40.426719+00:00",
-            "reason": "needs real execution: no current evidence"
-          }
+            "checked_at": "2026-11-29T11:05:28.228951+00:00",
+            "revalidated_at": "2026-11-29T11:05:28.228953+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T11:04:40.426717+00:00",
+              "revalidated_at": "2026-11-29T11:04:40.426719+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "2c42763a7080a1ba1c7688861d84d5e0536ccba997ec6691244ffbdf9642d4a6"
+            }
+          ]
         },
         "R24": {
           "path": "evidence/INT-007/served-index-1-1.json",
@@ -4743,7 +4751,7 @@
           "result": "pass",
           "command": "python3 -c \"import json,urllib.request;idx=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json', timeout=20));v=idx['plugins'][0]['versions'][0];assert v['version']=='0.1.3', 'version %s' % v['version'];c=v['source']['commit'];urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/%s/package.json' % c, timeout=20);print('served index pins reachable commit', c[:7])\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T11:04:40.426964+00:00",
+          "recorded_at": "2026-11-29T11:05:28.229235+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -4794,10 +4802,18 @@
                 "declared.runtime": "python3-stdlib"
               }
             },
-            "checked_at": "2026-11-29T11:04:40.426969+00:00",
-            "revalidated_at": "2026-11-29T11:04:40.426970+00:00",
-            "reason": "needs real execution: no current evidence"
-          }
+            "checked_at": "2026-11-29T11:05:28.229239+00:00",
+            "revalidated_at": "2026-11-29T11:05:28.229241+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T11:04:40.426969+00:00",
+              "revalidated_at": "2026-11-29T11:04:40.426970+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "2855952aaa4e227ef3fe8ac9d2523e9636e6ce6785d04eb6c3a66d931242aa5a"
+            }
+          ]
         }
       },
       "feedback": [
@@ -4825,9 +4841,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:04:40.427870+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:05:28.407601+00:00"
         }
       ],
-      "revision": 12,
+      "revision": 16,
       "created_at": "2026-11-29T11:03:56.751958+00:00",
       "artifact_versions": {
         "spec": [
@@ -4879,6 +4901,14 @@
           "pid": 333308,
           "acquired_at": "2026-11-29T11:04:37.958671+00:00",
           "expires_at": "2026-11-29T11:19:37.958671+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "2c44cd1432c943db8c49b5c8d8c0e03d",
+          "owner": "dsh-agent (lead)",
+          "pid": 336467,
+          "acquired_at": "2026-11-29T11:05:28.168954+00:00",
+          "expires_at": "2026-11-29T11:20:28.168954+00:00",
           "outcome": "completed"
         }
       ],
@@ -4971,7 +5001,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:04:40.427874+00:00"
+      "transitioned_at": "2026-11-29T11:05:28.407616+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-007.md",
+        "document_sha256": "9d536eaf3e2d9a9138fdf07bf81b0313e1975028de641321c3ea396c0a9aaa0e",
+        "dispositions_sha256": "0ef8a1c9d1500e7a72a703edd7cddd313edfe2028a9ca4a31ea8b2988b8db32d"
+      }
     }
   }
 }
