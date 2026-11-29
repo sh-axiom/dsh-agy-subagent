@@ -56,4 +56,4 @@ mkdirSync(join(target, 'node_modules', '@deepseek-ai'), { recursive: true });
 for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'schemastery']) {
   symlinkSync(join(runtimeRoot, name), join(target, 'node_modules', '@deepseek-ai', name));
 }
-console.log(`prepared ${target}`);
+console.log(`prepared ${target.replace(repo + '/', '')}`);

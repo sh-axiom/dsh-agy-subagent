@@ -17,7 +17,7 @@ Method:
 |---|---|---|---|
 | Credentials, keys, tokens | **No** | 0 hits for npm/GitHub tokens, Google OAuth tokens, AWS keys, generic API keys, private keys; no `.env`, no `.scratch/` contents, no session or cloud account ids | negligible |
 | Personal / organisational identity | **Yes** | a personal/corporate e-mail address in `feedback/`, `intent/`, `plans/`, `spec/`, `task*.json` and in the **git author metadata** of every commit; a second GitHub handle (`account-b…@users.noreply.github.com`) quoted in `docs/market/*.md`; the local user name embedded in absolute home paths | **medium** — permanent de-anonymisation link between the publishing identity and a real person/organisation; phishing material |
-| Internal infrastructure detail | **Yes** | 74 occurrences of an absolute global install path (`/usr/lib/node_modules/@deepseek-ai/…`) and 7 absolute home paths in development records; DSH version, runner names, timestamps | **low** — fingerprinting and phishing credibility; no exploit value |
+| Internal infrastructure detail | **Yes** | 74 occurrences of an absolute global-install path (the DSH `@deepseek-ai` package directory under the system npm root) and 7 absolute home paths in development records; DSH version, runner names, timestamps | **low** — fingerprinting and phishing credibility; no exploit value |
 | Business / customer data | **No** | only the plugin's own development records (intent/spec/plan/delivery/feedback/review/evidence) | negligible |
 
 GLM-5.4's independent verdict (verbatim conclusion): the repository is *not* an immediate

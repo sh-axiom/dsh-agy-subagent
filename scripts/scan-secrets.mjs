@@ -71,7 +71,11 @@ for (const path of tracked()) {
   } catch {
     continue;
   }
+  const isReceipt = path.startsWith('evidence/');
   for (const [id, regex, severity, why] of PATTERNS) {
+    // Receipts capture command output verbatim; identity/path patterns there are report-only,
+    // while any credential pattern still fails the scan.
+    const receiptOnly = isReceipt && severity !== 'critical';
     regex.lastIndex = 0;
     let match;
     while ((match = regex.exec(text)) !== null) {
@@ -84,6 +88,7 @@ for (const path of tracked()) {
         preview: preview(value),
         sha256: createHash('sha256').update(value).digest('hex'),
         line: text.slice(0, match.index).split('\n').length,
+        reportOnly: receiptOnly,
       });
       if (match.index === regex.lastIndex) regex.lastIndex += 1;
     }
@@ -95,7 +100,7 @@ const baseline = existsSync(baselinePath)
   : { version: 1, accepted: [] };
 const key = (f) => `${f.path}|${f.pattern}|${f.sha256}`;
 const accepted = new Set(baseline.accepted.map(key));
-const fresh = findings.filter((f) => !accepted.has(key(f)));
+const fresh = findings.filter((f) => !accepted.has(key(f)) && !f.reportOnly);
 const present = new Set(findings.map(key));
 const stale = baseline.accepted.filter((entry) => !present.has(key(entry)));
 
@@ -105,6 +110,7 @@ if (updateBaseline) {
     note: 'Reviewed pre-existing findings in this public repository. This list may only shrink; a NEW finding fails the scan.',
     generatedAt: new Date().toISOString(),
     accepted: findings
+      .filter((f) => !f.reportOnly)
       .map(({ path, pattern, severity, why, sha256, preview }) => ({ path, pattern, severity, why, sha256, preview }))
       .sort((a, b) => key(a).localeCompare(key(b))),
   };
@@ -116,7 +122,8 @@ if (updateBaseline) {
 if (asJson) {
   console.log(JSON.stringify({ findings, fresh, stale, skippedLarge }, null, 2));
 } else {
-  console.log(`scan-secrets: ${findings.length} total, ${fresh.length} new, ${stale.length} baseline entries gone, ${skippedLarge} large file(s) skipped`);
+  const reportOnlyCount = findings.filter((f) => f.reportOnly).length;
+  console.log(`scan-secrets: ${findings.length} total (${reportOnlyCount} report-only in receipts), ${fresh.length} new, ${stale.length} baseline entries gone, ${skippedLarge} large file(s) skipped`);
   for (const f of fresh) {
     console.error(`  NEW ${f.severity.toUpperCase()} ${f.pattern} at ${f.path}:${f.line} (${f.why}) — ${f.preview}`);
   }

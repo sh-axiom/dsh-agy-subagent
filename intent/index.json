@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 143,
+  "revision": 147,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -7119,6 +7119,377 @@
         "dispositions_sha256": "28ce1aed296de50e90873b3c7d7859f750f5e24e4689ede2005f49886a1eaf15"
       },
       "sealed_git_revision": "53bee695b045fd68395634c2e58d94e2e3b37841"
+    },
+    "INT-013": {
+      "id": "INT-013",
+      "title": "Tighten the security scan after the audit commit",
+      "request": "审核自身的提交引入了两条新告警（文档里的示例绝对路径、receipt 里的命令输出路径）与一处 receipt 噪音；收紧扫描与基线，让 gate 可长期使用",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R37": "A generated receipt is scanned with credentials treated as blocking but identity/path patterns as report-only, the baseline holds only non-receipt findings, and the scan exits 0 on the clean tree while a NEW tracked credential still fails it",
+        "R38": "The audit document and the test-runtime helper no longer emit literal absolute paths, so regenerated receipts stay clean"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-013/intent.md",
+        "spec": "spec/INT-013.md",
+        "plan": "plans/INT-013.md",
+        "delivery": "delivery/INT-013.md",
+        "feedback": "feedback/INT-013.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-013.md",
+        "plan": "plans/INT-013.md",
+        "delivery": "delivery/INT-013.md",
+        "feedback": "feedback/INT-013.md",
+        "intent": "intent/INT-013/intent.md",
+        "evidence": "evidence/INT-013/verification.json"
+      },
+      "evidence": {
+        "R37": {
+          "path": "evidence/INT-013/scan-and-tests-1-1.json",
+          "proof_sha256": "936f6751f3d19b4443bc540fa77cb800de4eab8afae32a88b0a25aa0fc9f021f",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:34:10.148234+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "936f6751f3d19b4443bc540fa77cb800de4eab8afae32a88b0a25aa0fc9f021f",
+            "started_at": "2026-11-29T11:34:09.939177+00:00",
+            "finished_at": "2026-11-29T11:34:10.042831+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+              "requirements": [
+                "R37",
+                "R38"
+              ],
+              "subjects": [
+                ".security-baseline.json",
+                "delivery/INT-013.md",
+                "docs/security/public-repo-audit.md",
+                "feedback/INT-013.md",
+                "index.json",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/scan-secrets.mjs",
+                "task13.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-013.md",
+              "declared_environment": {
+                "agy": "not contacted",
+                "network": "none",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+              "requirements": {
+                "R37": "A generated receipt is scanned with credentials treated as blocking but identity/path patterns as report-only, the baseline holds only non-receipt findings, and the scan exits 0 on the clean tree while a NEW tracked credential still fails it",
+                "R38": "The audit document and the test-runtime helper no longer emit literal absolute paths, so regenerated receipts stay clean"
+              },
+              "acceptance_sha256": "dc467b7d43822b793fb01289c05e4d43ad317c8128de958bd8d71d2a56698846",
+              "spec": "spec/INT-013.md",
+              "spec_sha256": "44ea62663382325e1fd8922dde31883b727ece7288e128405d8fac7ad1c7d935",
+              "subjects": {
+                ".security-baseline.json": "e5812fa3bf67480190bb3a080139fde35dae60fad8c89a002fe7b6db074bc285",
+                "delivery/INT-013.md": "cc7e91f9d5fd289c973035bdaca0ccff03aba23001b9ccb9d4ebdadca25dcf32",
+                "docs/security/public-repo-audit.md": "69d75fc5e5273e6a0d949312a209600399efbc6bb6c10c44aae0560f35f1b2a9",
+                "feedback/INT-013.md": "2f5ae26adffe1d7191f5e87ccb54f25892261d3bfa607c253751327dcec1925f",
+                "index.json": "c667db9fb7cc769fa396c989bf8c07c6a66e2de8593a68e2066a487c0b9d7c1b",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "task13.json": "ffc8cbc9331021936ab7f883bb641571d8154770bcc1d7731632c85ae0379db0",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted",
+                "declared.network": "none",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:34:10.148247+00:00",
+            "revalidated_at": "2026-11-29T11:34:10.148248+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R38": {
+          "path": "evidence/INT-013/scan-and-tests-1-1.json",
+          "proof_sha256": "936f6751f3d19b4443bc540fa77cb800de4eab8afae32a88b0a25aa0fc9f021f",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:34:10.148234+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "936f6751f3d19b4443bc540fa77cb800de4eab8afae32a88b0a25aa0fc9f021f",
+            "started_at": "2026-11-29T11:34:09.939177+00:00",
+            "finished_at": "2026-11-29T11:34:10.042831+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+              "requirements": [
+                "R37",
+                "R38"
+              ],
+              "subjects": [
+                ".security-baseline.json",
+                "delivery/INT-013.md",
+                "docs/security/public-repo-audit.md",
+                "feedback/INT-013.md",
+                "index.json",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/scan-secrets.mjs",
+                "task13.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-013.md",
+              "declared_environment": {
+                "agy": "not contacted",
+                "network": "none",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+              "requirements": {
+                "R37": "A generated receipt is scanned with credentials treated as blocking but identity/path patterns as report-only, the baseline holds only non-receipt findings, and the scan exits 0 on the clean tree while a NEW tracked credential still fails it",
+                "R38": "The audit document and the test-runtime helper no longer emit literal absolute paths, so regenerated receipts stay clean"
+              },
+              "acceptance_sha256": "dc467b7d43822b793fb01289c05e4d43ad317c8128de958bd8d71d2a56698846",
+              "spec": "spec/INT-013.md",
+              "spec_sha256": "44ea62663382325e1fd8922dde31883b727ece7288e128405d8fac7ad1c7d935",
+              "subjects": {
+                ".security-baseline.json": "e5812fa3bf67480190bb3a080139fde35dae60fad8c89a002fe7b6db074bc285",
+                "delivery/INT-013.md": "cc7e91f9d5fd289c973035bdaca0ccff03aba23001b9ccb9d4ebdadca25dcf32",
+                "docs/security/public-repo-audit.md": "69d75fc5e5273e6a0d949312a209600399efbc6bb6c10c44aae0560f35f1b2a9",
+                "feedback/INT-013.md": "2f5ae26adffe1d7191f5e87ccb54f25892261d3bfa607c253751327dcec1925f",
+                "index.json": "c667db9fb7cc769fa396c989bf8c07c6a66e2de8593a68e2066a487c0b9d7c1b",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "task13.json": "ffc8cbc9331021936ab7f883bb641571d8154770bcc1d7731632c85ae0379db0",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted",
+                "declared.network": "none",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:34:10.148247+00:00",
+            "revalidated_at": "2026-11-29T11:34:10.148248+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F54",
+          "text": "the audit introduced its own two scan findings; fixed",
+          "disposition": "resolved",
+          "evidence": "scripts/scan-secrets.mjs",
+          "evidence_sha256": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+          "recorded_at": "2026-11-29T11:34:10.148314+00:00"
+        },
+        {
+          "id": "F55",
+          "text": "receipts are report-only for identity patterns; credentials still block",
+          "disposition": "resolved",
+          "evidence": "scripts/scan-secrets.mjs",
+          "evidence_sha256": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+          "recorded_at": "2026-11-29T11:34:10.148349+00:00"
+        },
+        {
+          "id": "F56",
+          "text": "baseline shrank 93->59 by removing machine-receipt entries",
+          "disposition": "resolved",
+          "evidence": ".security-baseline.json",
+          "evidence_sha256": "e5812fa3bf67480190bb3a080139fde35dae60fad8c89a002fe7b6db074bc285",
+          "recorded_at": "2026-11-29T11:34:10.148384+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T11:34:10.150344+00:00"
+        }
+      ],
+      "revision": 10,
+      "created_at": "2026-11-29T11:33:46.164276+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-013.md",
+            "sha256": "44ea62663382325e1fd8922dde31883b727ece7288e128405d8fac7ad1c7d935",
+            "attached_at": "2026-11-29T11:34:09.904206+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-013.md",
+            "sha256": "1ff8171416229efaac2812a0139b1e856639f08ec5b0d0dbcab0efb007cc1c5e",
+            "attached_at": "2026-11-29T11:34:09.904380+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-013.md",
+            "sha256": "cc7e91f9d5fd289c973035bdaca0ccff03aba23001b9ccb9d4ebdadca25dcf32",
+            "attached_at": "2026-11-29T11:34:09.904575+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-013.md",
+            "sha256": "2f5ae26adffe1d7191f5e87ccb54f25892261d3bfa607c253751327dcec1925f",
+            "attached_at": "2026-11-29T11:34:09.904805+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "8c65406a3ad4428d8cebedbe7fd93746",
+          "intent_id": "INT-013",
+          "proof_name": "scan-and-tests",
+          "kind": "code",
+          "requirements": [
+            "R37",
+            "R38"
+          ],
+          "path": "evidence/INT-013/scan-and-tests-1-1.json",
+          "proof_sha256": "936f6751f3d19b4443bc540fa77cb800de4eab8afae32a88b0a25aa0fc9f021f",
+          "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+          "contract_sha256": "d17e8afc11deab89b8ddc8b6f1dd32f94575ffe4174ce403ebcf17394c0fc814",
+          "contract": {
+            "command": "node scripts/scan-secrets.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+            "requirements": [
+              "R37",
+              "R38"
+            ],
+            "subjects": [
+              ".security-baseline.json",
+              "delivery/INT-013.md",
+              "docs/security/public-repo-audit.md",
+              "feedback/INT-013.md",
+              "index.json",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "package.json",
+              "scripts/prepare-test-runtime.mjs",
+              "scripts/scan-secrets.mjs",
+              "task13.json",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-013.md",
+            "declared_environment": {
+              "agy": "not contacted",
+              "network": "none",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:34:09.939177+00:00",
+          "finished_at": "2026-11-29T11:34:10.042831+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:34:10.135767+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-013/scan-and-tests-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:34:10.148262+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T11:34:10.150351+00:00",
+      "claim_history": [
+        {
+          "claim_id": "9f15a4ca846e496fb287c5bce4fd5cb8",
+          "owner": "dsh-agent (lead)",
+          "pid": 395704,
+          "acquired_at": "2026-11-29T11:34:09.903956+00:00",
+          "expires_at": "2026-11-29T11:49:09.903956+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }
