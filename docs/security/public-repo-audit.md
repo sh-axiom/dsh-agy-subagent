@@ -56,6 +56,19 @@ Result: `node scripts/scan-secrets.mjs` reports **0 findings with an empty basel
   findings, values hashed and shape-masked) so **no new** secret/PII can be committed; CI runs it.
 - Added `SECURITY.md` with the delegation posture and this residual-exposure note.
 
+## Repository recreated (2026-11-29, after the rewrite)
+
+The maintainer then deleted the repository and a fresh public repository with the same name was
+created from the sanitized history. Verification of the result:
+
+- the four pre-rewrite objects probed by SHA now return **404** on `raw.githubusercontent.com`,
+  and the commits API answers `No commit found for SHA` — the orphaned objects are gone with the
+  deleted repository, not merely unreachable;
+- all four advertised pins (0.1.0-0.1.3) resolve to **200** in the new repository, and the served
+  `index.json` lists them with this repository as author/homepage;
+- because the commit graph was pushed unchanged, the recorded delivery seals and the index pins
+  stayed valid — no re-pinning was needed.
+
 ## Residual exposure
 
 None in the repository itself: content and commit metadata are clean and the scan baseline is

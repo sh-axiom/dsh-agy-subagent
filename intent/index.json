@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 17,
+  "revision": 22,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -1921,6 +1921,403 @@
         "dispositions_sha256": "75b89842de7a8b575290cf44a90c05d2e661f521c73894b6f531c336fccc584c"
       },
       "sealed_git_revision": "b7e958ba42b8a52f9ccff267dee1730bb7250d88"
+    },
+    "INT-101": {
+      "id": "INT-101",
+      "title": "Recreate the public repository from sanitized history",
+      "request": "用户选择删库重建：删除旧公开仓库并从已清理的历史重建同名公开仓库，验证旧对象不再可达、发布 pin 与索引继续有效",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R103": "The recreated repository serves the sanitized history, all four advertised pins resolve to it, and the served index names this repository",
+        "R104": "Pre-rewrite commit objects are no longer retrievable by SHA through the public raw or API endpoints, and the sanitization section of the public audit reflects the deletion and recreation"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-101/intent.md",
+        "spec": "spec/INT-101.md",
+        "plan": "plans/INT-101.md",
+        "delivery": "delivery/INT-101.md",
+        "feedback": "feedback/INT-101.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-101.md",
+        "plan": "plans/INT-101.md",
+        "delivery": "delivery/INT-101.md",
+        "feedback": "feedback/INT-101.md",
+        "intent": "intent/INT-101/intent.md",
+        "evidence": "evidence/INT-101/verification.json"
+      },
+      "evidence": {
+        "R103": {
+          "path": "evidence/INT-101/recreated-and-green-1-1.json",
+          "proof_sha256": "2b95fe1c4b8c907a6aeb58e2435b7051ac4cb0ac30be2a57dd32e4e13256ff80",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T12:25:53.059289+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "2b95fe1c4b8c907a6aeb58e2435b7051ac4cb0ac30be2a57dd32e4e13256ff80",
+            "started_at": "2026-11-29T12:25:52.974106+00:00",
+            "finished_at": "2026-11-29T12:25:53.049458+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+              "requirements": [
+                "R103",
+                "R104"
+              ],
+              "subjects": [
+                "SECURITY.md",
+                "delivery/INT-101.md",
+                "docs/security/public-repo-audit.md",
+                "feedback/INT-101.md",
+                "index.json",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task101.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-101.md",
+              "declared_environment": {
+                "agy": "not contacted",
+                "network": "publish-check reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+              "requirements": {
+                "R103": "The recreated repository serves the sanitized history, all four advertised pins resolve to it, and the served index names this repository",
+                "R104": "Pre-rewrite commit objects are no longer retrievable by SHA through the public raw or API endpoints, and the sanitization section of the public audit reflects the deletion and recreation"
+              },
+              "acceptance_sha256": "df9a2c5ce1821e442df5bdc3ed36e468962b2ebbb543f91d978b231fd32e611f",
+              "spec": "spec/INT-101.md",
+              "spec_sha256": "8d32e40cecd4adbde5a397e9ea67a75509df39e517a035ab263b2165cbb893c0",
+              "subjects": {
+                "SECURITY.md": "f87a51c623db4d2f33ca075885ab52844ea43c180d7bb8c0f1185eda931c6595",
+                "delivery/INT-101.md": "68ce24bd36f51ead8e2000d8420afd2a968c84a684e6e754401613afada8dca4",
+                "docs/security/public-repo-audit.md": "b64ce78003555644cbef6b72bdae0f36862c12376f82ead6a4d4cf6f4475bcef",
+                "feedback/INT-101.md": "2ef4333b56125dfb8bf028343bfb1de4f5ee6e0d42c0c1836f24689e031f03ad",
+                "index.json": "9ce9168c1a20e720a5f5fe2946a243a6e5f7f4641e0a531761431a8bdb1b83ff",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0b66268c06b1561d46ea7606e8fab12b923af843055b2aafa815b619d8e357c0",
+                "task101.json": "07b8566a81eb19c1f6727fd224a1b58cee3f6586855b54bbfdf71e89a2367f42",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted",
+                "declared.network": "publish-check reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T12:25:53.059300+00:00",
+            "revalidated_at": "2026-11-29T12:25:53.059302+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R104": {
+          "path": "evidence/INT-101/recreated-and-green-1-1.json",
+          "proof_sha256": "2b95fe1c4b8c907a6aeb58e2435b7051ac4cb0ac30be2a57dd32e4e13256ff80",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T12:25:53.059289+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "2b95fe1c4b8c907a6aeb58e2435b7051ac4cb0ac30be2a57dd32e4e13256ff80",
+            "started_at": "2026-11-29T12:25:52.974106+00:00",
+            "finished_at": "2026-11-29T12:25:53.049458+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+              "requirements": [
+                "R103",
+                "R104"
+              ],
+              "subjects": [
+                "SECURITY.md",
+                "delivery/INT-101.md",
+                "docs/security/public-repo-audit.md",
+                "feedback/INT-101.md",
+                "index.json",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task101.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-101.md",
+              "declared_environment": {
+                "agy": "not contacted",
+                "network": "publish-check reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+              "requirements": {
+                "R103": "The recreated repository serves the sanitized history, all four advertised pins resolve to it, and the served index names this repository",
+                "R104": "Pre-rewrite commit objects are no longer retrievable by SHA through the public raw or API endpoints, and the sanitization section of the public audit reflects the deletion and recreation"
+              },
+              "acceptance_sha256": "df9a2c5ce1821e442df5bdc3ed36e468962b2ebbb543f91d978b231fd32e611f",
+              "spec": "spec/INT-101.md",
+              "spec_sha256": "8d32e40cecd4adbde5a397e9ea67a75509df39e517a035ab263b2165cbb893c0",
+              "subjects": {
+                "SECURITY.md": "f87a51c623db4d2f33ca075885ab52844ea43c180d7bb8c0f1185eda931c6595",
+                "delivery/INT-101.md": "68ce24bd36f51ead8e2000d8420afd2a968c84a684e6e754401613afada8dca4",
+                "docs/security/public-repo-audit.md": "b64ce78003555644cbef6b72bdae0f36862c12376f82ead6a4d4cf6f4475bcef",
+                "feedback/INT-101.md": "2ef4333b56125dfb8bf028343bfb1de4f5ee6e0d42c0c1836f24689e031f03ad",
+                "index.json": "9ce9168c1a20e720a5f5fe2946a243a6e5f7f4641e0a531761431a8bdb1b83ff",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0b66268c06b1561d46ea7606e8fab12b923af843055b2aafa815b619d8e357c0",
+                "task101.json": "07b8566a81eb19c1f6727fd224a1b58cee3f6586855b54bbfdf71e89a2367f42",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted",
+                "declared.network": "publish-check reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T12:25:53.059300+00:00",
+            "revalidated_at": "2026-11-29T12:25:53.059302+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F104",
+          "text": "deletion removed the suspended objects (404 by SHA)",
+          "disposition": "resolved",
+          "evidence": "docs/security/public-repo-audit.md",
+          "evidence_sha256": "b64ce78003555644cbef6b72bdae0f36862c12376f82ead6a4d4cf6f4475bcef",
+          "recorded_at": "2026-11-29T12:25:53.059375+00:00"
+        },
+        {
+          "id": "F105",
+          "text": "recreation kept index pins and delivery seals valid",
+          "disposition": "resolved",
+          "evidence": "delivery/INT-101.md",
+          "evidence_sha256": "68ce24bd36f51ead8e2000d8420afd2a968c84a684e6e754401613afada8dca4",
+          "recorded_at": "2026-11-29T12:25:53.059414+00:00"
+        },
+        {
+          "id": "F106",
+          "text": "live Harness process holds a stale module path (plugin inactive there)",
+          "disposition": "deferred",
+          "reason": "needs a Harness Host restart, which would interrupt the session",
+          "owner": "user",
+          "recorded_at": "2026-11-29T12:25:53.059418+00:00"
+        },
+        {
+          "id": "F107",
+          "text": "copies taken while public are unrecoverable",
+          "disposition": "deferred",
+          "reason": "outside technical control",
+          "owner": "user",
+          "recorded_at": "2026-11-29T12:25:53.059420+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T12:25:53.061632+00:00"
+        }
+      ],
+      "revision": 14,
+      "created_at": "2026-11-29T12:25:23.495122+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-101.md",
+            "sha256": "8d32e40cecd4adbde5a397e9ea67a75509df39e517a035ab263b2165cbb893c0",
+            "attached_at": "2026-11-29T12:25:48.828408+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-101.md",
+            "sha256": "5a0d6658699fa437e88be935b52f1d1bd1c83ebc331f4ab720bec1d3e5fbbc64",
+            "attached_at": "2026-11-29T12:25:48.828619+00:00"
+          },
+          {
+            "path": "plans/INT-101.md",
+            "sha256": "9403406e3af9285d6f7d6012d6d6316907ea6e5f91808ede4484e23c71ebc2d7",
+            "attached_at": "2026-11-29T12:25:52.930865+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-101.md",
+            "sha256": "68ce24bd36f51ead8e2000d8420afd2a968c84a684e6e754401613afada8dca4",
+            "attached_at": "2026-11-29T12:25:48.828858+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-101.md",
+            "sha256": "2ef4333b56125dfb8bf028343bfb1de4f5ee6e0d42c0c1836f24689e031f03ad",
+            "attached_at": "2026-11-29T12:25:48.829120+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "69904f360702479ab03e425118f12880",
+          "owner": "dsh-agent (lead)",
+          "pid": 483330,
+          "acquired_at": "2026-11-29T12:25:48.828187+00:00",
+          "expires_at": "2026-11-29T12:40:48.828187+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "addbbe376dfd4c5ea95a2e622dd8e1ac",
+          "owner": "dsh-agent (lead)",
+          "pid": 483896,
+          "acquired_at": "2026-11-29T12:25:52.930126+00:00",
+          "expires_at": "2026-11-29T12:40:52.930126+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "856f0fcc0eac4fb1b818de825dc176dc",
+          "intent_id": "INT-101",
+          "proof_name": "recreated-and-green",
+          "kind": "code",
+          "requirements": [
+            "R103",
+            "R104"
+          ],
+          "path": "evidence/INT-101/recreated-and-green-1-1.json",
+          "proof_sha256": "2b95fe1c4b8c907a6aeb58e2435b7051ac4cb0ac30be2a57dd32e4e13256ff80",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+          "contract_sha256": "73f2ddf570344edaf399d9a7d8b79518163db38959655d2fe3ca01714a53b185",
+          "contract": {
+            "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+            "requirements": [
+              "R103",
+              "R104"
+            ],
+            "subjects": [
+              "SECURITY.md",
+              "delivery/INT-101.md",
+              "docs/security/public-repo-audit.md",
+              "feedback/INT-101.md",
+              "index.json",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "package.json",
+              "scripts/prepare-test-runtime.mjs",
+              "scripts/scan-secrets.mjs",
+              "scripts/verify-publish.mjs",
+              "task101.json",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-101.md",
+            "declared_environment": {
+              "agy": "not contacted",
+              "network": "publish-check reachability only",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T12:25:52.974106+00:00",
+          "finished_at": "2026-11-29T12:25:53.049458+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T12:25:53.053605+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-101/recreated-and-green-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T12:25:53.059315+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T12:25:53.061642+00:00"
     }
   }
 }

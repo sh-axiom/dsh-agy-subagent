@@ -1,0 +1,103 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-101",
+    "title": "Recreate the public repository from sanitized history",
+    "request": "用户选择删库重建：删除旧公开仓库并从已清理的历史重建同名公开仓库，验证旧对象不再可达、发布 pin 与索引继续有效",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R103": "The recreated repository serves the sanitized history, all four advertised pins resolve to it, and the served index names this repository",
+      "R104": "Pre-rewrite commit objects are no longer retrievable by SHA through the public raw or API endpoints, and the sanitization section of the public audit reflects the deletion and recreation"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-101.md",
+    "plan": "plans/INT-101.md",
+    "delivery": "delivery/INT-101.md",
+    "feedback": "feedback/INT-101.md"
+  },
+  "proofs": [
+    {
+      "name": "recreated-and-green",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs",
+      "subjects": [
+        "docs/security/public-repo-audit.md",
+        "SECURITY.md",
+        "index.json",
+        "package.json",
+        "scripts/scan-secrets.mjs",
+        "scripts/prepare-test-runtime.mjs",
+        "scripts/verify-publish.mjs",
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "test/index.test.js",
+        "test/wiring.test.js",
+        "test/manifest.test.js",
+        "test/run.test.js",
+        "test/events.test.js",
+        "delivery/INT-101.md",
+        "feedback/INT-101.md",
+        "task101.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "not contacted",
+        "network": "publish-check reachability only"
+      },
+      "requirements": [
+        "R103",
+        "R104"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-101/",
+    "task101.json",
+    "docs/security/public-repo-audit.md",
+    "SECURITY.md",
+    "index.json",
+    "spec/INT-101.md",
+    "plans/INT-101.md",
+    "delivery/INT-101.md",
+    "feedback/INT-101.md",
+    "intent/INT-101/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F104",
+      "text": "deletion removed the suspended objects (404 by SHA)",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "docs/security/public-repo-audit.md"
+    },
+    {
+      "id": "F105",
+      "text": "recreation kept index pins and delivery seals valid",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "delivery/INT-101.md"
+    },
+    {
+      "id": "F106",
+      "text": "live Harness process holds a stale module path (plugin inactive there)",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "needs a Harness Host restart, which would interrupt the session"
+    },
+    {
+      "id": "F107",
+      "text": "copies taken while public are unrecoverable",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "outside technical control"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

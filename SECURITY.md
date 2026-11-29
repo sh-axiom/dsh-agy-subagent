@@ -36,5 +36,7 @@ runs the same scan.
 
 The public history was sanitized on 2026-11-29: identity strings and absolute local paths were
 removed from content and from commit author/committer metadata, and the secret scan now reports
-zero findings with an empty baseline. The rewrite is irreversible; pre-rewrite objects can still
-exist in clones or caches created earlier. Details: `docs/security/public-repo-audit.md`.
+zero findings with an empty baseline. The repository was then deleted and recreated from the sanitized
+history, so the orphaned objects are no longer served at all (probed by SHA: 404). Copies taken
+while it was public (clones, crawlers, event archives) cannot be recalled. Details:
+`docs/security/public-repo-audit.md`.
