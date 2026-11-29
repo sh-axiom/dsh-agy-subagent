@@ -1,0 +1,62 @@
+{
+  "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T09:58:42.009708+00:00",
+  "finished_at": "2026-11-29T09:58:42.074076+00:00",
+  "stdout": "index valid, install spec: git+https://github.com/sh-axiom/dsh-agy-subagent.git#d2e35dd538d0ce0e9ede60f14c7c7b58911eaf3f\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 1,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R7": "A public GitHub repository hosts the package and a committed format-1 index.json that the installed parseMarketIndex validates and that resolves to an installable git spec"
+  },
+  "acceptance_sha256": "772988e91d9631a8402392fb27845f0560f813f24ff4ff30a9afdecfaf56fbe5",
+  "spec": null,
+  "spec_sha256": null,
+  "subjects": {
+    "delivery/INT-002.md": "8d6238dd211eebc385cbef9c766193b162b139b192f0627bdb831054cb736ab1",
+    "index.json": "a15588605b20e24c5ea798b1a1c620094f702120a71324f2b204ff4491ee288f"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.runtime": "node>=24.9.0",
+    "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-002",
+  "scoped_contract": {
+    "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+    "requirements": [
+      "R7"
+    ],
+    "subjects": [
+      "delivery/INT-002.md",
+      "index.json"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": null,
+    "declared_environment": {
+      "runtime": "node>=24.9.0",
+      "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+    }
+  },
+  "executed_intent_revision": 8,
+  "executed_iteration_id": "IT1",
+  "executed_state": "active",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

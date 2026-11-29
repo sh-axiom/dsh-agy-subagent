@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 15,
+  "revision": 27,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -1107,6 +1107,629 @@
         "document_sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
         "dispositions_sha256": "31b9edbb88cc54e434cf17eb24a3a092e5c4c828def1c238f07962a7dc608881"
       }
+    },
+    "INT-002": {
+      "id": "INT-002",
+      "title": "Release dsh-agy-subagent through the DSH plugin channel and verify the provider end to end",
+      "request": "用户选定发布渠道（npm 公共包 + GitHub 源码仓库 + 自托管 index.json，身份 sh-axiom / sh-axiom@users.noreply.github.com）后，实际发布插件并补齐端到端验证",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-001",
+      "source": "INT-001",
+      "requirements": {
+        "R7": "A public GitHub repository hosts the package and a committed format-1 index.json that the installed parseMarketIndex validates and that resolves to an installable git spec",
+        "R8": "The plugin's public apply() export registers the agy provider against DSH's own subagent helpers and drives a real agy child to a verified side effect, recorded in the delivery report",
+        "R9": "npm publication state is explicitly recorded as released or blocked with the concrete blocker"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-002/intent.md",
+        "spec": "spec/INT-002.md",
+        "plan": "plans/INT-002.md",
+        "delivery": "delivery/INT-002.md",
+        "feedback": "feedback/INT-002.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-002.md",
+        "plan": "plans/INT-002.md",
+        "delivery": "delivery/INT-002.md",
+        "feedback": "feedback/INT-002.md",
+        "intent": "intent/INT-002/intent.md",
+        "evidence": "evidence/INT-002/verification.json"
+      },
+      "evidence": {
+        "R8": {
+          "path": "evidence/INT-002/package-tests-1-1.json",
+          "proof_sha256": "d741edc04007fc773dd372b2df453bc23e1a7c25b8f1ced5a686c02144659197",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:58:49.858852+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "d741edc04007fc773dd372b2df453bc23e1a7c25b8f1ced5a686c02144659197",
+            "started_at": "2026-11-29T09:58:26.342551+00:00",
+            "finished_at": "2026-11-29T09:58:27.001366+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R8"
+              ],
+              "subjects": [
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/provider-e2e.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-002.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R8": "The plugin's public apply() export registers the agy provider against DSH's own subagent helpers and drives a real agy child to a verified side effect, recorded in the delivery report"
+              },
+              "acceptance_sha256": "6ba4fb63b62481def31f01dc0e667a9c438b920b0bf6730f171408d0eace541d",
+              "spec": "spec/INT-002.md",
+              "spec_sha256": "264db07597b4011e498afca540d1ed03f85f2762fc33d34bee64ce723ecc9786",
+              "subjects": {
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
+                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
+                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8",
+                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
+                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T09:58:49.858861+00:00",
+            "revalidated_at": "2026-11-29T09:58:49.858864+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T09:58:42.106200+00:00",
+              "revalidated_at": "2026-11-29T09:58:42.106202+00:00",
+              "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it",
+              "dependencies_sha256": "d337645285616b50d80220f3d2cb65494a0bb5027ca455389dd7b308afc3f4db"
+            }
+          ]
+        },
+        "R7": {
+          "path": "evidence/INT-002/publication-records-1-2.json",
+          "proof_sha256": "ed6b1e1725032d1706b69bfe7dc488c27e43782b295cdb5f39c4865adff44dee",
+          "result": "pass",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:58:49.859255+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "ed6b1e1725032d1706b69bfe7dc488c27e43782b295cdb5f39c4865adff44dee",
+            "started_at": "2026-11-29T09:58:42.009708+00:00",
+            "finished_at": "2026-11-29T09:58:42.074076+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": "IT1",
+            "executed_state": "active"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+              "requirements": [
+                "R7"
+              ],
+              "subjects": [
+                "delivery/INT-002.md",
+                "index.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "node>=24.9.0",
+                "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+              "requirements": {
+                "R7": "A public GitHub repository hosts the package and a committed format-1 index.json that the installed parseMarketIndex validates and that resolves to an installable git spec"
+              },
+              "acceptance_sha256": "772988e91d9631a8402392fb27845f0560f813f24ff4ff30a9afdecfaf56fbe5",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "delivery/INT-002.md": "8d6238dd211eebc385cbef9c766193b162b139b192f0627bdb831054cb736ab1",
+                "index.json": "a15588605b20e24c5ea798b1a1c620094f702120a71324f2b204ff4491ee288f"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "node>=24.9.0",
+                "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+              }
+            },
+            "checked_at": "2026-11-29T09:58:49.859259+00:00",
+            "revalidated_at": "2026-11-29T09:58:49.859261+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T09:58:42.106666+00:00",
+              "revalidated_at": "2026-11-29T09:58:42.106668+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "e6f3acc387f1e85c2ec23635745e511acd840f801e663e11fb0f4e5c4b0afe5f"
+            }
+          ]
+        },
+        "R9": {
+          "path": "evidence/INT-002/npm-state-records-1-2.json",
+          "proof_sha256": "3eb33a671a32a186b5ebfcff09177ac5ac4eccb3fc9ca2160f1c3709883106bb",
+          "result": "pass",
+          "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';m=__import__('json').loads(pathlib.Path('task2.json').read_text()); assert m['protocol']=='scoped-v1' and m['intent']['id']=='INT-002', 'manifest'; print('npm state recorded')\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:58:49.859640+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "3eb33a671a32a186b5ebfcff09177ac5ac4eccb3fc9ca2160f1c3709883106bb",
+            "started_at": "2026-11-29T09:58:49.831721+00:00",
+            "finished_at": "2026-11-29T09:58:49.852332+00:00",
+            "executed_intent_revision": 15,
+            "executed_iteration_id": "IT1",
+            "executed_state": "delivered"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';m=__import__('json').loads(pathlib.Path('task2.json').read_text()); assert m['protocol']=='scoped-v1' and m['intent']['id']=='INT-002', 'manifest'; print('npm state recorded')\"",
+              "requirements": [
+                "R9"
+              ],
+              "subjects": [
+                "delivery/INT-002.md",
+                "feedback/INT-002.md",
+                "task2.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';m=__import__('json').loads(pathlib.Path('task2.json').read_text()); assert m['protocol']=='scoped-v1' and m['intent']['id']=='INT-002', 'manifest'; print('npm state recorded')\"",
+              "requirements": {
+                "R9": "npm publication state is explicitly recorded as released or blocked with the concrete blocker"
+              },
+              "acceptance_sha256": "2aa41182b7415f33600e3b9e186f633785136bf639f406f8d2b6862e703b5a70",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "delivery/INT-002.md": "8d6238dd211eebc385cbef9c766193b162b139b192f0627bdb831054cb736ab1",
+                "feedback/INT-002.md": "9fba71a72bdd9ebd3e2ec72bdef2f18abb8b65df6bef839e02568514da361c58",
+                "task2.json": "a3fd9b4e89b614b8aa74455acd49071683315cb99239447be87b39b70af6b723"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-11-29T09:58:49.859643+00:00",
+            "revalidated_at": "2026-11-29T09:58:49.859644+00:00",
+            "reason": "needs real execution: declared proof contract changed"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F12",
+          "text": "npm authentication expired before publication",
+          "disposition": "deferred",
+          "reason": "needs an interactive npm login or a granular publish token",
+          "owner": "user",
+          "recorded_at": "2026-11-29T09:58:42.107220+00:00"
+        },
+        {
+          "id": "F13",
+          "text": "index pins the package commit, then lands one commit later",
+          "disposition": "resolved",
+          "evidence": "index.json",
+          "evidence_sha256": "a15588605b20e24c5ea798b1a1c620094f702120a71324f2b204ff4491ee288f",
+          "recorded_at": "2026-11-29T09:58:42.107276+00:00"
+        },
+        {
+          "id": "F14",
+          "text": "provider end-to-end evidence added via scripts/provider-e2e.mjs",
+          "disposition": "resolved",
+          "evidence": "delivery/INT-002.md",
+          "evidence_sha256": "8d6238dd211eebc385cbef9c766193b162b139b192f0627bdb831054cb736ab1",
+          "recorded_at": "2026-11-29T09:58:42.107332+00:00"
+        },
+        {
+          "id": "F15",
+          "text": "agent-level subagent_agy call still needs a fresh session",
+          "disposition": "deferred",
+          "reason": "the running session predates the install",
+          "owner": "user",
+          "recorded_at": "2026-11-29T09:58:42.107336+00:00"
+        }
+      ],
+      "iterations": [
+        {
+          "id": "IT1",
+          "kind": "record-failure",
+          "trigger": "flow verification failed",
+          "note": "flow stopped before all current-version proofs passed",
+          "sources": [],
+          "before_state": "captured",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-002/intent.md",
+              "sha256": "f329c4535bf2d450cc9db9e08916dcb03c594f246a00764402696bdd806c6c20"
+            },
+            "spec": {
+              "path": "spec/INT-002.md",
+              "sha256": "264db07597b4011e498afca540d1ed03f85f2762fc33d34bee64ce723ecc9786"
+            },
+            "plan": {
+              "path": "plans/INT-002.md",
+              "sha256": "9315feb31bbe875bd6e57a6483a237631cd7d0bedebd743e0731f784de5c88b0"
+            },
+            "delivery": {
+              "path": "delivery/INT-002.md",
+              "sha256": "8d6238dd211eebc385cbef9c766193b162b139b192f0627bdb831054cb736ab1"
+            },
+            "feedback": {
+              "path": "feedback/INT-002.md",
+              "sha256": "9fba71a72bdd9ebd3e2ec72bdef2f18abb8b65df6bef839e02568514da361c58"
+            }
+          },
+          "evidence_versions": {},
+          "closed_feedback_snapshot": null,
+          "recorded_at": "2026-11-29T09:58:27.075899+00:00"
+        }
+      ],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "active",
+          "reason": "iteration record-failure: flow verification failed",
+          "at": "2026-11-29T09:58:27.075913+00:00"
+        },
+        {
+          "from": "active",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T09:58:42.109625+00:00"
+        }
+      ],
+      "revision": 17,
+      "created_at": "2026-11-29T09:57:15.234344+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-002.md",
+            "sha256": "264db07597b4011e498afca540d1ed03f85f2762fc33d34bee64ce723ecc9786",
+            "attached_at": "2026-11-29T09:58:26.323949+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-002.md",
+            "sha256": "9315feb31bbe875bd6e57a6483a237631cd7d0bedebd743e0731f784de5c88b0",
+            "attached_at": "2026-11-29T09:58:26.324202+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-002.md",
+            "sha256": "8d6238dd211eebc385cbef9c766193b162b139b192f0627bdb831054cb736ab1",
+            "attached_at": "2026-11-29T09:58:26.324458+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-002.md",
+            "sha256": "9fba71a72bdd9ebd3e2ec72bdef2f18abb8b65df6bef839e02568514da361c58",
+            "attached_at": "2026-11-29T09:58:26.324741+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "21b38d244b40494480ef72d64facf3d1",
+          "intent_id": "INT-002",
+          "proof_name": "package-tests",
+          "kind": "code",
+          "requirements": [
+            "R8"
+          ],
+          "path": "evidence/INT-002/package-tests-1-1.json",
+          "proof_sha256": "d741edc04007fc773dd372b2df453bc23e1a7c25b8f1ced5a686c02144659197",
+          "command": "node --test test/",
+          "contract_sha256": "5cdfe90595aebd49089b695ef3965519375e8a48674ef3a7c713bef1e2e91c63",
+          "contract": {
+            "command": "node --test test/",
+            "requirements": [
+              "R8"
+            ],
+            "subjects": [
+              "cordis.patch.yml",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "package.json",
+              "scripts/provider-e2e.mjs",
+              "test/events.test.js",
+              "test/run.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-002.md",
+            "declared_environment": {
+              "agy": "1.5.6 (not contacted by this proof)",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T09:58:26.342551+00:00",
+          "finished_at": "2026-11-29T09:58:27.001366+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T09:58:27.004803+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-002/package-tests-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T09:58:42.107177+00:00"
+          }
+        },
+        {
+          "run_id": "54a4a69bb92c4a8d853e6b55a441afc9",
+          "intent_id": "INT-002",
+          "proof_name": "publication-records",
+          "kind": "records",
+          "requirements": [
+            "R7"
+          ],
+          "path": "evidence/INT-002/publication-records-1-1.json",
+          "proof_sha256": "4e6b3e856ff4dd38bdcecb9768b876c7d336c000d85a3cbc33489d4191e5483b",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;if (!/^git\\\\+https://.+#[0-9a-f]{40}$/.test(spec)) throw new Error('spec ' + spec);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+          "contract_sha256": "443f5f9924358d8fe0715f7411a0e5e4eb1bd4df7b7107346fd57e7f367fa511",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;if (!/^git\\\\+https://.+#[0-9a-f]{40}$/.test(spec)) throw new Error('spec ' + spec);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+            "requirements": [
+              "R7"
+            ],
+            "subjects": [
+              "delivery/INT-002.md",
+              "index.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "node>=24.9.0",
+              "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+            }
+          },
+          "exit_code": 1,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T09:58:27.008737+00:00",
+          "finished_at": "2026-11-29T09:58:27.069969+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T09:58:27.072811+00:00",
+          "status": "failed",
+          "resolution": {
+            "kind": "failed-execution",
+            "detail": "proof exit 1 with inputs_unchanged=True",
+            "at": "2026-11-29T09:58:27.072824+00:00"
+          }
+        },
+        {
+          "run_id": "19c45a40c31f4a3f9e3414702397787f",
+          "intent_id": "INT-002",
+          "proof_name": "publication-records",
+          "kind": "records",
+          "requirements": [
+            "R7"
+          ],
+          "path": "evidence/INT-002/publication-records-1-2.json",
+          "proof_sha256": "ed6b1e1725032d1706b69bfe7dc488c27e43782b295cdb5f39c4865adff44dee",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+          "contract_sha256": "c9877e43763692d8c5457a9649ac23b01d8addd7e227dc98d71d6907f2005bee",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+            "requirements": [
+              "R7"
+            ],
+            "subjects": [
+              "delivery/INT-002.md",
+              "index.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "node>=24.9.0",
+              "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T09:58:42.009708+00:00",
+          "finished_at": "2026-11-29T09:58:42.074076+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T09:58:42.077019+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-002/publication-records-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T09:58:42.107202+00:00"
+          }
+        },
+        {
+          "run_id": "d89260e6ce064f00bc59c73fa1b45cee",
+          "intent_id": "INT-002",
+          "proof_name": "npm-state-records",
+          "kind": "records",
+          "requirements": [
+            "R9"
+          ],
+          "path": "evidence/INT-002/npm-state-records-1-1.json",
+          "proof_sha256": "708464fb53436f15ee958376ee5dc118b205a1e2e478104c555aff7f197515ab",
+          "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';print('npm state recorded')\"",
+          "contract_sha256": "5fee300668d1dd0ad7e66c8c1bb803adab1d3bab80f0aede9d6211dbfb80c065",
+          "contract": {
+            "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';print('npm state recorded')\"",
+            "requirements": [
+              "R9"
+            ],
+            "subjects": [
+              "delivery/INT-002.md",
+              "feedback/INT-002.md"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T09:58:42.080869+00:00",
+          "finished_at": "2026-11-29T09:58:42.099571+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T09:58:42.102473+00:00",
+          "status": "superseded",
+          "resolution": {
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-002/npm-state-records-1-2.json"
+            ],
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T09:58:49.859669+00:00"
+          }
+        },
+        {
+          "run_id": "8df8003a40804b84aead7c01791c996c",
+          "intent_id": "INT-002",
+          "proof_name": "npm-state-records",
+          "kind": "records",
+          "requirements": [
+            "R9"
+          ],
+          "path": "evidence/INT-002/npm-state-records-1-2.json",
+          "proof_sha256": "3eb33a671a32a186b5ebfcff09177ac5ac4eccb3fc9ca2160f1c3709883106bb",
+          "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';m=__import__('json').loads(pathlib.Path('task2.json').read_text()); assert m['protocol']=='scoped-v1' and m['intent']['id']=='INT-002', 'manifest'; print('npm state recorded')\"",
+          "contract_sha256": "89769ab7aefd0e7b348f36e18b10f69c81d2086e3858fad6e13083e2ccf30248",
+          "contract": {
+            "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';m=__import__('json').loads(pathlib.Path('task2.json').read_text()); assert m['protocol']=='scoped-v1' and m['intent']['id']=='INT-002', 'manifest'; print('npm state recorded')\"",
+            "requirements": [
+              "R9"
+            ],
+            "subjects": [
+              "delivery/INT-002.md",
+              "feedback/INT-002.md",
+              "task2.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T09:58:49.831721+00:00",
+          "finished_at": "2026-11-29T09:58:49.852332+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T09:58:49.855021+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-002/npm-state-records-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T09:58:49.859658+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T09:58:42.109631+00:00",
+      "claim_history": [
+        {
+          "claim_id": "474a4aa0954d4f96bd2806df37449c62",
+          "owner": "dsh-agent (lead)",
+          "pid": 213984,
+          "acquired_at": "2026-11-29T09:58:26.323696+00:00",
+          "expires_at": "2026-11-29T10:13:26.323696+00:00",
+          "outcome": "failed"
+        },
+        {
+          "claim_id": "93349bd06ef44ac6902cd226f4335d12",
+          "owner": "dsh-agent (lead)",
+          "pid": 214443,
+          "acquired_at": "2026-11-29T09:58:41.976962+00:00",
+          "expires_at": "2026-11-29T10:13:41.976962+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "4e518eda981c4bb7bface6c594e00b3e",
+          "owner": "dsh-agent (lead)",
+          "pid": 214776,
+          "acquired_at": "2026-11-29T09:58:49.803219+00:00",
+          "expires_at": "2026-11-29T10:13:49.803219+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }

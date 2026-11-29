@@ -1,0 +1,127 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-002",
+    "title": "Release dsh-agy-subagent through the DSH plugin channel and verify the provider end to end",
+    "request": "用户选定发布渠道（npm 公共包 + GitHub 源码仓库 + 自托管 index.json，身份 sh-axiom / sh-axiom@users.noreply.github.com）后，实际发布插件并补齐端到端验证",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R7": "A public GitHub repository hosts the package and a committed format-1 index.json that the installed parseMarketIndex validates and that resolves to an installable git spec",
+      "R8": "The plugin's public apply() export registers the agy provider against DSH's own subagent helpers and drives a real agy child to a verified side effect, recorded in the delivery report",
+      "R9": "npm publication state is explicitly recorded as released or blocked with the concrete blocker"
+    },
+    "source": "INT-001"
+  },
+  "artifacts": {
+    "spec": "spec/INT-002.md",
+    "plan": "plans/INT-002.md",
+    "delivery": "delivery/INT-002.md",
+    "feedback": "feedback/INT-002.md"
+  },
+  "proofs": [
+    {
+      "name": "package-tests",
+      "kind": "code",
+      "command": "node --test test/",
+      "subjects": [
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "lib/types/index.d.ts",
+        "test/events.test.js",
+        "test/run.test.js",
+        "package.json",
+        "cordis.patch.yml",
+        "scripts/provider-e2e.mjs"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "1.5.6 (not contacted by this proof)"
+      },
+      "requirements": [
+        "R8"
+      ]
+    },
+    {
+      "name": "publication-records",
+      "kind": "records",
+      "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');if (p.plugins[0].name !== 'dsh-agy-subagent') throw new Error('name');const spec = marketInstallTarget(p.plugins[0].name, p.plugins[0].versions[0]).spec;const prefix = 'git+https://github.com/sh-axiom/dsh-agy-subagent.git#';if (!spec.startsWith(prefix)) throw new Error('spec ' + spec);const commit = spec.slice(prefix.length);if (commit.length !== 40 || ![...commit].every(c => '0123456789abcdef'.includes(c))) throw new Error('commit ' + commit);const d = readFileSync('delivery/INT-002.md','utf8');if (!d.includes('raw.githubusercontent.com/sh-axiom/dsh-agy-subagent')) throw new Error('release url');console.log('index valid, install spec:', spec)\"",
+      "subjects": [
+        "index.json",
+        "delivery/INT-002.md"
+      ],
+      "spec": false,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+      },
+      "requirements": [
+        "R7"
+      ]
+    },
+    {
+      "name": "npm-state-records",
+      "kind": "records",
+      "command": "python3 -c \"import pathlib; d=pathlib.Path('delivery/INT-002.md').read_text();f=pathlib.Path('feedback/INT-002.md').read_text();assert 'npm (NOT_RELEASED)' in d, 'npm release state';assert 'HTTP 401' in d, 'npm blocker evidence';assert 'F12' in f and 'deferred' in f, 'npm feedback disposition';m=__import__('json').loads(pathlib.Path('task2.json').read_text()); assert m['protocol']=='scoped-v1' and m['intent']['id']=='INT-002', 'manifest'; print('npm state recorded')\"",
+      "subjects": [
+        "delivery/INT-002.md",
+        "feedback/INT-002.md",
+        "task2.json"
+      ],
+      "spec": false,
+      "environment": {
+        "runtime": "python3-stdlib"
+      },
+      "requirements": [
+        "R9"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-002/",
+    "task2.json",
+    "index.json",
+    "scripts/provider-e2e.mjs",
+    "spec/INT-002.md",
+    "plans/INT-002.md",
+    "delivery/INT-002.md",
+    "feedback/INT-002.md",
+    "intent/INT-002/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F12",
+      "text": "npm authentication expired before publication",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "needs an interactive npm login or a granular publish token"
+    },
+    {
+      "id": "F13",
+      "text": "index pins the package commit, then lands one commit later",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "index.json"
+    },
+    {
+      "id": "F14",
+      "text": "provider end-to-end evidence added via scripts/provider-e2e.mjs",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "delivery/INT-002.md"
+    },
+    {
+      "id": "F15",
+      "text": "agent-level subagent_agy call still needs a fresh session",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "the running session predates the install"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

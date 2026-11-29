@@ -1,0 +1,76 @@
+{
+  "command": "node --test test/",
+  "exit_code": 0,
+  "started_at": "2026-11-29T09:58:26.342551+00:00",
+  "finished_at": "2026-11-29T09:58:27.001366+00:00",
+  "stdout": "▶ parseAgyLine\n  ✔ returns null for blank lines and non-string values without throwing (0.839754ms)\n  ✔ returns null for malformed JSON and non-object JSON values (0.281204ms)\n  ✔ parses valid stream-json object lines (0.604717ms)\n✔ parseAgyLine (3.161398ms)\n▶ createAgyStreamCollector\n  ✔ collects SUCCESS result with response, usage, and conversationId (0.453044ms)\n  ✔ collects SUCCESS result with empty response and denied_actions (0.216925ms)\n  ✔ maps non-SUCCESS statuses (FAILED, ERROR, CANCELLED) to failure with partial text (0.204131ms)\n  ✔ accumulates agent_response text_delta as fallback when result is absent or empty (0.267288ms)\n  ✔ counts malformed lines without counting blank lines or failing on unknown events (0.201304ms)\n✔ createAgyStreamCollector (1.715737ms)\n▶ startAgyRun\n  ✔ rejects empty, non-text, or blank prompts before calling spawn (1.89495ms)\n  ✔ rejects pre-aborted signals before calling spawn (0.276865ms)\n  ✔ builds exact argv for defaults and overrides and joins multi-block prompts (1.616932ms)\n  ✔ maps SUCCESS with text and empty response, and records usage (1.04143ms)\n  ✔ settles a terminal result without waiting for process exit (50.320963ms)\n  ✔ maps FAILED status to error with safe bounded diagnostic without leaking secrets (0.685076ms)\n  ✔ handles malformed NDJSON mixed with valid lines and handles missing result + process exit (0.666321ms)\n  ✔ settles as aborted on request signal abort with partial output (50.52847ms)\n  ✔ keeps stderr tail bounded <= 8192 bytes and keeps teardown idempotent when called twice (1.033615ms)\n✔ startAgyRun (109.677828ms)\nℹ tests 17\nℹ suites 3\nℹ pass 17\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 593.204425\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 13,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R8": "The plugin's public apply() export registers the agy provider against DSH's own subagent helpers and drives a real agy child to a verified side effect, recorded in the delivery report"
+  },
+  "acceptance_sha256": "6ba4fb63b62481def31f01dc0e667a9c438b920b0bf6730f171408d0eace541d",
+  "spec": "spec/INT-002.md",
+  "spec_sha256": "264db07597b4011e498afca540d1ed03f85f2762fc33d34bee64ce723ecc9786",
+  "subjects": {
+    "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+    "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
+    "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
+    "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+    "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+    "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+    "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8",
+    "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
+    "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.agy": "1.5.6 (not contacted by this proof)",
+    "declared.runtime": "node>=24.9.0"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-002",
+  "scoped_contract": {
+    "command": "node --test test/",
+    "requirements": [
+      "R8"
+    ],
+    "subjects": [
+      "cordis.patch.yml",
+      "lib/events.js",
+      "lib/index.js",
+      "lib/run.js",
+      "lib/types/index.d.ts",
+      "package.json",
+      "scripts/provider-e2e.mjs",
+      "test/events.test.js",
+      "test/run.test.js"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": "spec/INT-002.md",
+    "declared_environment": {
+      "agy": "1.5.6 (not contacted by this proof)",
+      "runtime": "node>=24.9.0"
+    }
+  },
+  "executed_intent_revision": 5,
+  "executed_iteration_id": null,
+  "executed_state": "captured",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}
