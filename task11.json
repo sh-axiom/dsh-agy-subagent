@@ -1,0 +1,96 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-011",
+    "title": "Deterministic wiring tests without account quota",
+    "request": "agy 配额被限流时无法反复做真实 e2e；用确定性 stub 替代 CLI，把 spawn→解析→结算→产物校验与配额拒绝形状都纳入自动化测试",
+    "owner": "dsh-agent (lead)",
+    "source": "INT-010",
+    "requirements": {
+      "R31": "scripts/fake-agy.mjs reproduces the headless stream-json contract (init/step_update/result, artifact write, exit codes) and can simulate both success and a quota rejection",
+      "R32": "test/wiring.test.js drives the real provider path through the stub, asserting completed+artifact for success and error+provider reason for the simulated quota case, skipping when the prepared runtime copy is absent"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-011.md",
+    "plan": "plans/INT-011.md",
+    "delivery": "delivery/INT-011.md",
+    "feedback": "feedback/INT-011.md"
+  },
+  "proofs": [
+    {
+      "name": "tests",
+      "kind": "code",
+      "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+      "subjects": [
+        "scripts/fake-agy.mjs",
+        "scripts/provider-e2e.mjs",
+        "test/wiring.test.js",
+        "test/index.test.js",
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "package.json",
+        "cordis.patch.yml",
+        "README.md",
+        "README.zh.md",
+        "evidence/INT-011/stub-wiring-run.txt",
+        "delivery/INT-011.md",
+        "feedback/INT-011.md",
+        "task11.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "not contacted (stub used)",
+        "dsh_runtime": "0.2.2-rc.5 local"
+      },
+      "requirements": [
+        "R31",
+        "R32"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-011/",
+    "task11.json",
+    "scripts/fake-agy.mjs",
+    "scripts/provider-e2e.mjs",
+    "test/wiring.test.js",
+    "README.md",
+    "README.zh.md",
+    "spec/INT-011.md",
+    "plans/INT-011.md",
+    "delivery/INT-011.md",
+    "feedback/INT-011.md",
+    "intent/INT-011/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F46",
+      "text": "quota no longer blocks wiring verification (stub test)",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "test/wiring.test.js"
+    },
+    {
+      "id": "F47",
+      "text": "remaining gap is only the real model call",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "account quota RESOURCE_EXHAUSTED 429"
+    },
+    {
+      "id": "F48",
+      "text": "stub must not be mistaken for the real CLI; live probe remains the gate",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "documented limitation of the deterministic test"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

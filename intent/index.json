@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 131,
+  "revision": 135,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -6075,6 +6075,367 @@
         "dispositions_sha256": "a06a87b88792c1b5ba069f763e31b7a81ced2f5459a5e9a58ccd397ce9dacdfc"
       },
       "sealed_git_revision": "587af2b25e80828d483b25fe383d7ec54526e4b1"
+    },
+    "INT-011": {
+      "id": "INT-011",
+      "title": "Deterministic wiring tests without account quota",
+      "request": "agy 配额被限流时无法反复做真实 e2e；用确定性 stub 替代 CLI，把 spawn→解析→结算→产物校验与配额拒绝形状都纳入自动化测试",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-010",
+      "source": "INT-010",
+      "requirements": {
+        "R31": "scripts/fake-agy.mjs reproduces the headless stream-json contract (init/step_update/result, artifact write, exit codes) and can simulate both success and a quota rejection",
+        "R32": "test/wiring.test.js drives the real provider path through the stub, asserting completed+artifact for success and error+provider reason for the simulated quota case, skipping when the prepared runtime copy is absent"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-011/intent.md",
+        "spec": "spec/INT-011.md",
+        "plan": "plans/INT-011.md",
+        "delivery": "delivery/INT-011.md",
+        "feedback": "feedback/INT-011.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-011.md",
+        "plan": "plans/INT-011.md",
+        "delivery": "delivery/INT-011.md",
+        "feedback": "feedback/INT-011.md",
+        "intent": "intent/INT-011/intent.md",
+        "evidence": "evidence/INT-011/verification.json"
+      },
+      "evidence": {
+        "R31": {
+          "path": "evidence/INT-011/tests-1-1.json",
+          "proof_sha256": "bfdf716c8232f0395c2ce5be2f7820afbf148a0b89990461cc2157057c0a7b52",
+          "result": "pass",
+          "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:16:33.156637+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "bfdf716c8232f0395c2ce5be2f7820afbf148a0b89990461cc2157057c0a7b52",
+            "started_at": "2026-11-29T11:16:33.091721+00:00",
+            "finished_at": "2026-11-29T11:16:33.142716+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R31",
+                "R32"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-011.md",
+                "evidence/INT-011/stub-wiring-run.txt",
+                "feedback/INT-011.md",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/fake-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "task11.json",
+                "test/index.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-011.md",
+              "declared_environment": {
+                "agy": "not contacted (stub used)",
+                "dsh_runtime": "0.2.2-rc.5 local",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R31": "scripts/fake-agy.mjs reproduces the headless stream-json contract (init/step_update/result, artifact write, exit codes) and can simulate both success and a quota rejection",
+                "R32": "test/wiring.test.js drives the real provider path through the stub, asserting completed+artifact for success and error+provider reason for the simulated quota case, skipping when the prepared runtime copy is absent"
+              },
+              "acceptance_sha256": "eaf797c1f214ab6612516c8b02abd2cb4e00f8493568c99098669b308bce146a",
+              "spec": "spec/INT-011.md",
+              "spec_sha256": "0aa55fc044c0d5395db03a1f43c1d9810157932e133c6e33af227cb4c7388284",
+              "subjects": {
+                "README.md": "85e185500f9c8d65a1ed926c454fa251abdf453b7cc8379de346941b4a776cad",
+                "README.zh.md": "8d1ed10fde167254d7369efef8d3c50043426b1aacd36688cfb68a432c409666",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-011.md": "50fabdbbd3f323b08e045689bf5bbd0d87272ea7cdff65a6170a165d58bcfe77",
+                "evidence/INT-011/stub-wiring-run.txt": "31b16ecdf4b595465902561c5975a60aa4336c14906da5e25d19260a5a3287c1",
+                "feedback/INT-011.md": "81b899be4563edfd37c6c6802dca8faa800f9488b6fb0eaa534a2f2b68bf23df",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/provider-e2e.mjs": "74c7e9afd8748a9fc7453f8f78f94244155e4fa8faffbe91f33849e337c723f8",
+                "task11.json": "004fe05c60c65c0bbf8440103b75e38dc6be4868518829e0436f451359373dc4",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted (stub used)",
+                "declared.dsh_runtime": "0.2.2-rc.5 local",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:16:33.156643+00:00",
+            "revalidated_at": "2026-11-29T11:16:33.156644+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R32": {
+          "path": "evidence/INT-011/tests-1-1.json",
+          "proof_sha256": "bfdf716c8232f0395c2ce5be2f7820afbf148a0b89990461cc2157057c0a7b52",
+          "result": "pass",
+          "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:16:33.156637+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "bfdf716c8232f0395c2ce5be2f7820afbf148a0b89990461cc2157057c0a7b52",
+            "started_at": "2026-11-29T11:16:33.091721+00:00",
+            "finished_at": "2026-11-29T11:16:33.142716+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R31",
+                "R32"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-011.md",
+                "evidence/INT-011/stub-wiring-run.txt",
+                "feedback/INT-011.md",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/fake-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "task11.json",
+                "test/index.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-011.md",
+              "declared_environment": {
+                "agy": "not contacted (stub used)",
+                "dsh_runtime": "0.2.2-rc.5 local",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R31": "scripts/fake-agy.mjs reproduces the headless stream-json contract (init/step_update/result, artifact write, exit codes) and can simulate both success and a quota rejection",
+                "R32": "test/wiring.test.js drives the real provider path through the stub, asserting completed+artifact for success and error+provider reason for the simulated quota case, skipping when the prepared runtime copy is absent"
+              },
+              "acceptance_sha256": "eaf797c1f214ab6612516c8b02abd2cb4e00f8493568c99098669b308bce146a",
+              "spec": "spec/INT-011.md",
+              "spec_sha256": "0aa55fc044c0d5395db03a1f43c1d9810157932e133c6e33af227cb4c7388284",
+              "subjects": {
+                "README.md": "85e185500f9c8d65a1ed926c454fa251abdf453b7cc8379de346941b4a776cad",
+                "README.zh.md": "8d1ed10fde167254d7369efef8d3c50043426b1aacd36688cfb68a432c409666",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-011.md": "50fabdbbd3f323b08e045689bf5bbd0d87272ea7cdff65a6170a165d58bcfe77",
+                "evidence/INT-011/stub-wiring-run.txt": "31b16ecdf4b595465902561c5975a60aa4336c14906da5e25d19260a5a3287c1",
+                "feedback/INT-011.md": "81b899be4563edfd37c6c6802dca8faa800f9488b6fb0eaa534a2f2b68bf23df",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/provider-e2e.mjs": "74c7e9afd8748a9fc7453f8f78f94244155e4fa8faffbe91f33849e337c723f8",
+                "task11.json": "004fe05c60c65c0bbf8440103b75e38dc6be4868518829e0436f451359373dc4",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted (stub used)",
+                "declared.dsh_runtime": "0.2.2-rc.5 local",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:16:33.156643+00:00",
+            "revalidated_at": "2026-11-29T11:16:33.156644+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F46",
+          "text": "quota no longer blocks wiring verification (stub test)",
+          "disposition": "resolved",
+          "evidence": "test/wiring.test.js",
+          "evidence_sha256": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a",
+          "recorded_at": "2026-11-29T11:16:33.156699+00:00"
+        },
+        {
+          "id": "F47",
+          "text": "remaining gap is only the real model call",
+          "disposition": "deferred",
+          "reason": "account quota RESOURCE_EXHAUSTED 429",
+          "owner": "user",
+          "recorded_at": "2026-11-29T11:16:33.156704+00:00"
+        },
+        {
+          "id": "F48",
+          "text": "stub must not be mistaken for the real CLI; live probe remains the gate",
+          "disposition": "deferred",
+          "reason": "documented limitation of the deterministic test",
+          "owner": "lead",
+          "recorded_at": "2026-11-29T11:16:33.156707+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T11:16:33.158465+00:00"
+        }
+      ],
+      "revision": 10,
+      "created_at": "2026-11-29T11:15:53.903660+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-011.md",
+            "sha256": "0aa55fc044c0d5395db03a1f43c1d9810157932e133c6e33af227cb4c7388284",
+            "attached_at": "2026-11-29T11:16:33.062474+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-011.md",
+            "sha256": "61983dd2606f9ea126bf4e3cc9b03e2354bb6e3257b7698251495b04bc0ddf09",
+            "attached_at": "2026-11-29T11:16:33.062652+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-011.md",
+            "sha256": "50fabdbbd3f323b08e045689bf5bbd0d87272ea7cdff65a6170a165d58bcfe77",
+            "attached_at": "2026-11-29T11:16:33.062854+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-011.md",
+            "sha256": "81b899be4563edfd37c6c6802dca8faa800f9488b6fb0eaa534a2f2b68bf23df",
+            "attached_at": "2026-11-29T11:16:33.063079+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "7d454256f6ff471a9bae9a9fdf5c57b9",
+          "intent_id": "INT-011",
+          "proof_name": "tests",
+          "kind": "code",
+          "requirements": [
+            "R31",
+            "R32"
+          ],
+          "path": "evidence/INT-011/tests-1-1.json",
+          "proof_sha256": "bfdf716c8232f0395c2ce5be2f7820afbf148a0b89990461cc2157057c0a7b52",
+          "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+          "contract_sha256": "a749bebacd627b188c87997f734fe792fc0c99a41261691b0139237c690c4ea8",
+          "contract": {
+            "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+            "requirements": [
+              "R31",
+              "R32"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "cordis.patch.yml",
+              "delivery/INT-011.md",
+              "evidence/INT-011/stub-wiring-run.txt",
+              "feedback/INT-011.md",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "package.json",
+              "scripts/fake-agy.mjs",
+              "scripts/provider-e2e.mjs",
+              "task11.json",
+              "test/index.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-011.md",
+            "declared_environment": {
+              "agy": "not contacted (stub used)",
+              "dsh_runtime": "0.2.2-rc.5 local",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:16:33.091721+00:00",
+          "finished_at": "2026-11-29T11:16:33.142716+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:16:33.147882+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-011/tests-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:16:33.156655+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T11:16:33.158471+00:00",
+      "claim_history": [
+        {
+          "claim_id": "5a37c0fc330a4fd7b88a3d9b6f8c8b86",
+          "owner": "dsh-agent (lead)",
+          "pid": 365699,
+          "acquired_at": "2026-11-29T11:16:33.062237+00:00",
+          "expires_at": "2026-11-29T11:31:33.062237+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }

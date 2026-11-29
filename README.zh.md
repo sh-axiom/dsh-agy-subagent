@@ -127,6 +127,9 @@ node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs
 node --test test/
 ```
 
+确定性的接线测试不消耗配额：`scripts/fake-agy.mjs` 替代真实 CLI，`test/wiring.test.js` 跑通
+「spawn → 解析 stream-json → 结算 → 校验产物」整条链路，并覆盖模拟的配额拒绝。
+
 发布检查（清单形态、format-1 索引校验、pin 提交可达性、tarball 内容；`--offline` 跳过联网）：
 
 ```bash

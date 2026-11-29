@@ -43,6 +43,11 @@ const { scrubbedParentEnv } = await import(
   pathToFileURL(join(scratchPkg, 'node_modules', '@deepseek-ai', 'dsh-subprocess', 'lib', 'index.js')).href
 );
 const model = arg('model', 'gemini-4-argon-high');
+// A stub can stand in for the real CLI, so the wiring can be exercised without account quota.
+const agyCommand = arg('agy-command', 'agy');
+// The provider resolves `command` through the Host seam; the stub reports its own path verbatim.
+const providerConfig = { model, mode: 'accept-edits', skipPermissions: true, disposeGraceMs: 3000 };
+
 const prompt = arg('prompt', 'Create a file named e2e.txt containing exactly E2E_OK, then run `cat e2e.txt` and report its stdout.');
 
 mkdirSync(join(repo, '.scratch', 'e2e'), { recursive: true });
@@ -77,7 +82,13 @@ const ctx = {
   subprocess: {
     async resolveExecutable(command) { return command; },
     spawn(spec) {
-      const child = spawn(spec.argv[0], spec.argv.slice(1), {
+      // The provider puts its configured command at argv[0]; a stub replaces it (and keeps the args).
+      const argv = [...spec.argv];
+      if (agyCommand !== 'agy') {
+        argv.splice(0, 1, agyCommand.endsWith('.mjs') || agyCommand.endsWith('.js') ? process.execPath : agyCommand);
+        if (agyCommand.endsWith('.mjs') || agyCommand.endsWith('.js')) argv.splice(1, 0, agyCommand);
+      }
+      const child = spawn(argv[0], argv.slice(1), {
         cwd: spec.cwd, stdio: ['pipe', 'pipe', 'pipe'],
         // Mirror the DSH seam: credential-scrubbed parent environment, then explicit config env.
         env: { ...scrubbedParentEnv(), ...(spec.env ?? {}) },
@@ -91,7 +102,7 @@ const ctx = {
 const registered = [];
 
 const mod = await import(pathToFileURL(pkgPath).href);
-mod.apply(ctx, { model, mode: 'accept-edits', skipPermissions: true, disposeGraceMs: 3000 });
+mod.apply(ctx, { ...providerConfig, command: agyCommand });
 if (registered.length !== 1) throw new Error(`expected one provider, got ${registered.length}`);
 const provider = registered[0];
 console.log('registered provider:', provider.name, '| capabilities:', JSON.stringify(provider.capabilities), '| inheritsParentContext:', provider.inheritsParentContext);

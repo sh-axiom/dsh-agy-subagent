@@ -134,6 +134,10 @@ Optional live integration probe (invokes real `agy` and consumes account quota):
 node scripts/probe-agy.mjs --model gemini-4-argon-high
 ```
 
+A deterministic wiring test needs no account quota: `scripts/fake-agy.mjs` stands in for the CLI and
+`test/wiring.test.js` drives the whole provider path (spawn → stream-json parse → settle → artifact
+check), including a simulated quota rejection.
+
 Release check (manifest shape, format-1 index validity, pinned-commit reachability, tarball
 contents) — use `--offline` to skip the network probe:
 
