@@ -1,0 +1,68 @@
+{
+  "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.2') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2']) if (!versions.includes(v)) throw new Error('missing ' + v);const v12 = p.plugins[0].versions.find(v => v.version === '0.1.2');const spec = marketInstallTarget(p.plugins[0].name, v12).spec;if (!spec.startsWith('git+https://github.com/sh-axiom/dsh-agy-subagent.git#')) throw new Error('spec ' + spec);const review = readFileSync('reviews/INT-004-cross-model.md','utf8');for (const m of ['Gemini 4 Argon','Claude','Codex']) if (!review.includes(m)) throw new Error('review missing ' + m);const d = readFileSync('delivery/INT-004.md','utf8'); for (const r of ['R15','R16','R17','R18']) if (!d.includes(r)) throw new Error('missing ' + r);const m4 = JSON.parse(readFileSync('task4.json','utf8')); if (m4.intent.id !== 'INT-004') throw new Error('manifest');console.log('index pins 0.1.2:', spec)\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:51:03.670751+00:00",
+  "finished_at": "2026-11-29T10:51:03.742597+00:00",
+  "stdout": "index pins 0.1.2: git+https://github.com/sh-axiom/dsh-agy-subagent.git#0000000000000000000000000000000000000000\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 1,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R18": "Package 0.1.2 passes the unit suite and, once the account quota resets, a real provider end-to-end run; the published index pins 0.1.2"
+  },
+  "acceptance_sha256": "0d81489fddd1afae67217b8b1851e4aa812fd9060a010b30c8794a60ba270db5",
+  "spec": null,
+  "spec_sha256": null,
+  "subjects": {
+    "delivery/INT-004.md": "d3860e2dac47c1feb07f7dd4e6687fd19580ad48cd2b4e6b33d358427fd08e6b",
+    "index.json": "feef24a76f39d61b178e06480301191e2c1e3047372e7a9cd171a83eada25684",
+    "package.json": "fd831d1162f035ae277cd11c136cb9ef6866d8e56a418181d4ca08ebd60503c8",
+    "reviews/INT-004-cross-model.md": "08357ba4dc30373f6f1d16fd1e9a92472fab9c42aac47c9ff12dd37a5a338370",
+    "task4.json": "8c5416667cf1d8aa54a418706858043584518fb300b02a9ad952849bdff68aed"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.runtime": "node>=24.9.0",
+    "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-004",
+  "scoped_contract": {
+    "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.2') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2']) if (!versions.includes(v)) throw new Error('missing ' + v);const v12 = p.plugins[0].versions.find(v => v.version === '0.1.2');const spec = marketInstallTarget(p.plugins[0].name, v12).spec;if (!spec.startsWith('git+https://github.com/sh-axiom/dsh-agy-subagent.git#')) throw new Error('spec ' + spec);const review = readFileSync('reviews/INT-004-cross-model.md','utf8');for (const m of ['Gemini 4 Argon','Claude','Codex']) if (!review.includes(m)) throw new Error('review missing ' + m);const d = readFileSync('delivery/INT-004.md','utf8'); for (const r of ['R15','R16','R17','R18']) if (!d.includes(r)) throw new Error('missing ' + r);const m4 = JSON.parse(readFileSync('task4.json','utf8')); if (m4.intent.id !== 'INT-004') throw new Error('manifest');console.log('index pins 0.1.2:', spec)\"",
+    "requirements": [
+      "R18"
+    ],
+    "subjects": [
+      "delivery/INT-004.md",
+      "index.json",
+      "package.json",
+      "reviews/INT-004-cross-model.md",
+      "task4.json"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": null,
+    "declared_environment": {
+      "runtime": "node>=24.9.0",
+      "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+    }
+  },
+  "executed_intent_revision": 8,
+  "executed_iteration_id": "IT1",
+  "executed_state": "active",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

@@ -8,7 +8,7 @@
 
 import { spawn } from 'node:child_process';
 import { appendFileSync, mkdirSync, mkdtempSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { StringDecoder } from 'node:string_decoder';
 import { fileURLToPath } from 'node:url';
 import { createAgyStreamCollector } from '../lib/events.js';
@@ -42,9 +42,7 @@ const probeRoot = join(repoRoot, '.scratch', 'probe');
 mkdirSync(probeRoot, { recursive: true });
 
 const tempDir = mkdtempSync(join(probeRoot, 'run-'));
-const ts = new Date().toISOString().replace(/[:.]/g, '-');
-const logFileRel = relative(repoRoot, join(probeRoot, `probe-${ts}.log`));
-const logFileAbs = join(repoRoot, logFileRel);
+// The production provider deliberately passes no --log-file; the probe mirrors its argv.
 const runsJsonl = join(probeRoot, 'agy-runs.jsonl');
 
 const { model, prompt, mode } = parseArgs(process.argv.slice(2));
@@ -58,8 +56,6 @@ const argv = [
   '--dangerously-skip-permissions',
   '--mode',
   mode,
-  '--log-file',
-  logFileAbs,
 ];
 
 const startedAt = Date.now();

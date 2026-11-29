@@ -181,6 +181,20 @@ describe('startAgyRun', () => {
       }, spec),
       /exceed/,
     );
+    // The limit itself must be accepted: it sits below the measured execve E2BIG boundary.
+    const boundary = createFakeChild();
+    const boundaryHandle = await startAgyRun(
+      {
+        cwd: '/tmp/work',
+        prompt: [{ type: 'text', text: 'y'.repeat(MAX_PROMPT_BYTES - 1) }],
+        signal: controller.signal,
+      },
+      makeBaseSpec(() => boundary.child),
+    );
+    boundary.stdout.emit('data', `${JSON.stringify({ event: 'result', result: { status: 'SUCCESS', response: 'ok' } })}\n`);
+    boundary.stdout.emit('end');
+    boundary.resolveDone({ exitCode: 0, signal: null });
+    await boundaryHandle.result;
     assert.equal(spawnCalled, 0);
   });
 
@@ -393,6 +407,33 @@ describe('startAgyRun', () => {
     assert.match(result.diagnostic, /finished: print_timeout/);
     assert.equal(result.diagnostic.includes('SECRET'), false);
     assert.deepEqual(usages, [{ input_tokens: 7, output_tokens: 3, total_tokens: 10 }]);
+  });
+
+  it('surfaces the CLI one-line error as a bounded safe diagnostic', async () => {
+    const controller = new AbortController();
+    const fake = createFakeChild();
+    const handle = await startAgyRun(
+      { cwd: '/tmp/work', prompt: [{ type: 'text', text: 'hi' }], signal: controller.signal },
+      makeBaseSpec(() => fake.child),
+    );
+    fake.stdout.emit('data', `${JSON.stringify({
+      event: 'result',
+      result: {
+        status: 'ERROR',
+        response: '',
+        finished_reason: 'error',
+        error: 'Individual quota reached. Please upgrade your subscription.\nResets in 2h33m.',
+      },
+    })}\n`);
+    fake.stdout.emit('end');
+    fake.resolveDone({ exitCode: 3, signal: null });
+    const result = await handle.result;
+
+    assert.equal(result.stopReason, 'error');
+    assert.match(result.diagnostic, /finished: error/);
+    assert.match(result.diagnostic, /cli: Individual quota reached/);
+    assert.equal(result.diagnostic.includes('Resets in'), false); // first line only
+    assert.ok(Buffer.byteLength(result.diagnostic, 'utf8') <= 4096);
   });
 
   it('settles a terminal result without waiting for process exit', async () => {

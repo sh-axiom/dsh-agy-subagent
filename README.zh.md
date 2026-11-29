@@ -114,6 +114,10 @@ node scripts/probe-agy.mjs --model gemini-4-argon-high
 - **安全且受限的诊断信息**：返回给父会话的失败诊断严格限制在 4096 UTF-8 字节以内，仅包含结构化状态信息（阶段、状态、`denied_actions` 名称、退出码/信号、畸形行计数、stderr 字节数），绝不包含提示词文本、文件内容、原始 stderr 内容或环境变量值。
 - **凭证隔离**：子进程默认从已清理敏感变量的环境启动，仅注入显式配置的 `env`。
 
+- **stdout 有界**：单行上限 1088 KiB（超长行被丢弃并计数），保留的助手文本兜底上限 1 MiB（1,048,576 字符）。
+- **提示词在 argv**：任务以单个进程参数传给 `agy -p <prompt>`，子进程运行期间同用户的其他进程可见；提示词上限
+  120 KiB，低于实测的 execve 参数上限。`agy` 的 print 模式不提供 stdin 方式传入提示词。
+
 ## 已知限制
 
 - **仅支持一次性执行**：每次调用均启动全新 `agy -p` 子进程（`inheritsParentContext = false`，`NO_START_CAPABILITIES`），不支持追加消息（`send_message`）、会话恢复或跨轮续接。

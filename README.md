@@ -118,8 +118,11 @@ After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the 
   log file inside the caller's workspace would pollute the delegated repository, and the DSH host process (unlike
   a sandboxed shell) can write the CLI's own state directory. If your deployment needs isolated logs, set
   `env`/`HOME` for the child instead.
-- **Bounded stdout**: one stdout line is capped at ~1 MiB (oversized lines are dropped and counted), and
-  partial assistant text retained as a fallback is capped at 1 MiB.
+- **Bounded stdout**: one stdout line is capped at 1088 KiB (oversized lines are dropped and counted), and
+  partial assistant text retained as a fallback is capped at 1 MiB (1,048,576 characters).
+- **Prompt on argv**: the task travels as one process argument (`agy -p <prompt>`), so it is visible to
+  same-user process inspection while the child runs; the prompt is capped at 120 KiB, below the measured
+  execve argument boundary. `agy` offers no stdin prompt transport for print mode.
 
 ## Limitations
 

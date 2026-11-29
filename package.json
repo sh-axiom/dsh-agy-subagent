@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-subagent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "One-shot Google Antigravity CLI (agy) subagent provider for DeepSeek Harness",
   "publishConfig": {
     "access": "public"

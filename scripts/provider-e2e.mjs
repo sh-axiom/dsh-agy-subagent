@@ -12,6 +12,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess';
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -57,7 +58,8 @@ const ctx = {
     spawn(spec) {
       const child = spawn(spec.argv[0], spec.argv.slice(1), {
         cwd: spec.cwd, stdio: ['pipe', 'pipe', 'pipe'],
-        env: { ...process.env, ...(spec.env ?? {}) },
+        // Mirror the DSH seam: credential-scrubbed parent environment, then explicit config env.
+        env: { ...scrubbedParentEnv(), ...(spec.env ?? {}) },
         detached: true,
       });
       return realHandle(child);
@@ -85,6 +87,7 @@ const result = await run.result;
 console.log('stopReason:', result.stopReason, '| elapsed:', ((Date.now() - started) / 1000).toFixed(1) + 's');
 console.log('output:', JSON.stringify(result.output).slice(0, 400));
 if (result.diagnostic) console.log('diagnostic:', result.diagnostic);
+if (process.env.E2E_DEBUG === '1') console.log('child workdir:', workdir);
 await run.dispose();
 console.log('disposed');
 

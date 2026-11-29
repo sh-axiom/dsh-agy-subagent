@@ -1,0 +1,136 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-004",
+    "title": "Cross-model review rework and 0.1.2 release",
+    "request": "用 Codex 与 Claude Code 做跨模型审核，修复已确认的发现并发布 0.1.2；同时处理 agy 额度耗尽后的真实 e2e 缺口",
+    "owner": "dsh-agent (lead)",
+    "source": "INT-003",
+    "requirements": {
+      "R15": "Confirmed cross-model findings are fixed: the prompt cap sits below the measured execve limit with a boundary test, duplicate diagnostic fields and the no-op wrapper are removed, and apply() resolves configuration through the exported Config schema",
+      "R16": "The probe and the end-to-end script exercise the same argv and environment paths as production, and the README states the exact buffer caps and argv visibility",
+      "R17": "The diagnostic surfaces the CLI one-line reason (quota/model errors) in bounded safe form, and this failure shape is covered by a test",
+      "R18": "Package 0.1.2 passes the unit suite and, once the account quota resets, a real provider end-to-end run; the published index pins 0.1.2"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-004.md",
+    "plan": "plans/INT-004.md",
+    "delivery": "delivery/INT-004.md",
+    "feedback": "feedback/INT-004.md"
+  },
+  "proofs": [
+    {
+      "name": "package-tests",
+      "kind": "code",
+      "command": "node --test test/",
+      "subjects": [
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "lib/types/index.d.ts",
+        "test/events.test.js",
+        "test/run.test.js",
+        "package.json",
+        "cordis.patch.yml",
+        "scripts/probe-agy.mjs",
+        "scripts/provider-e2e.mjs",
+        "README.md",
+        "README.zh.md"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "1.5.6 (not contacted by this proof)"
+      },
+      "requirements": [
+        "R15",
+        "R16",
+        "R17"
+      ]
+    },
+    {
+      "name": "release-records",
+      "kind": "records",
+      "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.2') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2']) if (!versions.includes(v)) throw new Error('missing ' + v);const v12 = p.plugins[0].versions.find(v => v.version === '0.1.2');const spec = marketInstallTarget(p.plugins[0].name, v12).spec;if (!spec.startsWith('git+https://github.com/sh-axiom/dsh-agy-subagent.git#')) throw new Error('spec ' + spec);const review = readFileSync('reviews/INT-004-cross-model.md','utf8');for (const m of ['Gemini 4 Argon','Claude','Codex']) if (!review.includes(m)) throw new Error('review missing ' + m);const d = readFileSync('delivery/INT-004.md','utf8'); for (const r of ['R15','R16','R17','R18']) if (!d.includes(r)) throw new Error('missing ' + r);const m4 = JSON.parse(readFileSync('task4.json','utf8')); if (m4.intent.id !== 'INT-004') throw new Error('manifest');console.log('index pins 0.1.2:', spec)\"",
+      "subjects": [
+        "index.json",
+        "package.json",
+        "reviews/INT-004-cross-model.md",
+        "delivery/INT-004.md",
+        "task4.json"
+      ],
+      "spec": false,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+      },
+      "requirements": [
+        "R18"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-004/",
+    "task4.json",
+    "index.json",
+    "package.json",
+    "lib/run.js",
+    "lib/index.js",
+    "test/run.test.js",
+    "README.md",
+    "README.zh.md",
+    "scripts/probe-agy.mjs",
+    "scripts/provider-e2e.mjs",
+    "reviews/INT-004-cross-model.md",
+    "spec/INT-004.md",
+    "plans/INT-004.md",
+    "delivery/INT-004.md",
+    "feedback/INT-004.md",
+    "intent/INT-004/intent.md",
+    "intent/index.json",
+    "sdlc-project.json",
+    "task3.json",
+    "evidence/INT-003/"
+  ],
+  "feedback": [
+    {
+      "id": "F23",
+      "text": "Codex reviewer unavailable (product-error)",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "external backend failure; retry when healthy"
+    },
+    {
+      "id": "F24",
+      "text": "cwd trust boundary accepted and documented",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "product decision about delegation trust scope"
+    },
+    {
+      "id": "F25",
+      "text": "sealed spec text is stale",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "sealed history is immutable"
+    },
+    {
+      "id": "F26",
+      "text": "agy quota exhausted during verification",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "quota resets in ~2h33m; retry afterwards"
+    },
+    {
+      "id": "F27",
+      "text": "live agent-level tool call still unverified",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "needs a fresh session"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}
