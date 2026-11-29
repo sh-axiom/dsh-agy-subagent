@@ -37,6 +37,22 @@ dsh plugin --profile <name> add dsh-agy-subagent
         maxDepth: provider-managed
 ```
 
+### 从已发布的插件索引安装
+
+本包通过自托管的 format-1 索引发布，DSH 用户不必知道具体提交哈希即可安装：
+
+1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
+2. 插件 → **发现** → **添加索引源**：
+   `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 / 0.1.1 / 0.1.2）。
+
+索引中的版本都固定到发布提交，安装结果可复现：
+
+```bash
+# 与索引等价、指向最新版本的显式安装命令
+dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent.git#<发布提交>
+```
+
 ## 配置
 
 可在 Profile 的 `cordis.patch.yml` 或插件配置界面中配置 `subagent-agy`。

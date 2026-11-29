@@ -37,6 +37,23 @@ The bundle ships a `cordis.patch.yml` layer that inserts two host rows:
         maxDepth: provider-managed
 ```
 
+### Install from the published plugin index
+
+This package is published through a self-hosted format-1 index, so DSH users can install it
+without knowing a commit hash:
+
+1. Turn on **Custom plugin indexes** (Plugins page → Experimental plugins → More).
+2. Plugins → **Discover** → **Add index source**:
+   `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
+3. Pick `dsh-agy-subagent` and install the version you want (0.1.0, 0.1.1, or 0.1.2).
+
+Versions are pinned to release commits, so an install is reproducible:
+
+```bash
+# the equivalent explicit spec for the newest release
+dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent.git#<release commit>
+```
+
 ## Configuration
 
 Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configuration UI).

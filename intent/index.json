@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 76,
+  "revision": 81,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -3681,6 +3681,235 @@
         "dispositions_sha256": "cc409d642c7f77dc5b7e628a712ba3245b288ea7db187b27cad77b75b5a95d00"
       },
       "sealed_git_revision": "7da0ef29583e72ca8345bd73db03915c56d1ec4a"
+    },
+    "INT-005": {
+      "id": "INT-005",
+      "title": "Document the published index install path",
+      "request": "把已发布的 GitHub + index.json 安装路径写进 README（中英文），让用户不需要提交哈希就能安装",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-004",
+      "source": "INT-004",
+      "requirements": {
+        "R19": "README.md and README.zh.md document adding the published index source in Discover and the equivalent explicit git spec, and the documented index URL is the one actually served"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-005/intent.md",
+        "spec": "spec/INT-005.md",
+        "plan": "plans/INT-005.md",
+        "delivery": "delivery/INT-005.md",
+        "feedback": "feedback/INT-005.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-005.md",
+        "plan": "plans/INT-005.md",
+        "delivery": "delivery/INT-005.md",
+        "feedback": "feedback/INT-005.md",
+        "intent": "intent/INT-005/intent.md",
+        "evidence": "evidence/INT-005/verification.json"
+      },
+      "evidence": {
+        "R19": {
+          "path": "evidence/INT-005/docs-records-1-1.json",
+          "proof_sha256": "02514ceab2bb21c228a4e3be310c51ca58915f1e41d96e090c58c0d6da90e1a5",
+          "result": "pass",
+          "command": "node --input-type=module -e \"import { parseMarketIndex } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const url = 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json';for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes(url)) throw new Error('url missing in ' + f); if (!/Discover|发现/.test(t)) throw new Error('discover steps missing in ' + f); }const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);const idx = parseMarketIndex(await r.json(), url);const versions = idx.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.2')) throw new Error('served index lacks 0.1.2');const dv = readFileSync('delivery/INT-005.md','utf8'); if (!dv.includes('R19')) throw new Error('delivery missing R19');const m5 = JSON.parse(readFileSync('task5.json','utf8')); if (m5.intent.id !== 'INT-005') throw new Error('manifest');console.log('served index valid, versions:', versions.join(','))\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T10:54:08.340534+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "02514ceab2bb21c228a4e3be310c51ca58915f1e41d96e090c58c0d6da90e1a5",
+            "started_at": "2026-11-29T10:54:07.648139+00:00",
+            "finished_at": "2026-11-29T10:54:08.331171+00:00",
+            "executed_intent_revision": 7,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --input-type=module -e \"import { parseMarketIndex } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const url = 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json';for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes(url)) throw new Error('url missing in ' + f); if (!/Discover|发现/.test(t)) throw new Error('discover steps missing in ' + f); }const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);const idx = parseMarketIndex(await r.json(), url);const versions = idx.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.2')) throw new Error('served index lacks 0.1.2');const dv = readFileSync('delivery/INT-005.md','utf8'); if (!dv.includes('R19')) throw new Error('delivery missing R19');const m5 = JSON.parse(readFileSync('task5.json','utf8')); if (m5.intent.id !== 'INT-005') throw new Error('manifest');console.log('served index valid, versions:', versions.join(','))\"",
+              "requirements": [
+                "R19"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-005.md",
+                "feedback/INT-005.md",
+                "task5.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "network": "https://raw.githubusercontent.com (read-only fetch)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --input-type=module -e \"import { parseMarketIndex } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const url = 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json';for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes(url)) throw new Error('url missing in ' + f); if (!/Discover|发现/.test(t)) throw new Error('discover steps missing in ' + f); }const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);const idx = parseMarketIndex(await r.json(), url);const versions = idx.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.2')) throw new Error('served index lacks 0.1.2');const dv = readFileSync('delivery/INT-005.md','utf8'); if (!dv.includes('R19')) throw new Error('delivery missing R19');const m5 = JSON.parse(readFileSync('task5.json','utf8')); if (m5.intent.id !== 'INT-005') throw new Error('manifest');console.log('served index valid, versions:', versions.join(','))\"",
+              "requirements": {
+                "R19": "README.md and README.zh.md document adding the published index source in Discover and the equivalent explicit git spec, and the documented index URL is the one actually served"
+              },
+              "acceptance_sha256": "54724407bfa6204c1d3079481cefd6c61ce25a244b379f935f4b28eca088ce91",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "README.md": "7a7713193e6c722029780558f0d09ceb6a49d2b4c24baa1e5081fb02fa9a3fd1",
+                "README.zh.md": "8a48800b16112b35e10350196aa1dd6a29b3cf8c8bf963f8a73941db547ca647",
+                "delivery/INT-005.md": "d1ac05f51c321ea18067c73f7e7adb57b0de84364de1fb9796c4879119726a34",
+                "feedback/INT-005.md": "708ba68ea8e71af0fd2beabecf180c486c9089302d443422087914c97795bc2d",
+                "task5.json": "361cf01a111c107a7dccf3ded41af3f5e29ddb999dd154507ecccff519f825b6"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "https://raw.githubusercontent.com (read-only fetch)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T10:54:08.340538+00:00",
+            "revalidated_at": "2026-11-29T10:54:08.340540+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F28",
+          "text": "index is self-hosted, not official; documented",
+          "disposition": "resolved",
+          "evidence": "README.md",
+          "evidence_sha256": "7a7713193e6c722029780558f0d09ceb6a49d2b4c24baa1e5081fb02fa9a3fd1",
+          "recorded_at": "2026-11-29T10:54:08.340584+00:00"
+        },
+        {
+          "id": "F29",
+          "text": "npm install form absent until publish completes",
+          "disposition": "deferred",
+          "reason": "npm authentication blocked",
+          "owner": "user",
+          "recorded_at": "2026-11-29T10:54:08.340588+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T10:54:08.341207+00:00"
+        }
+      ],
+      "revision": 11,
+      "created_at": "2026-11-29T10:53:43.640848+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-005.md",
+            "sha256": "83b0b79023338ce9ed6063d7b844d7ab8ea74674c4da46842d74a10a086fa8d8",
+            "attached_at": "2026-11-29T10:54:02.366781+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-005.md",
+            "sha256": "e3155436cd98f76d26910a5775c4920b781fdcbf7da6e7c2135c36f9bcae1d28",
+            "attached_at": "2026-11-29T10:54:02.366935+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-005.md",
+            "sha256": "d1ac05f51c321ea18067c73f7e7adb57b0de84364de1fb9796c4879119726a34",
+            "attached_at": "2026-11-29T10:54:02.367110+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-005.md",
+            "sha256": "708ba68ea8e71af0fd2beabecf180c486c9089302d443422087914c97795bc2d",
+            "attached_at": "2026-11-29T10:54:02.367308+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "ed0ba839b72a4074bba0dd387c96fb55",
+          "owner": "dsh-agent (lead)",
+          "pid": 299227,
+          "acquired_at": "2026-11-29T10:54:02.366591+00:00",
+          "expires_at": "2026-11-29T11:09:02.366591+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "a29cc7552fc9467399dc89e5e4e46b6c",
+          "owner": "dsh-agent (lead)",
+          "pid": 299670,
+          "acquired_at": "2026-11-29T10:54:07.606171+00:00",
+          "expires_at": "2026-11-29T11:09:07.606171+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "7224962f21124069b5e5161bdf3a727c",
+          "intent_id": "INT-005",
+          "proof_name": "docs-records",
+          "kind": "records",
+          "requirements": [
+            "R19"
+          ],
+          "path": "evidence/INT-005/docs-records-1-1.json",
+          "proof_sha256": "02514ceab2bb21c228a4e3be310c51ca58915f1e41d96e090c58c0d6da90e1a5",
+          "command": "node --input-type=module -e \"import { parseMarketIndex } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const url = 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json';for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes(url)) throw new Error('url missing in ' + f); if (!/Discover|发现/.test(t)) throw new Error('discover steps missing in ' + f); }const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);const idx = parseMarketIndex(await r.json(), url);const versions = idx.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.2')) throw new Error('served index lacks 0.1.2');const dv = readFileSync('delivery/INT-005.md','utf8'); if (!dv.includes('R19')) throw new Error('delivery missing R19');const m5 = JSON.parse(readFileSync('task5.json','utf8')); if (m5.intent.id !== 'INT-005') throw new Error('manifest');console.log('served index valid, versions:', versions.join(','))\"",
+          "contract_sha256": "238d4e185c888a3b235357efdc98b10ab044422dba9466f3f8ef299ff3cf87fe",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const url = 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json';for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes(url)) throw new Error('url missing in ' + f); if (!/Discover|发现/.test(t)) throw new Error('discover steps missing in ' + f); }const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);const idx = parseMarketIndex(await r.json(), url);const versions = idx.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.2')) throw new Error('served index lacks 0.1.2');const dv = readFileSync('delivery/INT-005.md','utf8'); if (!dv.includes('R19')) throw new Error('delivery missing R19');const m5 = JSON.parse(readFileSync('task5.json','utf8')); if (m5.intent.id !== 'INT-005') throw new Error('manifest');console.log('served index valid, versions:', versions.join(','))\"",
+            "requirements": [
+              "R19"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-005.md",
+              "feedback/INT-005.md",
+              "task5.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "network": "https://raw.githubusercontent.com (read-only fetch)",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:54:07.648139+00:00",
+          "finished_at": "2026-11-29T10:54:08.331171+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:54:08.335306+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-005/docs-records-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:54:08.340548+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T10:54:08.341210+00:00"
     }
   }
 }

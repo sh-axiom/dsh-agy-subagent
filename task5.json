@@ -1,0 +1,73 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-005",
+    "title": "Document the published index install path",
+    "request": "把已发布的 GitHub + index.json 安装路径写进 README（中英文），让用户不需要提交哈希就能安装",
+    "owner": "dsh-agent (lead)",
+    "source": "INT-004",
+    "requirements": {
+      "R19": "README.md and README.zh.md document adding the published index source in Discover and the equivalent explicit git spec, and the documented index URL is the one actually served"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-005.md",
+    "plan": "plans/INT-005.md",
+    "delivery": "delivery/INT-005.md",
+    "feedback": "feedback/INT-005.md"
+  },
+  "proofs": [
+    {
+      "name": "docs-records",
+      "kind": "records",
+      "command": "node --input-type=module -e \"import { parseMarketIndex } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const url = 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json';for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes(url)) throw new Error('url missing in ' + f); if (!/Discover|发现/.test(t)) throw new Error('discover steps missing in ' + f); }const r = await fetch(url); if (!r.ok) throw new Error('fetch ' + r.status);const idx = parseMarketIndex(await r.json(), url);const versions = idx.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.2')) throw new Error('served index lacks 0.1.2');const dv = readFileSync('delivery/INT-005.md','utf8'); if (!dv.includes('R19')) throw new Error('delivery missing R19');const m5 = JSON.parse(readFileSync('task5.json','utf8')); if (m5.intent.id !== 'INT-005') throw new Error('manifest');console.log('served index valid, versions:', versions.join(','))\"",
+      "subjects": [
+        "README.md",
+        "README.zh.md",
+        "delivery/INT-005.md",
+        "feedback/INT-005.md",
+        "task5.json"
+      ],
+      "spec": false,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "network": "https://raw.githubusercontent.com (read-only fetch)"
+      },
+      "requirements": [
+        "R19"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-005/",
+    "task5.json",
+    "README.md",
+    "README.zh.md",
+    "spec/INT-005.md",
+    "plans/INT-005.md",
+    "delivery/INT-005.md",
+    "feedback/INT-005.md",
+    "intent/INT-005/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F28",
+      "text": "index is self-hosted, not official; documented",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "README.md"
+    },
+    {
+      "id": "F29",
+      "text": "npm install form absent until publish completes",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "npm authentication blocked"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}
