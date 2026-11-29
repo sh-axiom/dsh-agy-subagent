@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 141,
+  "revision": 142,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -6462,7 +6462,7 @@
         "R35": "The public-repository audit is recorded with the GLM-5.4 (ARK Agent Plan) verdict, per-class findings, and the residual-exposure remediation options",
         "R36": "Shipped scripts no longer contain hard-coded absolute paths to the DSH installation"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -6988,9 +6988,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:32:34.697875+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:32:51.620639+00:00"
         }
       ],
-      "revision": 12,
+      "revision": 13,
       "created_at": "2026-11-29T11:31:37.642956+00:00",
       "artifact_versions": {
         "spec": [
@@ -7096,7 +7102,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:32:34.697882+00:00",
+      "transitioned_at": "2026-11-29T11:32:51.620646+00:00",
       "claim_history": [
         {
           "claim_id": "6b3630604c4443938820dfd00f99d978",
@@ -7106,7 +7112,12 @@
           "expires_at": "2026-11-29T11:47:34.469357+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-012.md",
+        "document_sha256": "0ebdbe4ba693e68e33c158402b210d4470d2a8cceacf76574f340d7410b99316",
+        "dispositions_sha256": "28ce1aed296de50e90873b3c7d7859f750f5e24e4689ede2005f49886a1eaf15"
+      }
     }
   }
 }
