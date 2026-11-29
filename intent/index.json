@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 71,
+  "revision": 75,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -2941,7 +2941,7 @@
         "R17": "The diagnostic surfaces the CLI one-line reason (quota/model errors) in bounded safe form, and this failure shape is covered by a test",
         "R18": "Package 0.1.2 passes the unit suite and, once the account quota resets, a real provider end-to-end run; the published index pins 0.1.2"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -2967,7 +2967,7 @@
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T10:51:03.757542+00:00",
+          "recorded_at": "2026-11-29T10:51:24.510667+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -3044,10 +3044,18 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T10:51:03.757558+00:00",
-            "revalidated_at": "2026-11-29T10:51:03.757560+00:00",
-            "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it"
-          }
+            "checked_at": "2026-11-29T10:51:24.510672+00:00",
+            "revalidated_at": "2026-11-29T10:51:24.510673+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:51:03.757558+00:00",
+              "revalidated_at": "2026-11-29T10:51:03.757560+00:00",
+              "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it",
+              "dependencies_sha256": "2ba8e663a993e964a42c6f82e8d1a4863b2e1ce76228f389d266cdaabe50c4ff"
+            }
+          ]
         },
         "R16": {
           "path": "evidence/INT-004/package-tests-1-1.json",
@@ -3055,7 +3063,7 @@
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T10:51:03.757542+00:00",
+          "recorded_at": "2026-11-29T10:51:24.510667+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -3132,10 +3140,18 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T10:51:03.757558+00:00",
-            "revalidated_at": "2026-11-29T10:51:03.757560+00:00",
-            "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it"
-          }
+            "checked_at": "2026-11-29T10:51:24.510672+00:00",
+            "revalidated_at": "2026-11-29T10:51:24.510673+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:51:03.757558+00:00",
+              "revalidated_at": "2026-11-29T10:51:03.757560+00:00",
+              "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it",
+              "dependencies_sha256": "2ba8e663a993e964a42c6f82e8d1a4863b2e1ce76228f389d266cdaabe50c4ff"
+            }
+          ]
         },
         "R17": {
           "path": "evidence/INT-004/package-tests-1-1.json",
@@ -3143,7 +3159,7 @@
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T10:51:03.757542+00:00",
+          "recorded_at": "2026-11-29T10:51:24.510667+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -3220,27 +3236,35 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T10:51:03.757558+00:00",
-            "revalidated_at": "2026-11-29T10:51:03.757560+00:00",
-            "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it"
-          }
+            "checked_at": "2026-11-29T10:51:24.510672+00:00",
+            "revalidated_at": "2026-11-29T10:51:24.510673+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:51:03.757558+00:00",
+              "revalidated_at": "2026-11-29T10:51:03.757560+00:00",
+              "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it",
+              "dependencies_sha256": "2ba8e663a993e964a42c6f82e8d1a4863b2e1ce76228f389d266cdaabe50c4ff"
+            }
+          ]
         },
         "R18": {
-          "path": "evidence/INT-004/release-records-1-2.json",
-          "proof_sha256": "2ab59875e7e63c250d09a79b6e5ee81590c7acf499f32223aef2055edb1b7077",
+          "path": "evidence/INT-004/release-records-1-3.json",
+          "proof_sha256": "0d6dab8344439560bbd383fe2c493f63c662e2a68cd830eafa0d09e4605e8df8",
           "result": "pass",
           "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.2') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2']) if (!versions.includes(v)) throw new Error('missing ' + v);const v12 = p.plugins[0].versions.find(v => v.version === '0.1.2');const spec = marketInstallTarget(p.plugins[0].name, v12).spec;if (!spec.startsWith('git+https://github.com/sh-axiom/dsh-agy-subagent.git#')) throw new Error('spec ' + spec);const review = readFileSync('reviews/INT-004-cross-model.md','utf8');for (const m of ['Gemini 4 Argon','Claude','Codex']) if (!review.includes(m)) throw new Error('review missing ' + m);const d = readFileSync('delivery/INT-004.md','utf8'); for (const r of ['R15','R16','R17','R18']) if (!d.includes(r)) throw new Error('missing ' + r);const m4 = JSON.parse(readFileSync('task4.json','utf8')); if (m4.intent.id !== 'INT-004') throw new Error('manifest');console.log('index pins 0.1.2:', spec)\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T10:51:03.758494+00:00",
+          "recorded_at": "2026-11-29T10:51:24.511189+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "2ab59875e7e63c250d09a79b6e5ee81590c7acf499f32223aef2055edb1b7077",
-            "started_at": "2026-11-29T10:51:03.670751+00:00",
-            "finished_at": "2026-11-29T10:51:03.742597+00:00",
-            "executed_intent_revision": 8,
+            "proof_sha256": "0d6dab8344439560bbd383fe2c493f63c662e2a68cd830eafa0d09e4605e8df8",
+            "started_at": "2026-11-29T10:51:24.443921+00:00",
+            "finished_at": "2026-11-29T10:51:24.501206+00:00",
+            "executed_intent_revision": 16,
             "executed_iteration_id": "IT1",
-            "executed_state": "active"
+            "executed_state": "delivered"
           },
           "applicability": {
             "contract": {
@@ -3274,7 +3298,7 @@
               "spec_sha256": null,
               "subjects": {
                 "delivery/INT-004.md": "d3860e2dac47c1feb07f7dd4e6687fd19580ad48cd2b4e6b33d358427fd08e6b",
-                "index.json": "feef24a76f39d61b178e06480301191e2c1e3047372e7a9cd171a83eada25684",
+                "index.json": "4ac86d9da29f76004893a7317068f659fea97af5255ed04deebace02b9c29652",
                 "package.json": "fd831d1162f035ae277cd11c136cb9ef6866d8e56a418181d4ca08ebd60503c8",
                 "reviews/INT-004-cross-model.md": "08357ba4dc30373f6f1d16fd1e9a92472fab9c42aac47c9ff12dd37a5a338370",
                 "task4.json": "8c5416667cf1d8aa54a418706858043584518fb300b02a9ad952849bdff68aed"
@@ -3290,9 +3314,9 @@
                 "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
               }
             },
-            "checked_at": "2026-11-29T10:51:03.758505+00:00",
-            "revalidated_at": "2026-11-29T10:51:03.758508+00:00",
-            "reason": "needs real execution: no current evidence"
+            "checked_at": "2026-11-29T10:51:24.511192+00:00",
+            "revalidated_at": "2026-11-29T10:51:24.511193+00:00",
+            "reason": "needs real execution: R18: scoped dependency changed: source/test/config: index.json; R18: receipt does not match current dependency: subjects"
           }
         }
       },
@@ -3385,9 +3409,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T10:51:03.762333+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T10:51:46.537041+00:00"
         }
       ],
-      "revision": 15,
+      "revision": 19,
       "created_at": "2026-11-29T10:49:51.953371+00:00",
       "artifact_versions": {
         "spec": [
@@ -3560,17 +3590,65 @@
           "finished_at": "2026-11-29T10:51:03.742597+00:00",
           "runner": "project_chain.flow",
           "recorded_at": "2026-11-29T10:51:03.747498+00:00",
+          "status": "superseded",
+          "resolution": {
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-004/release-records-1-3.json"
+            ],
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:51:24.511213+00:00"
+          }
+        },
+        {
+          "run_id": "5c13f1e5eb8d4d38b9e4ed950919966b",
+          "intent_id": "INT-004",
+          "proof_name": "release-records",
+          "kind": "records",
+          "requirements": [
+            "R18"
+          ],
+          "path": "evidence/INT-004/release-records-1-3.json",
+          "proof_sha256": "0d6dab8344439560bbd383fe2c493f63c662e2a68cd830eafa0d09e4605e8df8",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.2') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2']) if (!versions.includes(v)) throw new Error('missing ' + v);const v12 = p.plugins[0].versions.find(v => v.version === '0.1.2');const spec = marketInstallTarget(p.plugins[0].name, v12).spec;if (!spec.startsWith('git+https://github.com/sh-axiom/dsh-agy-subagent.git#')) throw new Error('spec ' + spec);const review = readFileSync('reviews/INT-004-cross-model.md','utf8');for (const m of ['Gemini 4 Argon','Claude','Codex']) if (!review.includes(m)) throw new Error('review missing ' + m);const d = readFileSync('delivery/INT-004.md','utf8'); for (const r of ['R15','R16','R17','R18']) if (!d.includes(r)) throw new Error('missing ' + r);const m4 = JSON.parse(readFileSync('task4.json','utf8')); if (m4.intent.id !== 'INT-004') throw new Error('manifest');console.log('index pins 0.1.2:', spec)\"",
+          "contract_sha256": "cea7cefb17d16444b8e98dd45844ccd09328200fd885c0da66024590af973b72",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.2') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2']) if (!versions.includes(v)) throw new Error('missing ' + v);const v12 = p.plugins[0].versions.find(v => v.version === '0.1.2');const spec = marketInstallTarget(p.plugins[0].name, v12).spec;if (!spec.startsWith('git+https://github.com/sh-axiom/dsh-agy-subagent.git#')) throw new Error('spec ' + spec);const review = readFileSync('reviews/INT-004-cross-model.md','utf8');for (const m of ['Gemini 4 Argon','Claude','Codex']) if (!review.includes(m)) throw new Error('review missing ' + m);const d = readFileSync('delivery/INT-004.md','utf8'); for (const r of ['R15','R16','R17','R18']) if (!d.includes(r)) throw new Error('missing ' + r);const m4 = JSON.parse(readFileSync('task4.json','utf8')); if (m4.intent.id !== 'INT-004') throw new Error('manifest');console.log('index pins 0.1.2:', spec)\"",
+            "requirements": [
+              "R18"
+            ],
+            "subjects": [
+              "delivery/INT-004.md",
+              "index.json",
+              "package.json",
+              "reviews/INT-004-cross-model.md",
+              "task4.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "node>=24.9.0",
+              "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:51:24.443921+00:00",
+          "finished_at": "2026-11-29T10:51:24.501206+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:51:24.505077+00:00",
           "status": "registered",
           "resolution": {
             "kind": "registered",
-            "evidence_path": "evidence/INT-004/release-records-1-2.json",
+            "evidence_path": "evidence/INT-004/release-records-1-3.json",
             "reason": "registered or superseded by a successful flow",
-            "at": "2026-11-29T10:51:03.758552+00:00"
+            "at": "2026-11-29T10:51:24.511204+00:00"
           }
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T10:51:03.762348+00:00",
+      "transitioned_at": "2026-11-29T10:51:46.537048+00:00",
       "claim_history": [
         {
           "claim_id": "b358397d497b48c79f78d0c24bf5454c",
@@ -3587,8 +3665,21 @@
           "acquired_at": "2026-11-29T10:51:03.644731+00:00",
           "expires_at": "2026-11-29T11:06:03.644731+00:00",
           "outcome": "completed"
+        },
+        {
+          "claim_id": "b06f8b4ff717460195c8cb842a069aa5",
+          "owner": "dsh-agent (lead)",
+          "pid": 292735,
+          "acquired_at": "2026-11-29T10:51:24.426201+00:00",
+          "expires_at": "2026-11-29T11:06:24.426201+00:00",
+          "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-004.md",
+        "document_sha256": "d1c777fedf0df5d76dab5df081d0022a3e2c24279d8ec4761d27fc5cf7ad277b",
+        "dispositions_sha256": "cc409d642c7f77dc5b7e628a712ba3245b288ea7db187b27cad77b75b5a95d00"
+      }
     }
   }
 }
