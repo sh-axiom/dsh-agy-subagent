@@ -10,6 +10,7 @@ sealed artifacts. Machine-readable rows are appended to `capability-log.jsonl`.
 | 1 | Write the whole plugin package (14 files) from a written prompt | gemini-4-hydrogen-xhigh | accept-edits + skip-permissions | ~35 min wall (one turn) | 445,676 (in 356,221 / out 89,455 / think 55,255; cache-read 4.1 M informational) | SUCCESS — files produced, `node --test` 16/16 at that time |
 | 2 | Independent contract-conformance code review | gemini-4-argon-high | accept-edits + skip-permissions | ~10 min | 0 reported (turn failed pre-answer) | ERROR — CLI network errors (`aicode fetch_config`, `listExperiments`) ended the turn with no review report |
 | 3 | Provider end-to-end run through DSH helpers (`scripts/provider-e2e.mjs`) | gemini-4-argon-high | plugin defaults (accept-edits + skip-permissions) | 38.0 s | 14,757 (in 14,356 / out 401 / think 209; cache-read 15,498) | SUCCESS — `stopReason: completed`, `e2e.txt` verified `E2E_OK` |
+| 3b | Same end-to-end run on 0.1.3, repeatedly | gemini-4-argon-high | plugin defaults | 6.6 s | 0 (rejected pre-model) | ERROR — `RESOURCE_EXHAUSTED 429`; the diagnostic carried `cli: Individual quota reached … Resets in 2h10m37s`, which is the intended parent-facing surface |
 | 4 | Integration probe (`scripts/probe-agy.mjs`) | gemini-4-argon-high | accept-edits + skip-permissions | 51.2 s | 14,823 (in 14,382 / out 441 / think 264) | SUCCESS — created and `cat`-ed `probe.txt` |
 
 ## Observations on agy as a delegated subagent

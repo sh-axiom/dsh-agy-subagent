@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 98,
+  "revision": 104,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -4639,6 +4639,339 @@
         "dispositions_sha256": "2a1b8613dff1d1dfe49871d97d4e3238f51a9990d86d7c025a525dad66cc77e2"
       },
       "sealed_git_revision": "1ad808485ae1d057f433ace18adc114cbed4441b"
+    },
+    "INT-007": {
+      "id": "INT-007",
+      "title": "Record the live quota surface and the deferred end-to-end run",
+      "request": "额度恢复窗口内尝试真实 e2e；实际遇到 429 配额耗尽，插件按设计把 CLI 原因串透出给父代理；把这次实测记录留痕，e2e 继续 deferred",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-006",
+      "source": "INT-006",
+      "requirements": {
+        "R23": "An actual quota-exhausted run through the provider surfaces stopReason error with the CLI's reset hint in the bounded diagnostic, and that observation is recorded",
+        "R24": "The served format-1 index resolves to a commit that exists (the pin matches a reachable commit) and the deferred live run is recorded with the reset window"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-007/intent.md",
+        "spec": "spec/INT-007.md",
+        "plan": "plans/INT-007.md",
+        "delivery": "delivery/INT-007.md",
+        "feedback": "feedback/INT-007.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-007.md",
+        "plan": "plans/INT-007.md",
+        "delivery": "delivery/INT-007.md",
+        "feedback": "feedback/INT-007.md",
+        "intent": "intent/INT-007/intent.md",
+        "evidence": "evidence/INT-007/verification.json"
+      },
+      "evidence": {
+        "R23": {
+          "path": "evidence/INT-007/live-records-1-1.json",
+          "proof_sha256": "8816272d2447cd55d2e9f26195f451235e7ed167b93204e891f61e2c8ab97629",
+          "result": "pass",
+          "command": "python3 -c \"import json,pathlib,urllib.request;e=json.loads(pathlib.Path('evidence/INT-007/quota-surface.json').read_text());assert e['stopReason']=='error', 'stop reason';assert 'Individual quota reached' in e['diagnostic'] and 'Resets in' in e['diagnostic'], 'diagnostic';rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];assert any(r.get('task','').startswith('live-quota-surface') for r in rows), 'log row';d=pathlib.Path('delivery/INT-007.md').read_text(); assert 'R23' in d and 'R24' in d, 'delivery';m=json.loads(pathlib.Path('task7.json').read_text()); assert m['intent']['id']=='INT-007', 'manifest';print('live quota surface recorded; rows:', len(rows))\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:04:40.426707+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "8816272d2447cd55d2e9f26195f451235e7ed167b93204e891f61e2c8ab97629",
+            "started_at": "2026-11-29T11:04:37.993042+00:00",
+            "finished_at": "2026-11-29T11:04:38.041259+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import json,pathlib,urllib.request;e=json.loads(pathlib.Path('evidence/INT-007/quota-surface.json').read_text());assert e['stopReason']=='error', 'stop reason';assert 'Individual quota reached' in e['diagnostic'] and 'Resets in' in e['diagnostic'], 'diagnostic';rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];assert any(r.get('task','').startswith('live-quota-surface') for r in rows), 'log row';d=pathlib.Path('delivery/INT-007.md').read_text(); assert 'R23' in d and 'R24' in d, 'delivery';m=json.loads(pathlib.Path('task7.json').read_text()); assert m['intent']['id']=='INT-007', 'manifest';print('live quota surface recorded; rows:', len(rows))\"",
+              "requirements": [
+                "R23"
+              ],
+              "subjects": [
+                "delivery/INT-007.md",
+                "docs/recon/capability-log.jsonl",
+                "evidence/INT-007/quota-surface.json",
+                "task7.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import json,pathlib,urllib.request;e=json.loads(pathlib.Path('evidence/INT-007/quota-surface.json').read_text());assert e['stopReason']=='error', 'stop reason';assert 'Individual quota reached' in e['diagnostic'] and 'Resets in' in e['diagnostic'], 'diagnostic';rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];assert any(r.get('task','').startswith('live-quota-surface') for r in rows), 'log row';d=pathlib.Path('delivery/INT-007.md').read_text(); assert 'R23' in d and 'R24' in d, 'delivery';m=json.loads(pathlib.Path('task7.json').read_text()); assert m['intent']['id']=='INT-007', 'manifest';print('live quota surface recorded; rows:', len(rows))\"",
+              "requirements": {
+                "R23": "An actual quota-exhausted run through the provider surfaces stopReason error with the CLI's reset hint in the bounded diagnostic, and that observation is recorded"
+              },
+              "acceptance_sha256": "fe22e87f43e89a8b7832fb8ff7064b6c6695e472ec9be213e1eeccc065296357",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "delivery/INT-007.md": "33d687addbc8e12c276903c365d3179889f2d78b2cbdbc90d275f060eed35168",
+                "docs/recon/capability-log.jsonl": "7a03dbe505e640ff8da55fa646f0d14ba654a09d3a75b987e01472fa6dc8f59c",
+                "evidence/INT-007/quota-surface.json": "28590b2cf3f65f89d162268171c03e9f4688d0a554007de99bef444646c41cc2",
+                "task7.json": "752ba7400bd67c6ceccd0d0a8d7d0f10c7d6140bcfab88d0066d8ce5bae9d7df"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-11-29T11:04:40.426717+00:00",
+            "revalidated_at": "2026-11-29T11:04:40.426719+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R24": {
+          "path": "evidence/INT-007/served-index-1-1.json",
+          "proof_sha256": "35792e1bd94f686d631b2439b3ecdce24a47b81739b9fce535c0cf0d86c8d698",
+          "result": "pass",
+          "command": "python3 -c \"import json,urllib.request;idx=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json', timeout=20));v=idx['plugins'][0]['versions'][0];assert v['version']=='0.1.3', 'version %s' % v['version'];c=v['source']['commit'];urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/%s/package.json' % c, timeout=20);print('served index pins reachable commit', c[:7])\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:04:40.426964+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "35792e1bd94f686d631b2439b3ecdce24a47b81739b9fce535c0cf0d86c8d698",
+            "started_at": "2026-11-29T11:04:38.057155+00:00",
+            "finished_at": "2026-11-29T11:04:40.378319+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import json,urllib.request;idx=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json', timeout=20));v=idx['plugins'][0]['versions'][0];assert v['version']=='0.1.3', 'version %s' % v['version'];c=v['source']['commit'];urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/%s/package.json' % c, timeout=20);print('served index pins reachable commit', c[:7])\"",
+              "requirements": [
+                "R24"
+              ],
+              "subjects": [
+                "index.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "network": "raw.githubusercontent.com (read-only)",
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import json,urllib.request;idx=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json', timeout=20));v=idx['plugins'][0]['versions'][0];assert v['version']=='0.1.3', 'version %s' % v['version'];c=v['source']['commit'];urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/%s/package.json' % c, timeout=20);print('served index pins reachable commit', c[:7])\"",
+              "requirements": {
+                "R24": "The served format-1 index resolves to a commit that exists (the pin matches a reachable commit) and the deferred live run is recorded with the reset window"
+              },
+              "acceptance_sha256": "8c5bf165369832c7a87858b7334ac588764d6fdf4056fdb84e27ec2914c77d9e",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "index.json": "c667db9fb7cc769fa396c989bf8c07c6a66e2de8593a68e2066a487c0b9d7c1b"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "raw.githubusercontent.com (read-only)",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-11-29T11:04:40.426969+00:00",
+            "revalidated_at": "2026-11-29T11:04:40.426970+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F36",
+          "text": "free-tier quota is a small request allowance, not a clean window",
+          "disposition": "deferred",
+          "reason": "provider-side quota; the reset hint is surfaced and the live run waits for the allowance",
+          "owner": "user",
+          "recorded_at": "2026-11-29T11:04:40.427002+00:00"
+        },
+        {
+          "id": "F37",
+          "text": "raw CDN lag after a force-push served a dangling pin briefly",
+          "disposition": "resolved",
+          "evidence": "index.json",
+          "evidence_sha256": "c667db9fb7cc769fa396c989bf8c07c6a66e2de8593a68e2066a487c0b9d7c1b",
+          "recorded_at": "2026-11-29T11:04:40.427035+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T11:04:40.427870+00:00"
+        }
+      ],
+      "revision": 12,
+      "created_at": "2026-11-29T11:03:56.751958+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-007.md",
+            "sha256": "76c8e44039556f517a01c9cdfe2a7b2de4106ab454ee486c8e9d5ede2ff2d1f6",
+            "attached_at": "2026-11-29T11:04:33.354969+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-007.md",
+            "sha256": "81f9d8bb75efe67874032f18fc6f0ed212594b745fc54443874f72572bce7b3c",
+            "attached_at": "2026-11-29T11:04:33.355233+00:00"
+          },
+          {
+            "path": "plans/INT-007.md",
+            "sha256": "e310de794d5a6dc90206bd21ee96116ac9122ac159cfeaa4988e6d0012eca4d3",
+            "attached_at": "2026-11-29T11:04:37.959427+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-007.md",
+            "sha256": "33d687addbc8e12c276903c365d3179889f2d78b2cbdbc90d275f060eed35168",
+            "attached_at": "2026-11-29T11:04:33.355515+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-007.md",
+            "sha256": "9d536eaf3e2d9a9138fdf07bf81b0313e1975028de641321c3ea396c0a9aaa0e",
+            "attached_at": "2026-11-29T11:04:33.355885+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "2cc7fe7710ee41448e4e20acb6f08d32",
+          "owner": "dsh-agent (lead)",
+          "pid": 333006,
+          "acquired_at": "2026-11-29T11:04:33.354657+00:00",
+          "expires_at": "2026-11-29T11:19:33.354657+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "6f34bf378b254c3cb7a222ccc67a65c2",
+          "owner": "dsh-agent (lead)",
+          "pid": 333308,
+          "acquired_at": "2026-11-29T11:04:37.958671+00:00",
+          "expires_at": "2026-11-29T11:19:37.958671+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "4a26c6568d8943b69e9f803adbc1d4aa",
+          "intent_id": "INT-007",
+          "proof_name": "live-records",
+          "kind": "records",
+          "requirements": [
+            "R23"
+          ],
+          "path": "evidence/INT-007/live-records-1-1.json",
+          "proof_sha256": "8816272d2447cd55d2e9f26195f451235e7ed167b93204e891f61e2c8ab97629",
+          "command": "python3 -c \"import json,pathlib,urllib.request;e=json.loads(pathlib.Path('evidence/INT-007/quota-surface.json').read_text());assert e['stopReason']=='error', 'stop reason';assert 'Individual quota reached' in e['diagnostic'] and 'Resets in' in e['diagnostic'], 'diagnostic';rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];assert any(r.get('task','').startswith('live-quota-surface') for r in rows), 'log row';d=pathlib.Path('delivery/INT-007.md').read_text(); assert 'R23' in d and 'R24' in d, 'delivery';m=json.loads(pathlib.Path('task7.json').read_text()); assert m['intent']['id']=='INT-007', 'manifest';print('live quota surface recorded; rows:', len(rows))\"",
+          "contract_sha256": "a2f0c899bbe5818616100ff6bb75b91167555d220b0359cb82ad524a6ed97755",
+          "contract": {
+            "command": "python3 -c \"import json,pathlib,urllib.request;e=json.loads(pathlib.Path('evidence/INT-007/quota-surface.json').read_text());assert e['stopReason']=='error', 'stop reason';assert 'Individual quota reached' in e['diagnostic'] and 'Resets in' in e['diagnostic'], 'diagnostic';rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];assert any(r.get('task','').startswith('live-quota-surface') for r in rows), 'log row';d=pathlib.Path('delivery/INT-007.md').read_text(); assert 'R23' in d and 'R24' in d, 'delivery';m=json.loads(pathlib.Path('task7.json').read_text()); assert m['intent']['id']=='INT-007', 'manifest';print('live quota surface recorded; rows:', len(rows))\"",
+            "requirements": [
+              "R23"
+            ],
+            "subjects": [
+              "delivery/INT-007.md",
+              "docs/recon/capability-log.jsonl",
+              "evidence/INT-007/quota-surface.json",
+              "task7.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:04:37.993042+00:00",
+          "finished_at": "2026-11-29T11:04:38.041259+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:04:38.045824+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-007/live-records-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:04:40.426982+00:00"
+          }
+        },
+        {
+          "run_id": "abfed076991949cba432ed69a5e6457b",
+          "intent_id": "INT-007",
+          "proof_name": "served-index",
+          "kind": "records",
+          "requirements": [
+            "R24"
+          ],
+          "path": "evidence/INT-007/served-index-1-1.json",
+          "proof_sha256": "35792e1bd94f686d631b2439b3ecdce24a47b81739b9fce535c0cf0d86c8d698",
+          "command": "python3 -c \"import json,urllib.request;idx=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json', timeout=20));v=idx['plugins'][0]['versions'][0];assert v['version']=='0.1.3', 'version %s' % v['version'];c=v['source']['commit'];urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/%s/package.json' % c, timeout=20);print('served index pins reachable commit', c[:7])\"",
+          "contract_sha256": "60cf13ae03d204c7c71dc117eb21a0eac4fdf411df31d1e163aae50cf2f16f2b",
+          "contract": {
+            "command": "python3 -c \"import json,urllib.request;idx=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json', timeout=20));v=idx['plugins'][0]['versions'][0];assert v['version']=='0.1.3', 'version %s' % v['version'];c=v['source']['commit'];urllib.request.urlopen('https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/%s/package.json' % c, timeout=20);print('served index pins reachable commit', c[:7])\"",
+            "requirements": [
+              "R24"
+            ],
+            "subjects": [
+              "index.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "network": "raw.githubusercontent.com (read-only)",
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:04:38.057155+00:00",
+          "finished_at": "2026-11-29T11:04:40.378319+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:04:40.418348+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-007/served-index-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:04:40.426988+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T11:04:40.427874+00:00"
     }
   }
 }
