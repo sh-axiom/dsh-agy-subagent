@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 22,
+  "revision": 23,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -1933,7 +1933,7 @@
         "R103": "The recreated repository serves the sanitized history, all four advertised pins resolve to it, and the served index names this repository",
         "R104": "Pre-rewrite commit objects are no longer retrievable by SHA through the public raw or API endpoints, and the sanitization section of the public audit reflects the deletion and recreation"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -2195,9 +2195,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T12:25:53.061632+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T12:26:25.802210+00:00"
         }
       ],
-      "revision": 14,
+      "revision": 15,
       "created_at": "2026-11-29T12:25:23.495122+00:00",
       "artifact_versions": {
         "spec": [
@@ -2317,7 +2323,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T12:25:53.061642+00:00"
+      "transitioned_at": "2026-11-29T12:26:25.802219+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-101.md",
+        "document_sha256": "2ef4333b56125dfb8bf028343bfb1de4f5ee6e0d42c0c1836f24689e031f03ad",
+        "dispositions_sha256": "5d89729cd56262eb21c8dcc181d5c8d6669b9234c05bf3e6b8827163ad5b24c5"
+      }
     }
   }
 }
