@@ -53,6 +53,10 @@ dsh plugin --profile <name> add dsh-agy-subagent
 dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent.git#<发布提交>
 ```
 
+本插件只导入 DSH 运行时已提供的包，它们声明为**可选** peer，安装时不会再去装一份运行时副本。
+若包管理器仍尝试安装（0.1.2 及更早版本会），请升级到 0.1.3 或更新；那类失败会报
+`chmod ... EPERM`（指向 profile 里只读的运行时副本）。
+
 ## 配置
 
 可在 Profile 的 `cordis.patch.yml` 或插件配置界面中配置 `subagent-agy`。

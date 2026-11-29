@@ -54,6 +54,11 @@ Versions are pinned to release commits, so an install is reproducible:
 dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent.git#<release commit>
 ```
 
+The bundle imports only packages the DSH runtime already provides; they are declared as
+**optional** peers, so an installer never materializes a second copy of the runtime. If a package
+manager still tries to (older releases did), upgrade to 0.1.3 or later — the error names a
+`chmod ... EPERM` inside the profile's read-only runtime copy.
+
 ## Configuration
 
 Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configuration UI).

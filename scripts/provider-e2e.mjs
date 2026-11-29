@@ -4,15 +4,18 @@
  * minimal stand-in for the DSH Host context, then runs one real `agy` child through the
  * plugin's provider, DSH's own settlement helpers, and a real subprocess handle.
  *
- * Costs account quota; never run it from `node --test`. Run it from the DSH profile directory
- * so the `@deepseek-ai/*` peer packages resolve, e.g.:
- *   cd <DSH_HOME>/profiles/web && node <repo>/scripts/provider-e2e.mjs --cwd <repo>
+ * Costs account quota; never run it from `node --test`.
+ *
+ * The package imports the DSH runtime packages, which are not installed in this repository. To keep
+ * the repository free of `node_modules` (an install test must never see one), the script copies the
+ * package into `.scratch/e2e-pkg/`, links the runtime packages there, and imports that copy:
+ *   node scripts/provider-e2e.mjs --cwd <repo> [--model <id>]
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess';
+
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -20,7 +23,25 @@ function arg(name, fallback) {
 }
 
 const repo = resolve(arg('cwd', process.cwd()));
-const pkgPath = arg('package', join(repo, 'lib', 'index.js'));
+// Prepare an isolated importable copy so the repository itself stays node_modules-free.
+const { cpSync, symlinkSync, rmSync } = await import('node:fs');
+const scratchPkg = join(repo, '.scratch', 'e2e-pkg');
+rmSync(scratchPkg, { recursive: true, force: true });
+mkdirSync(scratchPkg, { recursive: true });
+for (const part of ['lib', 'locale', 'package.json', 'cordis.patch.yml', 'icon.svg']) {
+  cpSync(join(repo, part), join(scratchPkg, part), { recursive: true });
+}
+const runtimeRoot = arg('runtime-root', '<dsh-runtime>/node_modules/@deepseek-ai');
+if (!existsSync(join(runtimeRoot, 'cordis'))) throw new Error(`runtime packages not found at ${runtimeRoot}; pass --runtime-root`);
+mkdirSync(join(scratchPkg, 'node_modules', '@deepseek-ai'), { recursive: true });
+for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'schemastery']) {
+  symlinkSync(join(runtimeRoot, name), join(scratchPkg, 'node_modules', '@deepseek-ai', name));
+}
+const pkgPath = join(scratchPkg, 'lib', 'index.js');
+// The repository has no node_modules, so the runtime helper is imported from the linked copy.
+const { scrubbedParentEnv } = await import(
+  pathToFileURL(join(scratchPkg, 'node_modules', '@deepseek-ai', 'dsh-subprocess', 'lib', 'index.js')).href
+);
 const model = arg('model', 'gemini-4-argon-high');
 const prompt = arg('prompt', 'Create a file named e2e.txt containing exactly E2E_OK, then run `cat e2e.txt` and report its stdout.');
 
@@ -92,7 +113,7 @@ await run.dispose();
 console.log('disposed');
 
 // Independent check of the side effect the child was asked to produce.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 const artifact = join(workdir, 'e2e.txt');
 if (!existsSync(artifact)) throw new Error('child did not create e2e.txt');
 if (readFileSync(artifact, 'utf8').trim() !== 'E2E_OK') throw new Error('e2e.txt has unexpected content');
