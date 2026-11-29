@@ -11,8 +11,8 @@
  * package into `.scratch/e2e-pkg/`, links the runtime packages there, and imports that copy:
  *   node scripts/provider-e2e.mjs --cwd <repo> [--model <id>]
  */
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { execFileSync, spawn } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -31,8 +31,27 @@ mkdirSync(scratchPkg, { recursive: true });
 for (const part of ['lib', 'locale', 'package.json', 'cordis.patch.yml', 'icon.svg']) {
   cpSync(join(repo, part), join(scratchPkg, part), { recursive: true });
 }
-const runtimeRoot = arg('runtime-root', '<dsh-runtime>/node_modules/@deepseek-ai');
-if (!existsSync(join(runtimeRoot, 'cordis'))) throw new Error(`runtime packages not found at ${runtimeRoot}; pass --runtime-root`);
+function discoverRuntimeRoot(explicit) {
+  if (explicit) return resolve(explicit);
+  if (process.env.DSH_RUNTIME_ROOT) return resolve(process.env.DSH_RUNTIME_ROOT);
+  const candidates = [];
+  try {
+    const globalRoot = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
+    candidates.push(join(globalRoot, '@deepseek-ai', 'dsh', 'node_modules', '@deepseek-ai'));
+  } catch { /* no global npm root */ }
+  try {
+    // Resolve the launcher itself, so an installation outside npm's global root still works.
+    const launcher = realpathSync(execFileSync('bash', ['-c', 'command -v dsh'], { encoding: 'utf8' }).trim());
+    candidates.push(join(dirname(dirname(launcher)), 'node_modules', '@deepseek-ai'));
+  } catch { /* no dsh on PATH */ }
+  for (const candidate of candidates) {
+    if (existsSync(join(candidate, 'cordis'))) return candidate;
+  }
+  throw new Error('cannot locate the DSH runtime: pass --runtime-root or set DSH_RUNTIME_ROOT to the @deepseek-ai directory of the installation');
+}
+
+const runtimeRoot = discoverRuntimeRoot(arg('runtime-root', ''));
+if (!existsSync(join(runtimeRoot, 'cordis'))) throw new Error('the resolved runtime root has no cordis package; pass --runtime-root');
 mkdirSync(join(scratchPkg, 'node_modules', '@deepseek-ai'), { recursive: true });
 for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'schemastery']) {
   symlinkSync(join(runtimeRoot, name), join(scratchPkg, 'node_modules', '@deepseek-ai', name));

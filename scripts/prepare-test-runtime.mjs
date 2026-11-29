@@ -7,7 +7,8 @@
  * Usage: node scripts/prepare-test-runtime.mjs [--runtime-root <dir>]
  * The generated directory is git-ignored; tests skip themselves when it is absent.
  */
-import { cpSync, existsSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, realpathSync, rmSync, symlinkSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,11 +20,30 @@ function arg(name, fallback) {
   return i !== -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const runtimeRoot = arg('runtime-root', resolve('<dsh-runtime>/node_modules/@deepseek-ai'));
+function discoverRuntimeRoot(explicit) {
+  if (explicit) return resolve(explicit);
+  if (process.env.DSH_RUNTIME_ROOT) return resolve(process.env.DSH_RUNTIME_ROOT);
+  const candidates = [];
+  try {
+    const globalRoot = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
+    candidates.push(join(globalRoot, '@deepseek-ai', 'dsh', 'node_modules', '@deepseek-ai'));
+  } catch { /* no global npm root */ }
+  try {
+    // Resolve the launcher itself, so an installation outside npm's global root still works.
+    const launcher = realpathSync(execFileSync('bash', ['-c', 'command -v dsh'], { encoding: 'utf8' }).trim());
+    candidates.push(join(dirname(dirname(launcher)), 'node_modules', '@deepseek-ai'));
+  } catch { /* no dsh on PATH */ }
+  for (const candidate of candidates) {
+    if (existsSync(join(candidate, 'cordis'))) return candidate;
+  }
+  throw new Error('cannot locate the DSH runtime: pass --runtime-root or set DSH_RUNTIME_ROOT to the @deepseek-ai directory of the installation');
+}
+
+const runtimeRoot = discoverRuntimeRoot(arg('runtime-root', ''));
 const target = join(repo, '.scratch', 'e2e-pkg');
 
 if (!existsSync(join(runtimeRoot, 'cordis'))) {
-  console.error(`runtime packages not found at ${runtimeRoot}; pass --runtime-root <dir>`);
+  console.error('the resolved runtime root has no cordis package; pass --runtime-root <dir>');
   process.exit(2);
 }
 

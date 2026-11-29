@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Syntax checks
+        run: node --check lib/events.js lib/run.js lib/index.js scripts/fake-agy.mjs scripts/probe-agy.mjs scripts/provider-e2e.mjs scripts/prepare-test-runtime.mjs scripts/verify-publish.mjs scripts/scan-secrets.mjs
+      - name: Unit tests (the DSH-dependent suites skip themselves)
+        run: node --test test/
+      - name: Publish checks (offline)
+        run: node scripts/verify-publish.mjs --offline
+      - name: Secret and PII scan
+        run: node scripts/scan-secrets.mjs

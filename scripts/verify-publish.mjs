@@ -31,13 +31,15 @@ const index = JSON.parse(readFileSync(join(repo, 'index.json'), 'utf8'));
 
 // The validator ships with DSH; locate it from the running installation when present.
 async function loadValidator() {
-  const candidates = [
-    '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js',
-  ];
-  for (const candidate of candidates) {
+  const roots = [];
+  if (process.env.DSH_RUNTIME_ROOT) roots.push(process.env.DSH_RUNTIME_ROOT);
+  try {
+    roots.push(join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), '@deepseek-ai', 'dsh', 'node_modules', '@deepseek-ai'));
+  } catch { /* no global npm root: fall through */ }
+  for (const root of roots) {
     try {
-      return await import(pathToFileURL(candidate).href);
-    } catch { /* try the next candidate */ }
+      return await import(pathToFileURL(join(root, 'dsh-plugin-market-index', 'lib', 'index.js')).href);
+    } catch { /* try the next root */ }
   }
   return null;
 }

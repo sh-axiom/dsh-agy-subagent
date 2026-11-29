@@ -1,0 +1,124 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-012",
+    "title": "CI gate, secret/PII scan, and the public-repository security audit",
+    "request": "用户要求：1) 增加 CI；2) 用火山引擎 Agent Plan 的 glm-5.4 对公开 GitHub 仓库做安全审核，检查是否把本地敏感信息上传到了公开仓库",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R33": "The repository gains a CI workflow that runs syntax checks, the unit suite, the offline publish checks and the secret/PII scan on push and pull request",
+      "R34": "scripts/scan-secrets.mjs scans every tracked file, fails on a NEW credential/PII/absolute-path finding, and keeps reviewed pre-existing findings in a hashed baseline that stores no values",
+      "R35": "The public-repository audit is recorded with the GLM-5.4 (ARK Agent Plan) verdict, per-class findings, and the residual-exposure remediation options",
+      "R36": "Shipped scripts no longer contain hard-coded absolute paths to the DSH installation"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-012.md",
+    "plan": "plans/INT-012.md",
+    "delivery": "delivery/INT-012.md",
+    "feedback": "feedback/INT-012.md"
+  },
+  "proofs": [
+    {
+      "name": "security-and-tests",
+      "kind": "code",
+      "command": "node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/scan-secrets.mjs && node scripts/verify-publish.mjs --offline",
+      "subjects": [
+        "scripts/scan-secrets.mjs",
+        "scripts/prepare-test-runtime.mjs",
+        "scripts/provider-e2e.mjs",
+        "scripts/verify-publish.mjs",
+        ".github/workflows/ci.yml",
+        ".security-baseline.json",
+        "SECURITY.md",
+        "docs/security/public-repo-audit.md",
+        "package.json",
+        "index.json",
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "test/index.test.js",
+        "test/wiring.test.js",
+        "test/manifest.test.js",
+        "test/run.test.js",
+        "test/events.test.js",
+        "README.md",
+        "README.zh.md",
+        "delivery/INT-012.md",
+        "feedback/INT-012.md",
+        "task12.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "not contacted",
+        "network": "none (offline publish checks)"
+      },
+      "requirements": [
+        "R33",
+        "R34",
+        "R35",
+        "R36"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-012/",
+    "task12.json",
+    ".github/workflows/ci.yml",
+    "scripts/scan-secrets.mjs",
+    ".security-baseline.json",
+    "SECURITY.md",
+    "docs/security/public-repo-audit.md",
+    "scripts/prepare-test-runtime.mjs",
+    "scripts/provider-e2e.mjs",
+    "scripts/verify-publish.mjs",
+    "spec/INT-012.md",
+    "plans/INT-012.md",
+    "delivery/INT-012.md",
+    "feedback/INT-012.md",
+    "intent/INT-012/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F49",
+      "text": "CI added on user request",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": ".github/workflows/ci.yml"
+    },
+    {
+      "id": "F50",
+      "text": "no credentials leaked; identity and absolute paths are public",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "docs/security/public-repo-audit.md"
+    },
+    {
+      "id": "F51",
+      "text": "history rewrite needs the maintainer's decision",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "destructive, irreversible; invalidates the sealed delivery chain"
+    },
+    {
+      "id": "F52",
+      "text": "GLM-5.4 used via the ARK Agent Plan profile (glm-5-4-261123)",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "docs/security/public-repo-audit.md"
+    },
+    {
+      "id": "F53",
+      "text": "security baseline stores no values",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": ".security-baseline.json"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}
