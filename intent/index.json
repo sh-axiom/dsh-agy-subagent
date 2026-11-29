@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 108,
+  "revision": 113,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -5008,6 +5008,372 @@
         "dispositions_sha256": "0ef8a1c9d1500e7a72a703edd7cddd313edfe2028a9ca4a31ea8b2988b8db32d"
       },
       "sealed_git_revision": "ae45c15b7d856691b1b151ab06e72f61bd786a86"
+    },
+    "INT-008": {
+      "id": "INT-008",
+      "title": "Unit-test the real plugin module through a prepared runtime copy",
+      "request": "补上 lib/index.js 的单元测试（此前只能靠 e2e 间接验证）：用一个可导入的副本加载真实插件模块，覆盖 apply 注册、Config 默认值/校验、前置 abort",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-007",
+      "source": "INT-007",
+      "requirements": {
+        "R25": "test/index.test.js loads the real lib/index.js through scripts/prepare-test-runtime.mjs and asserts the provider posture, Config defaults, Config rejection of invalid input, and the pre-abort guard, skipping cleanly when the copy is absent",
+        "R26": "A fresh checkout still runs node --test test/ without network or agy, and the README documents the preparation step in both languages"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-008/intent.md",
+        "spec": "spec/INT-008.md",
+        "plan": "plans/INT-008.md",
+        "delivery": "delivery/INT-008.md",
+        "feedback": "feedback/INT-008.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-008.md",
+        "plan": "plans/INT-008.md",
+        "delivery": "delivery/INT-008.md",
+        "feedback": "feedback/INT-008.md",
+        "intent": "intent/INT-008/intent.md",
+        "evidence": "evidence/INT-008/verification.json"
+      },
+      "evidence": {
+        "R25": {
+          "path": "evidence/INT-008/tests-1-1.json",
+          "proof_sha256": "acf58a4bd3300fbfcf078d9b119d9eb08bb0fdfb700aa7b2f535baa5cfe0905b",
+          "result": "pass",
+          "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:07:33.097401+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "acf58a4bd3300fbfcf078d9b119d9eb08bb0fdfb700aa7b2f535baa5cfe0905b",
+            "started_at": "2026-11-29T11:07:33.025180+00:00",
+            "finished_at": "2026-11-29T11:07:33.082392+00:00",
+            "executed_intent_revision": 7,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R25",
+                "R26"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-008.md",
+                "feedback/INT-008.md",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/prepare-test-runtime.mjs",
+                "task8.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-008.md",
+              "declared_environment": {
+                "agy": "not contacted",
+                "dsh_runtime": "0.2.2-rc.5 installed locally",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R25": "test/index.test.js loads the real lib/index.js through scripts/prepare-test-runtime.mjs and asserts the provider posture, Config defaults, Config rejection of invalid input, and the pre-abort guard, skipping cleanly when the copy is absent",
+                "R26": "A fresh checkout still runs node --test test/ without network or agy, and the README documents the preparation step in both languages"
+              },
+              "acceptance_sha256": "69a08a8821712c15dd36dc2d302a6fba41a8abc951db6a3bcb3c2a6b107570a9",
+              "spec": "spec/INT-008.md",
+              "spec_sha256": "16cec2676f0563a04e2c1c829d17df2744e2f72aad6afbc5ea8314eb02ca6bac",
+              "subjects": {
+                "README.md": "2861171340ee3a20137cffb6c53608be3f55a9692f596e6f4d6e74de69378b8c",
+                "README.zh.md": "c95c9aaa427604c8b4050c8860b5c1f8fd1cae621b0857639dbd2d112b5fc849",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-008.md": "7eeb3e1fdac1a0df1b36c0322c54ad6b36664e2d6bfca86f273b1326a5e1523e",
+                "feedback/INT-008.md": "9727c26cc9529219a8b2aace04bb6b83efc73345df71cd692ddb2660d4157a9f",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/prepare-test-runtime.mjs": "17931530dbb6e227e5380fe94c8bd92f67090b7b573a71eacebc9dcde50f8318",
+                "task8.json": "aba7b80c70a9c553be5a157eb09da1fc0f51d2e18dd94bef6445079abe11cce1",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted",
+                "declared.dsh_runtime": "0.2.2-rc.5 installed locally",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:07:33.097411+00:00",
+            "revalidated_at": "2026-11-29T11:07:33.097412+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R26": {
+          "path": "evidence/INT-008/tests-1-1.json",
+          "proof_sha256": "acf58a4bd3300fbfcf078d9b119d9eb08bb0fdfb700aa7b2f535baa5cfe0905b",
+          "result": "pass",
+          "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:07:33.097401+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "acf58a4bd3300fbfcf078d9b119d9eb08bb0fdfb700aa7b2f535baa5cfe0905b",
+            "started_at": "2026-11-29T11:07:33.025180+00:00",
+            "finished_at": "2026-11-29T11:07:33.082392+00:00",
+            "executed_intent_revision": 7,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R25",
+                "R26"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-008.md",
+                "feedback/INT-008.md",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/prepare-test-runtime.mjs",
+                "task8.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-008.md",
+              "declared_environment": {
+                "agy": "not contacted",
+                "dsh_runtime": "0.2.2-rc.5 installed locally",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R25": "test/index.test.js loads the real lib/index.js through scripts/prepare-test-runtime.mjs and asserts the provider posture, Config defaults, Config rejection of invalid input, and the pre-abort guard, skipping cleanly when the copy is absent",
+                "R26": "A fresh checkout still runs node --test test/ without network or agy, and the README documents the preparation step in both languages"
+              },
+              "acceptance_sha256": "69a08a8821712c15dd36dc2d302a6fba41a8abc951db6a3bcb3c2a6b107570a9",
+              "spec": "spec/INT-008.md",
+              "spec_sha256": "16cec2676f0563a04e2c1c829d17df2744e2f72aad6afbc5ea8314eb02ca6bac",
+              "subjects": {
+                "README.md": "2861171340ee3a20137cffb6c53608be3f55a9692f596e6f4d6e74de69378b8c",
+                "README.zh.md": "c95c9aaa427604c8b4050c8860b5c1f8fd1cae621b0857639dbd2d112b5fc849",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-008.md": "7eeb3e1fdac1a0df1b36c0322c54ad6b36664e2d6bfca86f273b1326a5e1523e",
+                "feedback/INT-008.md": "9727c26cc9529219a8b2aace04bb6b83efc73345df71cd692ddb2660d4157a9f",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "03b3f970890b383a49adecdcc2c5c5c57c5486461a61ceb340fc92e6054799f9",
+                "lib/run.js": "3b2d4a2acfe83a55e4c2f0af4adaed2db425bbc6f2713867556321c36aa027f5",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/prepare-test-runtime.mjs": "17931530dbb6e227e5380fe94c8bd92f67090b7b573a71eacebc9dcde50f8318",
+                "task8.json": "aba7b80c70a9c553be5a157eb09da1fc0f51d2e18dd94bef6445079abe11cce1",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not contacted",
+                "declared.dsh_runtime": "0.2.2-rc.5 installed locally",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:07:33.097411+00:00",
+            "revalidated_at": "2026-11-29T11:07:33.097412+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F38",
+          "text": "apply() is now unit-tested through the real module",
+          "disposition": "resolved",
+          "evidence": "test/index.test.js",
+          "evidence_sha256": "eaecbb5b0ac81e3f68df9a84b396578cf13243b772b696c01c8260e0614ae1eb",
+          "recorded_at": "2026-11-29T11:07:33.097482+00:00"
+        },
+        {
+          "id": "F39",
+          "text": "module tests skip without the prepared runtime copy; documented",
+          "disposition": "deferred",
+          "reason": "deliberate: the repository ships no DSH stubs, and the e2e run covers the wired path",
+          "owner": "lead",
+          "recorded_at": "2026-11-29T11:07:33.097487+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T11:07:33.099769+00:00"
+        }
+      ],
+      "revision": 11,
+      "created_at": "2026-11-29T11:07:04.134306+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-008.md",
+            "sha256": "16cec2676f0563a04e2c1c829d17df2744e2f72aad6afbc5ea8314eb02ca6bac",
+            "attached_at": "2026-11-29T11:07:28.618958+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-008.md",
+            "sha256": "470feab04c1c3e241802612febb2bb2ba1e60c178694954e8b253f01430aa8fe",
+            "attached_at": "2026-11-29T11:07:28.619254+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-008.md",
+            "sha256": "7eeb3e1fdac1a0df1b36c0322c54ad6b36664e2d6bfca86f273b1326a5e1523e",
+            "attached_at": "2026-11-29T11:07:28.619546+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-008.md",
+            "sha256": "9727c26cc9529219a8b2aace04bb6b83efc73345df71cd692ddb2660d4157a9f",
+            "attached_at": "2026-11-29T11:07:28.619882+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "1a2274baf50740078e57a31408e2645e",
+          "owner": "dsh-agent (lead)",
+          "pid": 341169,
+          "acquired_at": "2026-11-29T11:07:28.618582+00:00",
+          "expires_at": "2026-11-29T11:22:28.618582+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "285f3805ee76477e8baf038c0eecf285",
+          "owner": "dsh-agent (lead)",
+          "pid": 341524,
+          "acquired_at": "2026-11-29T11:07:32.997239+00:00",
+          "expires_at": "2026-11-29T11:22:32.997239+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "1131189422fb4b04a7dd57aa9162a90f",
+          "intent_id": "INT-008",
+          "proof_name": "tests",
+          "kind": "code",
+          "requirements": [
+            "R25",
+            "R26"
+          ],
+          "path": "evidence/INT-008/tests-1-1.json",
+          "proof_sha256": "acf58a4bd3300fbfcf078d9b119d9eb08bb0fdfb700aa7b2f535baa5cfe0905b",
+          "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+          "contract_sha256": "211dce9cc8823cb5ffe771b6bafc3aace6e2d7ab91f46ba6bdcee6e5ec7e2a37",
+          "contract": {
+            "command": "node scripts/prepare-test-runtime.mjs && node --test test/",
+            "requirements": [
+              "R25",
+              "R26"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "cordis.patch.yml",
+              "delivery/INT-008.md",
+              "feedback/INT-008.md",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "package.json",
+              "scripts/prepare-test-runtime.mjs",
+              "task8.json",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-008.md",
+            "declared_environment": {
+              "agy": "not contacted",
+              "dsh_runtime": "0.2.2-rc.5 installed locally",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:07:33.025180+00:00",
+          "finished_at": "2026-11-29T11:07:33.082392+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:07:33.087639+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-008/tests-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:07:33.097427+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T11:07:33.099779+00:00"
     }
   }
 }

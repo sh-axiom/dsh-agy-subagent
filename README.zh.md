@@ -113,6 +113,13 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 
 ## 验证步骤
 
+先准备一份可导入的副本（会把 DSH 运行时链接到 `.scratch/e2e-pkg`，未准备时相关测试自动跳过）：
+
+```bash
+node scripts/prepare-test-runtime.mjs
+node --test test/
+```
+
 运行语法检查与单元测试（不调用真实 `agy`，不依赖外部 DSH 安装包）：
 
 ```bash

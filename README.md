@@ -116,7 +116,12 @@ process is external and one-shot, it does not see the parent conversation:
 
 ## Verification
 
-Run syntax checks and the unit test suite (no `agy` execution or external DSH packages required):
+Run syntax checks and the unit test suite. The behavioural tests need no `agy` and no runtime packages; the `apply()`/`Config` tests load the real plugin module, which imports the DSH runtime, so prepare an importable copy first (the suite skips those tests without it):
+
+```bash
+node scripts/prepare-test-runtime.mjs   # links the DSH runtime into .scratch/e2e-pkg
+node --test test/
+```
 
 ```bash
 node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs

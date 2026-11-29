@@ -68,5 +68,9 @@
     "@deepseek-ai/schemastery": {
       "optional": true
     }
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "prepare:test-runtime": "node scripts/prepare-test-runtime.mjs"
   }
 }
