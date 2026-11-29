@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 93,
+  "revision": 96,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -3961,7 +3961,7 @@
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T11:01:16.496543+00:00",
+          "recorded_at": "2026-11-29T11:02:06.672281+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -4036,27 +4036,35 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T11:01:16.496554+00:00",
-            "revalidated_at": "2026-11-29T11:01:16.496555+00:00",
-            "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it"
-          }
+            "checked_at": "2026-11-29T11:02:06.672292+00:00",
+            "revalidated_at": "2026-11-29T11:02:06.672294+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T11:01:16.496554+00:00",
+              "revalidated_at": "2026-11-29T11:01:16.496555+00:00",
+              "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it",
+              "dependencies_sha256": "542c8bf1ddadd3fd98a4ba21c10d7040c6bd34d8f81830df34e1fe8fff8e577a"
+            }
+          ]
         },
         "R22": {
-          "path": "evidence/INT-006/release-records-1-2.json",
-          "proof_sha256": "d72fbf76d5926e9e1be301a4dd13b5bc922f13cbd01a1793dcc26aa988f0b6bc",
+          "path": "evidence/INT-006/release-records-1-3.json",
+          "proof_sha256": "33445dd05b9b068d9f8ad7bfd704961dbbb7ee4f35c9895d38a8e02a49ff8d35",
           "result": "pass",
           "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.3') throw new Error('version ' + pkg.version);const peers = Object.keys(pkg.peerDependencies || {});for (const n of peers) { if (pkg.peerDependenciesMeta?.[n]?.optional !== true) throw new Error('not optional: ' + n); }const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2','0.1.3']) if (!versions.includes(v)) throw new Error('missing ' + v);const v13 = p.plugins[0].versions.find(v => v.version === '0.1.3');const spec = marketInstallTarget(p.plugins[0].name, v13).spec;for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes('optional') && !t.includes('可选')) throw new Error('caveat missing in ' + f); }const d = readFileSync('delivery/INT-006.md','utf8'); for (const r of ['R20','R21','R22']) if (!d.includes(r)) throw new Error('missing ' + r);const m = JSON.parse(readFileSync('task6.json','utf8')); if (m.intent.id !== 'INT-006') throw new Error('manifest');console.log('manifest optional peers:', peers.length, '| index pins 0.1.3:', spec)\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T11:01:16.497496+00:00",
+          "recorded_at": "2026-11-29T11:02:06.673121+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "d72fbf76d5926e9e1be301a4dd13b5bc922f13cbd01a1793dcc26aa988f0b6bc",
-            "started_at": "2026-11-29T11:01:16.369876+00:00",
-            "finished_at": "2026-11-29T11:01:16.446293+00:00",
-            "executed_intent_revision": 14,
+            "proof_sha256": "33445dd05b9b068d9f8ad7bfd704961dbbb7ee4f35c9895d38a8e02a49ff8d35",
+            "started_at": "2026-11-29T11:02:06.587190+00:00",
+            "finished_at": "2026-11-29T11:02:06.658857+00:00",
+            "executed_intent_revision": 23,
             "executed_iteration_id": "IT1",
-            "executed_state": "active"
+            "executed_state": "delivered"
           },
           "applicability": {
             "contract": {
@@ -4095,7 +4103,7 @@
                 "README.zh.md": "88ee5d3121bbf85066d9a16e96398716fa87ac50d5ee30bddc59e102c7b904f0",
                 "delivery/INT-006.md": "dec6bb60d45024fcf7c39c017dc7f52ae66a083b38146ee9aecc07a5952d8d0d",
                 "feedback/INT-006.md": "fbf68cb274291e840424afb5fd1bd01be4fb10f670d0b421988d96127d12b8df",
-                "index.json": "737fa9342109ff3051324854ed994b72d69fadcc309b1e15fdaacbf08943c616",
+                "index.json": "c667db9fb7cc769fa396c989bf8c07c6a66e2de8593a68e2066a487c0b9d7c1b",
                 "package.json": "a5c908037eabc3d2669d5e1534f21cf32dcce145d6bd02b5a15cd69a66f4df69",
                 "task6.json": "dfc5affd42869c4fa70ac8608b29edb5002d3bd3061f8c6901c7ec1eb16d78eb"
               },
@@ -4110,9 +4118,9 @@
                 "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
               }
             },
-            "checked_at": "2026-11-29T11:01:16.497503+00:00",
-            "revalidated_at": "2026-11-29T11:01:16.497505+00:00",
-            "reason": "needs real execution: no current evidence"
+            "checked_at": "2026-11-29T11:02:06.673128+00:00",
+            "revalidated_at": "2026-11-29T11:02:06.673129+00:00",
+            "reason": "needs real execution: R22: scoped dependency changed: source/test/config: index.json; R22: receipt does not match current dependency: subjects"
           }
         },
         "R20": {
@@ -4121,7 +4129,7 @@
           "result": "pass",
           "command": "python3 -c \"import json,pathlib;t=json.loads(pathlib.Path('evidence/INT-006/install-result-tarball.json').read_text());g=json.loads(pathlib.Path('evidence/INT-006/install-result-git.json').read_text());assert t.get('application')=='applied' and t.get('bundle')=='dsh-agy-subagent', 'tarball install';assert g.get('application')=='applied' and g.get('bundle')=='dsh-agy-subagent', 'git install';assert str(g.get('version','')).startswith('0.1.3'), 'git version %s' % g.get('version');d=pathlib.Path('delivery/INT-006.md').read_text();assert 'application: applied' in d, 'delivery must record the applied install';print('install receipts verified: tarball + git, version', g.get('version'))\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T11:01:16.498042+00:00",
+          "recorded_at": "2026-11-29T11:02:06.673640+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
@@ -4174,10 +4182,18 @@
                 "declared.runtime": "python3-stdlib"
               }
             },
-            "checked_at": "2026-11-29T11:01:16.498047+00:00",
-            "revalidated_at": "2026-11-29T11:01:16.498048+00:00",
-            "reason": "needs real execution: no current evidence"
-          }
+            "checked_at": "2026-11-29T11:02:06.673644+00:00",
+            "revalidated_at": "2026-11-29T11:02:06.673646+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T11:01:16.498047+00:00",
+              "revalidated_at": "2026-11-29T11:01:16.498048+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "1621273596a8a7a60cd673f92814ac3c6ddf771071988d551db7db82f0f2f042"
+            }
+          ]
         }
       },
       "feedback": [
@@ -4279,7 +4295,7 @@
           "at": "2026-11-29T11:01:16.500259+00:00"
         }
       ],
-      "revision": 22,
+      "revision": 25,
       "created_at": "2026-11-29T10:56:11.300466+00:00",
       "artifact_versions": {
         "spec": [
@@ -4354,6 +4370,14 @@
           "pid": 323702,
           "acquired_at": "2026-11-29T11:01:16.296090+00:00",
           "expires_at": "2026-11-29T11:16:16.296090+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "c4653b2a87d44e72ad907bde1c290cf3",
+          "owner": "dsh-agent (lead)",
+          "pid": 327112,
+          "acquired_at": "2026-11-29T11:02:06.555366+00:00",
+          "expires_at": "2026-11-29T11:17:06.555366+00:00",
           "outcome": "completed"
         }
       ],
@@ -4499,12 +4523,14 @@
           "finished_at": "2026-11-29T11:01:16.446293+00:00",
           "runner": "project_chain.flow",
           "recorded_at": "2026-11-29T11:01:16.451160+00:00",
-          "status": "registered",
+          "status": "superseded",
           "resolution": {
-            "kind": "registered",
-            "evidence_path": "evidence/INT-006/release-records-1-2.json",
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-006/release-records-1-3.json"
+            ],
             "reason": "registered or superseded by a successful flow",
-            "at": "2026-11-29T11:01:16.498080+00:00"
+            "at": "2026-11-29T11:02:06.673682+00:00"
           }
         },
         {
@@ -4548,6 +4574,54 @@
             "evidence_path": "evidence/INT-006/install-receipt-1-1.json",
             "reason": "registered or superseded by a successful flow",
             "at": "2026-11-29T11:01:16.498084+00:00"
+          }
+        },
+        {
+          "run_id": "f73d9dbf93e24006adb13c6fe0c78214",
+          "intent_id": "INT-006",
+          "proof_name": "release-records",
+          "kind": "records",
+          "requirements": [
+            "R22"
+          ],
+          "path": "evidence/INT-006/release-records-1-3.json",
+          "proof_sha256": "33445dd05b9b068d9f8ad7bfd704961dbbb7ee4f35c9895d38a8e02a49ff8d35",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.3') throw new Error('version ' + pkg.version);const peers = Object.keys(pkg.peerDependencies || {});for (const n of peers) { if (pkg.peerDependenciesMeta?.[n]?.optional !== true) throw new Error('not optional: ' + n); }const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2','0.1.3']) if (!versions.includes(v)) throw new Error('missing ' + v);const v13 = p.plugins[0].versions.find(v => v.version === '0.1.3');const spec = marketInstallTarget(p.plugins[0].name, v13).spec;for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes('optional') && !t.includes('可选')) throw new Error('caveat missing in ' + f); }const d = readFileSync('delivery/INT-006.md','utf8'); for (const r of ['R20','R21','R22']) if (!d.includes(r)) throw new Error('missing ' + r);const m = JSON.parse(readFileSync('task6.json','utf8')); if (m.intent.id !== 'INT-006') throw new Error('manifest');console.log('manifest optional peers:', peers.length, '| index pins 0.1.3:', spec)\"",
+          "contract_sha256": "013d6c27aca9dd924d38657140d55e7688e998b4277f4b1a6a007f4fb906f65e",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.3') throw new Error('version ' + pkg.version);const peers = Object.keys(pkg.peerDependencies || {});for (const n of peers) { if (pkg.peerDependenciesMeta?.[n]?.optional !== true) throw new Error('not optional: ' + n); }const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const versions = p.plugins[0].versions.map(v => v.version);for (const v of ['0.1.0','0.1.1','0.1.2','0.1.3']) if (!versions.includes(v)) throw new Error('missing ' + v);const v13 = p.plugins[0].versions.find(v => v.version === '0.1.3');const spec = marketInstallTarget(p.plugins[0].name, v13).spec;for (const f of ['README.md','README.zh.md']) { const t = readFileSync(f,'utf8'); if (!t.includes('optional') && !t.includes('可选')) throw new Error('caveat missing in ' + f); }const d = readFileSync('delivery/INT-006.md','utf8'); for (const r of ['R20','R21','R22']) if (!d.includes(r)) throw new Error('missing ' + r);const m = JSON.parse(readFileSync('task6.json','utf8')); if (m.intent.id !== 'INT-006') throw new Error('manifest');console.log('manifest optional peers:', peers.length, '| index pins 0.1.3:', spec)\"",
+            "requirements": [
+              "R22"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-006.md",
+              "feedback/INT-006.md",
+              "index.json",
+              "package.json",
+              "task6.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "node>=24.9.0",
+              "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:02:06.587190+00:00",
+          "finished_at": "2026-11-29T11:02:06.658857+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:02:06.663686+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-006/release-records-1-3.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:02:06.673664+00:00"
           }
         }
       ],
