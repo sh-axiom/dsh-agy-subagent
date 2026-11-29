@@ -134,6 +134,13 @@ Optional live integration probe (invokes real `agy` and consumes account quota):
 node scripts/probe-agy.mjs --model gemini-4-argon-high
 ```
 
+Release check (manifest shape, format-1 index validity, pinned-commit reachability, tarball
+contents) — use `--offline` to skip the network probe:
+
+```bash
+node scripts/verify-publish.mjs
+```
+
 After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the profile's tool list and test a simple delegation call.
 
 ## Security Notes

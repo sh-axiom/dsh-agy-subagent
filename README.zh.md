@@ -127,6 +127,12 @@ node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs
 node --test test/
 ```
 
+发布检查（清单形态、format-1 索引校验、pin 提交可达性、tarball 内容；`--offline` 跳过联网）：
+
+```bash
+node scripts/verify-publish.mjs
+```
+
 可选：显式运行真实 `agy` 集成探测脚本（会消耗账号配额）：
 
 ```bash

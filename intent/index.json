@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 121,
+  "revision": 129,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -5621,6 +5621,448 @@
         "dispositions_sha256": "f3e323f70f45affb908b10b262d14b0a2f0ae2a3a0f85aa78dfb6c29c9ef73c6"
       },
       "sealed_git_revision": "59077c349cf52dc06a2dc88078d55dcce543a60f"
+    },
+    "INT-010": {
+      "id": "INT-010",
+      "title": "Release verification tooling and a consolidated agy usage summary",
+      "request": "把发布检查做成一条命令（清单/索引/pin 可达性/tarball 内容），并把 agy 的能力表现汇总成一份可核对的报告（模型、时延、token、成功率）",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-009",
+      "source": "INT-009",
+      "requirements": {
+        "R29": "scripts/verify-publish.mjs checks manifest shape, optional-peer documentation, index pin, format-1 validity, pinned-commit reachability and tarball contents, and exits non-zero on any failure; --offline skips the network probe",
+        "R30": "docs/recon/agy-usage-summary.md reports run counts, per-model tokens, durations and an honest success rate derived from capability-log.jsonl, and both READMEs document the release check"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-010/intent.md",
+        "spec": "spec/INT-010.md",
+        "plan": "plans/INT-010.md",
+        "delivery": "delivery/INT-010.md",
+        "feedback": "feedback/INT-010.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-010.md",
+        "plan": "plans/INT-010.md",
+        "delivery": "delivery/INT-010.md",
+        "feedback": "feedback/INT-010.md",
+        "intent": "intent/INT-010/intent.md",
+        "evidence": "evidence/INT-010/verification.json"
+      },
+      "evidence": {
+        "R29": {
+          "path": "evidence/INT-010/release-check-1-1.json",
+          "proof_sha256": "d0e99674b1705351024f51ef63e6391563cb52ce8592361af4f69b1efdeb07ff",
+          "result": "pass",
+          "command": "node scripts/verify-publish.mjs",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:13:38.175787+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "d0e99674b1705351024f51ef63e6391563cb52ce8592361af4f69b1efdeb07ff",
+            "started_at": "2026-11-29T11:13:14.235535+00:00",
+            "finished_at": "2026-11-29T11:13:15.375721+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/verify-publish.mjs",
+              "requirements": [
+                "R29"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-010.md",
+                "index.json",
+                "package.json",
+                "scripts/verify-publish.mjs"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-010.md",
+              "declared_environment": {
+                "network": "raw.githubusercontent.com + npm pack",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/verify-publish.mjs",
+              "requirements": {
+                "R29": "scripts/verify-publish.mjs checks manifest shape, optional-peer documentation, index pin, format-1 validity, pinned-commit reachability and tarball contents, and exits non-zero on any failure; --offline skips the network probe"
+              },
+              "acceptance_sha256": "67258b3bc291cf591128b8119d098e1f05ec11cfc2baf378148b0050c12d0ca9",
+              "spec": "spec/INT-010.md",
+              "spec_sha256": "c254e06e4da621bfd858d78f078c60080859373dc7110189d9a3a599fa578bba",
+              "subjects": {
+                "README.md": "16bb60135cfae9e99c52faafedf0fec11d5b54543a923600bc648ca11eb43449",
+                "README.zh.md": "4a07716d3e5fbff6867ded239f49e8ba5b454e7deea80a7b05967b258e3f95a2",
+                "delivery/INT-010.md": "ead7d9d713ba9bf0e19dfe81130c08e40c44e655c8770b3075b5af15fc49d437",
+                "index.json": "c667db9fb7cc769fa396c989bf8c07c6a66e2de8593a68e2066a487c0b9d7c1b",
+                "package.json": "f69d3eef1414a28ec584c67927004bea592e29654e590a297e60d3787f149718",
+                "scripts/verify-publish.mjs": "e1a2109d972827de9eda1649c9ed1bd0f3c77f045f2e1c7b0f54b40e6fcad1de"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "raw.githubusercontent.com + npm pack",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T11:13:38.175795+00:00",
+            "revalidated_at": "2026-11-29T11:13:38.175796+00:00",
+            "reason": "immutable execution receipt still matches every declared dependency; a new applicability record will reference it"
+          }
+        },
+        "R30": {
+          "path": "evidence/INT-010/usage-records-1-2.json",
+          "proof_sha256": "e1457de669b4c205adb7e91a02925ee74f39a9ff51757439e7a4b191f0eb0a3e",
+          "result": "pass",
+          "command": "python3 -c \"import json,pathlib;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing';assert 'SUCCESS 13' in s and 'ERROR 6' in s, 'outcome split missing';assert all('verify-publish' in pathlib.Path(f).read_text() for f in ['README.md','README.zh.md']), 'readme mention';d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T11:13:38.176552+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "e1457de669b4c205adb7e91a02925ee74f39a9ff51757439e7a4b191f0eb0a3e",
+            "started_at": "2026-11-29T11:13:38.139202+00:00",
+            "finished_at": "2026-11-29T11:13:38.162826+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": "IT1",
+            "executed_state": "active"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import json,pathlib;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing';assert 'SUCCESS 13' in s and 'ERROR 6' in s, 'outcome split missing';assert all('verify-publish' in pathlib.Path(f).read_text() for f in ['README.md','README.zh.md']), 'readme mention';d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+              "requirements": [
+                "R30"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-010.md",
+                "docs/recon/agy-usage-summary.md",
+                "docs/recon/capability-log.jsonl",
+                "task10.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import json,pathlib;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing';assert 'SUCCESS 13' in s and 'ERROR 6' in s, 'outcome split missing';assert all('verify-publish' in pathlib.Path(f).read_text() for f in ['README.md','README.zh.md']), 'readme mention';d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+              "requirements": {
+                "R30": "docs/recon/agy-usage-summary.md reports run counts, per-model tokens, durations and an honest success rate derived from capability-log.jsonl, and both READMEs document the release check"
+              },
+              "acceptance_sha256": "3b4eb32c8bd130f5e3bfd1c30d681d359c065a23e6bc6c3d0aff7d2f0f8107b8",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "README.md": "16bb60135cfae9e99c52faafedf0fec11d5b54543a923600bc648ca11eb43449",
+                "README.zh.md": "4a07716d3e5fbff6867ded239f49e8ba5b454e7deea80a7b05967b258e3f95a2",
+                "delivery/INT-010.md": "ead7d9d713ba9bf0e19dfe81130c08e40c44e655c8770b3075b5af15fc49d437",
+                "docs/recon/agy-usage-summary.md": "cebeff213072c0ffa3ea0abbef7c48ee3d2d58ad40f40e7669e27564b0fdfa45",
+                "docs/recon/capability-log.jsonl": "7a03dbe505e640ff8da55fa646f0d14ba654a09d3a75b987e01472fa6dc8f59c",
+                "task10.json": "c4020f314aff967e07cf78796d5d29d1c025e795a6553be9a01d73948d91cf2c"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-11-29T11:13:38.176557+00:00",
+            "revalidated_at": "2026-11-29T11:13:38.176558+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F43",
+          "text": "release check automated in one script",
+          "disposition": "resolved",
+          "evidence": "scripts/verify-publish.mjs",
+          "evidence_sha256": "e1a2109d972827de9eda1649c9ed1bd0f3c77f045f2e1c7b0f54b40e6fcad1de",
+          "recorded_at": "2026-11-29T11:13:38.176628+00:00"
+        },
+        {
+          "id": "F44",
+          "text": "success rate stated honestly (13/19 model turns)",
+          "disposition": "resolved",
+          "evidence": "docs/recon/agy-usage-summary.md",
+          "evidence_sha256": "cebeff213072c0ffa3ea0abbef7c48ee3d2d58ad40f40e7669e27564b0fdfa45",
+          "recorded_at": "2026-11-29T11:13:38.176671+00:00"
+        },
+        {
+          "id": "F45",
+          "text": "CI workflow deferred (L-risk infrastructure)",
+          "disposition": "deferred",
+          "reason": "needs explicit approval to add CI infrastructure",
+          "owner": "user",
+          "recorded_at": "2026-11-29T11:13:38.176675+00:00"
+        }
+      ],
+      "iterations": [
+        {
+          "id": "IT1",
+          "kind": "record-failure",
+          "trigger": "flow verification failed",
+          "note": "flow stopped before all current-version proofs passed",
+          "sources": [],
+          "before_state": "captured",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-010/intent.md",
+              "sha256": "1f0bf4bc20f8e539a5aa52f514c8ebb21c7f806c891d9738e7aaa6c91100437b"
+            },
+            "spec": {
+              "path": "spec/INT-010.md",
+              "sha256": "c254e06e4da621bfd858d78f078c60080859373dc7110189d9a3a599fa578bba"
+            },
+            "plan": {
+              "path": "plans/INT-010.md",
+              "sha256": "e3e379909cc7969285787734ccb80e0d8fd3fdfea13965a8e639db4f07be705f"
+            },
+            "delivery": {
+              "path": "delivery/INT-010.md",
+              "sha256": "ead7d9d713ba9bf0e19dfe81130c08e40c44e655c8770b3075b5af15fc49d437"
+            },
+            "feedback": {
+              "path": "feedback/INT-010.md",
+              "sha256": "439d6ef935ec529a9ffe9b6ef6b704114e3d9d005e5ea60bcd8dd5b93b65c322"
+            }
+          },
+          "evidence_versions": {},
+          "closed_feedback_snapshot": null,
+          "recorded_at": "2026-11-29T11:13:15.437265+00:00"
+        }
+      ],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "active",
+          "reason": "iteration record-failure: flow verification failed",
+          "at": "2026-11-29T11:13:15.437273+00:00"
+        },
+        {
+          "from": "active",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T11:13:38.177982+00:00"
+        }
+      ],
+      "revision": 13,
+      "created_at": "2026-11-29T11:12:46.175350+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-010.md",
+            "sha256": "c254e06e4da621bfd858d78f078c60080859373dc7110189d9a3a599fa578bba",
+            "attached_at": "2026-11-29T11:13:14.203023+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-010.md",
+            "sha256": "e3e379909cc7969285787734ccb80e0d8fd3fdfea13965a8e639db4f07be705f",
+            "attached_at": "2026-11-29T11:13:14.203195+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-010.md",
+            "sha256": "ead7d9d713ba9bf0e19dfe81130c08e40c44e655c8770b3075b5af15fc49d437",
+            "attached_at": "2026-11-29T11:13:14.203403+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-010.md",
+            "sha256": "439d6ef935ec529a9ffe9b6ef6b704114e3d9d005e5ea60bcd8dd5b93b65c322",
+            "attached_at": "2026-11-29T11:13:14.203637+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "5a6024037d914943bb6a580bca1c2667",
+          "intent_id": "INT-010",
+          "proof_name": "release-check",
+          "kind": "code",
+          "requirements": [
+            "R29"
+          ],
+          "path": "evidence/INT-010/release-check-1-1.json",
+          "proof_sha256": "d0e99674b1705351024f51ef63e6391563cb52ce8592361af4f69b1efdeb07ff",
+          "command": "node scripts/verify-publish.mjs",
+          "contract_sha256": "27be81f8f7ce2e99b3216bea3ee5937209f211f49a246fadcc1fda4f4a5dc27a",
+          "contract": {
+            "command": "node scripts/verify-publish.mjs",
+            "requirements": [
+              "R29"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-010.md",
+              "index.json",
+              "package.json",
+              "scripts/verify-publish.mjs"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-010.md",
+            "declared_environment": {
+              "network": "raw.githubusercontent.com + npm pack",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:13:14.235535+00:00",
+          "finished_at": "2026-11-29T11:13:15.375721+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:13:15.380553+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-010/release-check-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:13:38.176569+00:00"
+          }
+        },
+        {
+          "run_id": "02793fbf9b0f491c969a5b753414e0d6",
+          "intent_id": "INT-010",
+          "proof_name": "usage-records",
+          "kind": "records",
+          "requirements": [
+            "R30"
+          ],
+          "path": "evidence/INT-010/usage-records-1-1.json",
+          "proof_sha256": "e3d611c8cb5c36d9ad8042aabd5e95025c7a7e9684159ca4d8ce36f758809113",
+          "command": "python3 -c \"import json,pathlib,re;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing: %s' % format(tot, ',');assert '13' in s and 'ERROR 6' in s, 'outcome split missing';for f in ['README.md','README.zh.md']: assert 'verify-publish' in pathlib.Path(f).read_text(), 'readme ' + f;d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+          "contract_sha256": "db8ed3f1f8fec7832767bdf8059cd34f01fe0a045a38e5543b43359dea164308",
+          "contract": {
+            "command": "python3 -c \"import json,pathlib,re;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing: %s' % format(tot, ',');assert '13' in s and 'ERROR 6' in s, 'outcome split missing';for f in ['README.md','README.zh.md']: assert 'verify-publish' in pathlib.Path(f).read_text(), 'readme ' + f;d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+            "requirements": [
+              "R30"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-010.md",
+              "docs/recon/agy-usage-summary.md",
+              "docs/recon/capability-log.jsonl",
+              "task10.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 1,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:13:15.390414+00:00",
+          "finished_at": "2026-11-29T11:13:15.426085+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:13:15.430734+00:00",
+          "status": "failed",
+          "resolution": {
+            "kind": "failed-execution",
+            "detail": "proof exit 1 with inputs_unchanged=True",
+            "at": "2026-11-29T11:13:15.430744+00:00"
+          }
+        },
+        {
+          "run_id": "18b1f687e666438da1b758b304a4b6dc",
+          "intent_id": "INT-010",
+          "proof_name": "usage-records",
+          "kind": "records",
+          "requirements": [
+            "R30"
+          ],
+          "path": "evidence/INT-010/usage-records-1-2.json",
+          "proof_sha256": "e1457de669b4c205adb7e91a02925ee74f39a9ff51757439e7a4b191f0eb0a3e",
+          "command": "python3 -c \"import json,pathlib;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing';assert 'SUCCESS 13' in s and 'ERROR 6' in s, 'outcome split missing';assert all('verify-publish' in pathlib.Path(f).read_text() for f in ['README.md','README.zh.md']), 'readme mention';d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+          "contract_sha256": "7ccb7e4f316f48988013cedb110268a03ed568707dd0e8b1a50ce4ac5e9aff01",
+          "contract": {
+            "command": "python3 -c \"import json,pathlib;rows=[json.loads(l) for l in pathlib.Path('docs/recon/capability-log.jsonl').read_text().splitlines() if l.strip()];s=pathlib.Path('docs/recon/agy-usage-summary.md').read_text();assert str(len(rows)) in s, 'run count missing';tot=sum(r['usage']['total_tokens'] for r in rows);assert format(tot, ',') in s, 'token total missing';assert 'SUCCESS 13' in s and 'ERROR 6' in s, 'outcome split missing';assert all('verify-publish' in pathlib.Path(f).read_text() for f in ['README.md','README.zh.md']), 'readme mention';d=pathlib.Path('delivery/INT-010.md').read_text(); assert 'R29' in d and 'R30' in d, 'delivery';m=json.loads(pathlib.Path('task10.json').read_text()); assert m['intent']['id']=='INT-010', 'manifest';print('usage summary consistent; rows', len(rows), 'tokens', format(tot, ','))\"",
+            "requirements": [
+              "R30"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-010.md",
+              "docs/recon/agy-usage-summary.md",
+              "docs/recon/capability-log.jsonl",
+              "task10.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T11:13:38.139202+00:00",
+          "finished_at": "2026-11-29T11:13:38.162826+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T11:13:38.168035+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-010/usage-records-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T11:13:38.176574+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T11:13:38.177986+00:00",
+      "claim_history": [
+        {
+          "claim_id": "e0cd31bf72414869862722392908b667",
+          "owner": "dsh-agent (lead)",
+          "pid": 356226,
+          "acquired_at": "2026-11-29T11:13:14.202779+00:00",
+          "expires_at": "2026-11-29T11:28:14.202779+00:00",
+          "outcome": "failed"
+        },
+        {
+          "claim_id": "d4ce62abf28a41fa8aa8c606e39da5a1",
+          "owner": "dsh-agent (lead)",
+          "pid": 357837,
+          "acquired_at": "2026-11-29T11:13:38.107995+00:00",
+          "expires_at": "2026-11-29T11:28:38.107995+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }
