@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 14,
+  "revision": 15,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -31,7 +31,7 @@
         "R5": "Publication: a DSH-installable artifact plus a plugin index entry on the channel chosen by the user, with reproducible install instructions",
         "R6": "agy capability evidence: per-run JSONL log with model, duration, token usage and outcome, plus a summary report covering at least three delegated tasks"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -760,9 +760,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T08:32:08.877811+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T09:54:10.247781+00:00"
         }
       ],
-      "revision": 29,
+      "revision": 30,
       "created_at": "2026-11-15T06:52:26.267209+00:00",
       "artifact_versions": {
         "spec": [
@@ -1095,7 +1101,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T08:32:08.877817+00:00"
+      "transitioned_at": "2026-11-29T09:54:10.247793+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-001.md",
+        "document_sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
+        "dispositions_sha256": "31b9edbb88cc54e434cf17eb24a3a092e5c4c828def1c238f07962a7dc608881"
+      }
     }
   }
 }
