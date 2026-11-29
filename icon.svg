@@ -1,0 +1,15 @@
+<svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="agy_mark_grad" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69B9FF"/>
+      <stop offset="1" stop-color="#324DE2"/>
+    </linearGradient>
+    <linearGradient id="agy_orbit_grad" x1="10" y1="22" x2="54" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45E7A4"/>
+      <stop offset="1" stop-color="#05909D"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 41C10.5 34.5 18.5 26 30.5 22.5C42.5 19 52.5 21.5 54 28C55.2 33.2 49.5 39.8 40.5 43.8" stroke="url(#agy_orbit_grad)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 12L17 50H24.2L27.5 41H36.5L39.8 50H47L32 12ZM29.6 35L32 27.6L34.4 35H29.6Z" fill="url(#agy_mark_grad)"/>
+  <circle cx="51.5" cy="19.5" r="4.5" fill="url(#agy_orbit_grad)"/>
+</svg>

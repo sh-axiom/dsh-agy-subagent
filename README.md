@@ -1,0 +1,123 @@
+# dsh-agy-subagent
+
+English | [中文](README.zh.md)
+
+One-shot Google Antigravity CLI (`agy`) subagent provider bundle for DeepSeek Harness (DSH). It registers an external `agy` provider on `ctx.subagents` and exposes a model-facing `subagent_agy` tool via `@deepseek-ai/dsh-tool-subagent`.
+
+## Prerequisites
+
+- **Node.js**: `>=24.9.0` (the installed DSH 0.2.2-rc.1 requirement)
+- **DeepSeek Harness**: `^0.2.2-rc.1` (declared as `engines.dsh`; it decides compatibility)
+- **Google Antigravity CLI (`agy`)**: installed on `PATH` (or configured via `command`) and authenticated natively.
+- **Model IDs**: check available models with your authenticated CLI account:
+
+```bash
+agy models
+```
+
+## Installation
+
+Add the bundle to a DSH profile:
+
+```bash
+dsh plugin --profile <name> add dsh-agy-subagent
+```
+
+The bundle ships a `cordis.patch.yml` layer that inserts two host rows:
+
+```yaml
+- insert:
+    - id: subagent-agy
+      name: 'dsh-agy-subagent'
+    - id: tool-subagent-agy
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: agy
+        toolName: subagent_agy
+        maxDepth: provider-managed
+```
+
+## Configuration
+
+Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configuration UI).
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `providerName` | `string` | `'agy'` | Provider name registered on `ctx.subagents`. Must be non-empty and unique per mounted instance. |
+| `command` | `string` | `'agy'` | Executable name or path invoked for each child run. |
+| `model` | `string` | `'gemini-4-argon-high'` | Model ID passed to `agy --model`. Run `agy models` to list available IDs. |
+| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | Execution permission mode passed to `agy --mode`. |
+| `skipPermissions` | `boolean` | `true` | Passes `--dangerously-skip-permissions` so headless runs can execute tools without interactive approval prompts. |
+| `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
+| `addDirs` | `string[]` | `[]` | Additional workspace directories passed via repeated `--add-dir` flags. |
+| `env` | `Record<string, string>` | `{}` | Explicit child environment entries layered over the scrubbed parent environment. |
+| `printTimeoutMs` | `number` | `0` | Print-mode timeout passed as `--print-timeout <value>s` when `> 0`; `0` waits until turn completion. |
+| `disposeGraceMs` | `number` | `3000` | Positive finite grace period in milliseconds (`<= 2147483647`) for managed-range subprocess termination. |
+
+> **Environment variable note:** `ctx.subprocess` scrubs credential-shaped ambient variables and `DSH_*` variables before starting a child process. `env` is merged **after** that scrub, so any credentials or custom environment variables intended for the `agy` child must be explicitly listed in `env`. Native `agy` keyring/account state remains available through the inherited `HOME` and user config paths unless overridden.
+
+## Usage Examples
+
+### Delegating a task from a parent agent
+
+Once mounted, the parent model sees the `subagent_agy` tool and can delegate an independent, self-contained task:
+
+```text
+Use subagent_agy to inspect src/ and summarize the module layout, returning the file paths and their responsibilities.
+```
+
+The tool accepts `prompt` (the self-contained task) and an optional `cwd`; because the child
+process is external and one-shot, it does not see the parent conversation:
+
+```json
+{
+  "prompt": "Inspect the repository in the current workspace and list each top-level source file with a one-sentence summary of its role.",
+  "cwd": "."
+}
+```
+
+### Customizing provider configuration in a profile patch
+
+```yaml
+- id: subagent-agy
+  name: 'dsh-agy-subagent'
+  config:
+    model: gemini-4-argon-high
+    mode: plan
+    skipPermissions: false
+    sandbox: true
+    addDirs:
+      - ./shared-docs
+    env:
+      HTTPS_PROXY: http://127.0.0.1:8080
+```
+
+## Verification
+
+Run syntax checks and the unit test suite (no `agy` execution or external DSH packages required):
+
+```bash
+node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs
+node --test test/
+```
+
+Optional live integration probe (invokes real `agy` and consumes account quota):
+
+```bash
+node scripts/probe-agy.mjs --model gemini-4-argon-high
+```
+
+After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the profile's tool list and test a simple delegation call.
+
+## Security Notes
+
+- **`skipPermissions` defaults to `true`**: In headless `-p` mode, `agy` otherwise runs under `request-review` and denies file writes and commands. Because DSH out-of-process subagents have no interactive human approval bridge, `skipPermissions: true` (`--dangerously-skip-permissions`) is enabled by default so implementation tasks can succeed. For untrusted or read-only tasks, explicitly set `skipPermissions: false`, `mode: 'plan'`, or `sandbox: true`.
+- **Safe bounded diagnostics**: Failure diagnostics returned to the parent Session are bounded to 4096 UTF-8 bytes and report only safe structured facts (`stage`, `status`, `denied_actions` names, exit code/signal, malformed line count, and stderr byte count). Prompt text, file contents, raw stderr output, and environment values are never echoed into diagnostics.
+- **Credential isolation**: Child processes start from the subprocess service's scrubbed environment before applying `config.env`.
+
+## Limitations
+
+- **One-shot execution**: Every call spawns a fresh `agy -p` child process (`inheritsParentContext = false`, `NO_START_CAPABILITIES`). Follow-up messages (`send_message`), conversation resume, and session persistence are not supported.
+- **Text-only prompts**: Requests containing empty prompts or non-text content blocks are rejected before spawning. Multi-block text prompts are concatenated with blank lines (`\n\n`).
+- **`stream-json` transport only**: Runs strictly use `agy -p <prompt> --output-format stream-json`.
+- **No parent-enforced start capabilities**: `agentOptions`, `agentPreset`, `outputSchema`, and harness-side `maxDepth` are unsupported; the tool configuration uses `maxDepth: provider-managed`.

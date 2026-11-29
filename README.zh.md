@@ -1,0 +1,122 @@
+# dsh-agy-subagent
+
+[English](README.md) | 中文
+
+面向 DeepSeek Harness（DSH）的一次性 Google Antigravity CLI（`agy`）subagent 提供方插件包。本包在 `ctx.subagents` 上注册外部 `agy` 提供方，并通过 `@deepseek-ai/dsh-tool-subagent` 向模型暴露 `subagent_agy` 委派工具。
+
+## 前置条件
+
+- **Node.js**：`>=24.9.0`（当前安装的 DSH 0.2.2-rc.1 要求）
+- **DeepSeek Harness**：`^0.2.2-rc.1`（通过 `engines.dsh` 声明，由它决定兼容性）
+- **Google Antigravity CLI（`agy`）**：已安装并在 `PATH` 中可用（或通过 `command` 指定路径），且已完成原生登录认证。
+- **模型 ID**：可使用以下命令查看当前账号可用的模型 ID：
+
+```bash
+agy models
+```
+
+## 安装
+
+将插件包添加到指定的 DSH Profile：
+
+```bash
+dsh plugin --profile <name> add dsh-agy-subagent
+```
+
+插件包内置 `cordis.patch.yml`，会自动插入两条 Host 配置项：
+
+```yaml
+- insert:
+    - id: subagent-agy
+      name: 'dsh-agy-subagent'
+    - id: tool-subagent-agy
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: agy
+        toolName: subagent_agy
+        maxDepth: provider-managed
+```
+
+## 配置
+
+可在 Profile 的 `cordis.patch.yml` 或插件配置界面中配置 `subagent-agy`。
+
+| 字段 | 类型 | 默认值 | 说明 |
+|---|---|---|---|
+| `providerName` | `string` | `'agy'` | 注册到 `ctx.subagents` 上的提供方名称，每个挂载实例必须非空且唯一。 |
+| `command` | `string` | `'agy'` | 每次子进程运行调用的 CLI 可执行文件名称或路径。 |
+| `model` | `string` | `'gemini-4-argon-high'` | 传给 `agy --model` 的模型 ID；可通过 `agy models` 查询。 |
+| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | 传给 `agy --mode` 的代理执行模式。 |
+| `skipPermissions` | `boolean` | `true` | 是否传入 `--dangerously-skip-permissions`，以便在无交互模式下自动放行工具调用。 |
+| `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
+| `addDirs` | `string[]` | `[]` | 附加工作区目录列表，将映射为重复的 `--add-dir` 参数。 |
+| `env` | `Record<string, string>` | `{}` | 叠加在已清理凭证的父环境变量之上的显式子进程环境变量。 |
+| `printTimeoutMs` | `number` | `0` | 打印模式超时配置；`> 0` 时传入 `--print-timeout <值>s`，`0` 表示等待至轮次完成。 |
+| `disposeGraceMs` | `number` | `3000` | 受管进程范围终止流程的宽限期（毫秒，需为正有限数且 `<= 2147483647`）。 |
+
+> **环境变量说明：** `ctx.subprocess` 在启动子进程前会清理具有凭证特征的环境变量以及所有 `DSH_*` 变量。`env` 配置会在清理**之后**合并，因此需要传给 `agy` 子进程的密钥或自定义变量必须在 `env` 中显式声明。原生 `agy` 认证仍沿用宿主的 `HOME` 与系统凭据存储。
+
+## 使用示例
+
+### 从父智能体委派任务
+
+挂载后，父模型会看到 `subagent_agy` 工具，并可委派独立、自包含的任务：
+
+```text
+请使用 subagent_agy 检查当前工作区源码结构，列出主要文件及其职责摘要。
+```
+
+父模型生成的工具调用参数示例：
+
+```json
+{
+  "description": "检查源码结构",
+  "prompt": "检查当前工作区中的源码文件，列出每个核心模块的文件路径及一句话职责说明。"
+}
+```
+
+### 在 Profile 补丁中自定义配置
+
+```yaml
+- id: subagent-agy
+  name: 'dsh-agy-subagent'
+  config:
+    model: gemini-4-argon-high
+    mode: plan
+    skipPermissions: false
+    sandbox: true
+    addDirs:
+      - ./shared-docs
+    env:
+      HTTPS_PROXY: http://127.0.0.1:8080
+```
+
+## 验证步骤
+
+运行语法检查与单元测试（不调用真实 `agy`，不依赖外部 DSH 安装包）：
+
+```bash
+node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs
+node --test test/
+```
+
+可选：显式运行真实 `agy` 集成探测脚本（会消耗账号配额）：
+
+```bash
+node scripts/probe-agy.mjs --model gemini-4-argon-high
+```
+
+安装到 DSH Profile 后，可在插件/工具列表确认 `subagent_agy` 已注册，并发起一次简单委派验证端到端返回文本。
+
+## 安全说明
+
+- **`skipPermissions` 默认为 `true`**：在无头 `-p` 模式下，如果未跳过权限检查，`agy` 默认处于 `request-review` 模式并会拒绝文件写入与命令执行。由于外部一次性 subagent 无法在 DSH 中交互式确认审批，默认开启 `--dangerously-skip-permissions` 以保证实施类子任务可运行。对于只读或不受信任的任务，请显式配置 `skipPermissions: false`、`mode: 'plan'` 或 `sandbox: true`。
+- **安全且受限的诊断信息**：返回给父会话的失败诊断严格限制在 4096 UTF-8 字节以内，仅包含结构化状态信息（阶段、状态、`denied_actions` 名称、退出码/信号、畸形行计数、stderr 字节数），绝不包含提示词文本、文件内容、原始 stderr 内容或环境变量值。
+- **凭证隔离**：子进程默认从已清理敏感变量的环境启动，仅注入显式配置的 `env`。
+
+## 已知限制
+
+- **仅支持一次性执行**：每次调用均启动全新 `agy -p` 子进程（`inheritsParentContext = false`，`NO_START_CAPABILITIES`），不支持追加消息（`send_message`）、会话恢复或跨轮续接。
+- **仅支持纯文本提示词**：空提示词或包含非文本内容块的请求会在启动进程前被拒绝；多段文本块以空行（`\n\n`）拼接。
+- **仅使用 `stream-json` 传输**：固定通过 `agy -p <prompt> --output-format stream-json` 执行并解析事件流。
+- **不支持共享启动扩展能力**：不支持 `agentOptions`、`agentPreset`、`outputSchema` 与宿主侧 `maxDepth`，工具配置固定使用 `maxDepth: provider-managed`。

@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "title": {
+    "en": "agy subagent plugins",
+    "zh": "agy 子智能体插件索引"
+  },
+  "description": {
+    "en": "Community format-1 DSH plugin index for the agy (Google Antigravity CLI) subagent backend. Add this index URL in Plugins > Discover > Add index source.",
+    "zh": "面向 agy（Google Antigravity CLI）子智能体后端的社区 DSH format-1 插件索引。在「插件 > 发现 > 添加索引源」中添加本索引 URL。"
+  },
+  "metadata": {
+    "categories": {
+      "subagents": {
+        "title": {
+          "en": "Subagents and model backends",
+          "zh": "子智能体与模型后端"
+        }
+      }
+    },
+    "labels": {
+      "git": {
+        "title": {
+          "en": "Git source",
+          "zh": "Git 源码包"
+        }
+      },
+      "subagent": {
+        "title": {
+          "en": "Subagent backend",
+          "zh": "子智能体后端"
+        }
+      },
+      "antigravity": {
+        "title": {
+          "en": "Google Antigravity / Gemini",
+          "zh": "Google Antigravity / Gemini"
+        }
+      }
+    },
+    "sortKeys": {
+      "releaseOrder": {
+        "title": {
+          "en": "Release order",
+          "zh": "发布顺序"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-agy-subagent",
+      "title": {
+        "en": "agy subagent (Google Antigravity CLI)",
+        "zh": "agy 子智能体（Google Antigravity CLI）"
+      },
+      "description": {
+        "en": "One-shot DSH subagent backend that spawns the locally authenticated agy CLI and streams its headless stream-json output. Exposes the subagent_agy tool; model, mode, timeout and permission flags are configurable.",
+        "zh": "一次性 DSH 子智能体后端：调用本机已登录的 agy CLI，解析其 headless stream-json 输出，并注册 subagent_agy 工具；模型、模式、超时与权限参数可配置。"
+      },
+      "icon": "icon.svg",
+      "author": "account-b",
+      "homepage": "https://github.com/account-b/dsh-agy-subagent",
+      "repository": {
+        "url": "https://github.com/account-b/dsh-agy-subagent"
+      },
+      "metadata": {
+        "category": "subagents",
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "dsh",
+          "subagent",
+          "agy",
+          "antigravity",
+          "gemini",
+          "delegation"
+        ],
+        "labels": [
+          "git",
+          "subagent",
+          "antigravity"
+        ],
+        "sortKeys": {
+          "releaseOrder": 0
+        }
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1794726041,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/account-b/dsh-agy-subagent",
+            "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.1 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+node_modules/
+.scratch/
+.ai-sdlc/
+*.log

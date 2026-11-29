@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "agy (Antigravity CLI) subagent",
+    "description": "Delegate one task to Google Antigravity CLI (agy) using its native authentication and settings."
+  }
+}

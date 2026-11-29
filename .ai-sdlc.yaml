@@ -1,0 +1,12 @@
+# ai-native-sdlc settings for the dsh-subagent-agy plugin repo.
+version: 1
+profile: lite
+tier_default: auto
+modules: [project_chain, plan, verify, self_review, report, intent, spec]
+verify: ["node --test test/"]
+plan_dir: plans
+instructions_file: agent.md
+release:
+  approval_env: RELEASE_APPROVAL
+  protected_envs: [prod, production]
+  evidence: env

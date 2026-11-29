@@ -1,0 +1,1101 @@
+{
+  "schema": 1,
+  "project": "dsh-subagent-agy",
+  "purpose": "开发 DSH 的 agy 子智能体插件并发布，过程中以 agy 作为子智能体执行任务并记录能力表现",
+  "intent_dir": "intent",
+  "phase_dirs": {
+    "spec": "spec",
+    "plan": "plans",
+    "evidence": "evidence",
+    "delivery": "delivery",
+    "feedback": "feedback",
+    "intent": "intent"
+  },
+  "overview": "intent.md",
+  "created_at": "2026-11-15T06:52:06.555468+00:00",
+  "revision": 14,
+  "claims": {},
+  "intents": {
+    "INT-001": {
+      "id": "INT-001",
+      "title": "DSH agy (Google antigravity-cli) subagent plugin",
+      "request": "开发一个 dsh 的 agy（谷歌的 antigravity-cli）子智能体的插件，类似于 dsh 的 claude-code 和 codex 子智能体，并发布在 deepseek-harness 的插件发布渠道上；过程中尽可能调用 agy 作为子智能体完成任务并记录能力表现；使用谷歌目前最新最强的模型（如 Gemini 4 Carbon 或 Gemini 4 Argon，具体由 agent 决定）",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R1": "A DSH plugin package registers an agy (antigravity-cli) one-shot subagent provider and exposes a subagent_agy model-facing tool, semantically equivalent to the codex and claude-code backends",
+        "R2": "Runs an agy child process in the caller workspace over its headless stream-json protocol, maps agy events and failures to subagent results, honors cancellation and teardown",
+        "R3": "The default model is a currently available top Gemini 4 tier chosen by a recorded benchmark, and is configurable per provider instance",
+        "R4": "Verification: parser/unit tests pass with node --test, a real agy integration probe succeeds, and the plugin installs into the local DSH web profile with the subagent_agy tool visible",
+        "R5": "Publication: a DSH-installable artifact plus a plugin index entry on the channel chosen by the user, with reproducible install instructions",
+        "R6": "agy capability evidence: per-run JSONL log with model, duration, token usage and outcome, plus a summary report covering at least three delegated tasks"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-001/intent.md",
+        "spec": "spec/INT-001.md",
+        "plan": "plans/INT-001.md",
+        "delivery": "delivery/INT-001.md",
+        "feedback": "feedback/INT-001.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-001.md",
+        "plan": "plans/INT-001.md",
+        "delivery": "delivery/INT-001.md",
+        "feedback": "feedback/INT-001.md",
+        "intent": "intent/INT-001/intent.md",
+        "evidence": "evidence/INT-001/verification.json"
+      },
+      "evidence": {
+        "R1": {
+          "path": "evidence/INT-001/plugin-tests-1-2.json",
+          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+            "started_at": "2026-11-29T08:32:08.215374+00:00",
+            "finished_at": "2026-11-29T08:32:08.840114+00:00",
+            "executed_intent_revision": 23,
+            "executed_iteration_id": "IT1",
+            "executed_state": "planned"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3",
+                "R4"
+              ],
+              "subjects": [
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/en.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/probe-agy.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-001.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R1": "A DSH plugin package registers an agy (antigravity-cli) one-shot subagent provider and exposes a subagent_agy model-facing tool, semantically equivalent to the codex and claude-code backends",
+                "R2": "Runs an agy child process in the caller workspace over its headless stream-json protocol, maps agy events and failures to subagent results, honors cancellation and teardown",
+                "R3": "The default model is a currently available top Gemini 4 tier chosen by a recorded benchmark, and is configurable per provider instance",
+                "R4": "Verification: parser/unit tests pass with node --test, a real agy integration probe succeeds, and the plugin installs into the local DSH web profile with the subagent_agy tool visible"
+              },
+              "acceptance_sha256": "4af288ca17606973735e96374467d3c89f0a9eac68084e4f28e44fa0dff9155d",
+              "spec": "spec/INT-001.md",
+              "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+              "subjects": {
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
+                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
+                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
+                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
+                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T09:53:55.353636+00:00",
+            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T08:32:08.873124+00:00",
+              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
+              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
+              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
+            }
+          ]
+        },
+        "R2": {
+          "path": "evidence/INT-001/plugin-tests-1-2.json",
+          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+            "started_at": "2026-11-29T08:32:08.215374+00:00",
+            "finished_at": "2026-11-29T08:32:08.840114+00:00",
+            "executed_intent_revision": 23,
+            "executed_iteration_id": "IT1",
+            "executed_state": "planned"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3",
+                "R4"
+              ],
+              "subjects": [
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/en.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/probe-agy.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-001.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R1": "A DSH plugin package registers an agy (antigravity-cli) one-shot subagent provider and exposes a subagent_agy model-facing tool, semantically equivalent to the codex and claude-code backends",
+                "R2": "Runs an agy child process in the caller workspace over its headless stream-json protocol, maps agy events and failures to subagent results, honors cancellation and teardown",
+                "R3": "The default model is a currently available top Gemini 4 tier chosen by a recorded benchmark, and is configurable per provider instance",
+                "R4": "Verification: parser/unit tests pass with node --test, a real agy integration probe succeeds, and the plugin installs into the local DSH web profile with the subagent_agy tool visible"
+              },
+              "acceptance_sha256": "4af288ca17606973735e96374467d3c89f0a9eac68084e4f28e44fa0dff9155d",
+              "spec": "spec/INT-001.md",
+              "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+              "subjects": {
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
+                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
+                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
+                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
+                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T09:53:55.353636+00:00",
+            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T08:32:08.873124+00:00",
+              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
+              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
+              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
+            }
+          ]
+        },
+        "R3": {
+          "path": "evidence/INT-001/plugin-tests-1-2.json",
+          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+            "started_at": "2026-11-29T08:32:08.215374+00:00",
+            "finished_at": "2026-11-29T08:32:08.840114+00:00",
+            "executed_intent_revision": 23,
+            "executed_iteration_id": "IT1",
+            "executed_state": "planned"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3",
+                "R4"
+              ],
+              "subjects": [
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/en.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/probe-agy.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-001.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R1": "A DSH plugin package registers an agy (antigravity-cli) one-shot subagent provider and exposes a subagent_agy model-facing tool, semantically equivalent to the codex and claude-code backends",
+                "R2": "Runs an agy child process in the caller workspace over its headless stream-json protocol, maps agy events and failures to subagent results, honors cancellation and teardown",
+                "R3": "The default model is a currently available top Gemini 4 tier chosen by a recorded benchmark, and is configurable per provider instance",
+                "R4": "Verification: parser/unit tests pass with node --test, a real agy integration probe succeeds, and the plugin installs into the local DSH web profile with the subagent_agy tool visible"
+              },
+              "acceptance_sha256": "4af288ca17606973735e96374467d3c89f0a9eac68084e4f28e44fa0dff9155d",
+              "spec": "spec/INT-001.md",
+              "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+              "subjects": {
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
+                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
+                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
+                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
+                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T09:53:55.353636+00:00",
+            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T08:32:08.873124+00:00",
+              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
+              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
+              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
+            }
+          ]
+        },
+        "R4": {
+          "path": "evidence/INT-001/plugin-tests-1-2.json",
+          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+            "started_at": "2026-11-29T08:32:08.215374+00:00",
+            "finished_at": "2026-11-29T08:32:08.840114+00:00",
+            "executed_intent_revision": 23,
+            "executed_iteration_id": "IT1",
+            "executed_state": "planned"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3",
+                "R4"
+              ],
+              "subjects": [
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/en.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/probe-agy.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-001.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R1": "A DSH plugin package registers an agy (antigravity-cli) one-shot subagent provider and exposes a subagent_agy model-facing tool, semantically equivalent to the codex and claude-code backends",
+                "R2": "Runs an agy child process in the caller workspace over its headless stream-json protocol, maps agy events and failures to subagent results, honors cancellation and teardown",
+                "R3": "The default model is a currently available top Gemini 4 tier chosen by a recorded benchmark, and is configurable per provider instance",
+                "R4": "Verification: parser/unit tests pass with node --test, a real agy integration probe succeeds, and the plugin installs into the local DSH web profile with the subagent_agy tool visible"
+              },
+              "acceptance_sha256": "4af288ca17606973735e96374467d3c89f0a9eac68084e4f28e44fa0dff9155d",
+              "spec": "spec/INT-001.md",
+              "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+              "subjects": {
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
+                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
+                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
+                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
+                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T09:53:55.353636+00:00",
+            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T08:32:08.873124+00:00",
+              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
+              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
+              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
+            }
+          ]
+        },
+        "R6": {
+          "path": "evidence/INT-001/capability-records-1-1.json",
+          "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
+          "result": "pass",
+          "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:53:55.354223+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
+            "started_at": "2026-11-29T08:31:35.082847+00:00",
+            "finished_at": "2026-11-29T08:31:35.099313+00:00",
+            "executed_intent_revision": 7,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+              "requirements": [
+                "R6"
+              ],
+              "subjects": [
+                "docs/recon/agy-capability-report.md",
+                "docs/recon/capability-log.jsonl"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+              "requirements": {
+                "R6": "agy capability evidence: per-run JSONL log with model, duration, token usage and outcome, plus a summary report covering at least three delegated tasks"
+              },
+              "acceptance_sha256": "13e67f0ab596842f86414459a42cf989614dc3b44c94c79438031e44b232990e",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "docs/recon/agy-capability-report.md": "d73c88f3530d5c48372c3f498a6eb9ca82b36c02b1968f8806ce3e3e479ed937",
+                "docs/recon/capability-log.jsonl": "24ca83d303f7380e0db469a037e16675e6c6ab1cd377b2f6b2aa78c4d9d9af99"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-11-29T09:53:55.354231+00:00",
+            "revalidated_at": "2026-11-29T09:53:55.354232+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T08:31:35.129387+00:00",
+              "revalidated_at": "2026-11-29T08:31:35.129388+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "89671f9af00ce5a4d8c03618ec2a5f91ca6fecb026a091bfd8efe4292d7ec452"
+            },
+            {
+              "checked_at": "2026-11-29T08:32:08.873639+00:00",
+              "revalidated_at": "2026-11-29T08:32:08.873640+00:00",
+              "reason": "current applicability record matches every declared dependency",
+              "dependencies_sha256": "89671f9af00ce5a4d8c03618ec2a5f91ca6fecb026a091bfd8efe4292d7ec452"
+            }
+          ]
+        },
+        "R5": {
+          "path": "evidence/INT-001/publication-records-1-2.json",
+          "proof_sha256": "8e263472288a153a06c83cc1d74f6ed52881676d4d6f45da70165bcd203ff0a6",
+          "result": "pass",
+          "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T09:53:55.355570+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "8e263472288a153a06c83cc1d74f6ed52881676d4d6f45da70165bcd203ff0a6",
+            "started_at": "2026-11-29T09:53:55.317182+00:00",
+            "finished_at": "2026-11-29T09:53:55.345277+00:00",
+            "executed_intent_revision": 27,
+            "executed_iteration_id": "IT1",
+            "executed_state": "delivered"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+              "requirements": [
+                "R5"
+              ],
+              "subjects": [
+                ".ai-sdlc.yaml",
+                ".gitignore",
+                "README.md",
+                "delivery/INT-001.md",
+                "docs/market/index.example.json",
+                "icon.svg",
+                "package.json",
+                "task.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+              "requirements": {
+                "R5": "Publication: a DSH-installable artifact plus a plugin index entry on the channel chosen by the user, with reproducible install instructions"
+              },
+              "acceptance_sha256": "fb9084fe7bbcc4bd6a69acb7e637453f6bca707b0e85bf9d3b3cc6a50de46ca9",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                ".ai-sdlc.yaml": "173f1df56515c52a9909bc9fe41fb0fdc7e150982a7837bc3ea72c21aec3b539",
+                ".gitignore": "302275cd001cc880fdabd8140fbf09a59b00c133c4fb0d99881d91ae56683a76",
+                "README.md": "e1cc3573567275685ad322d7d4685a2d69497b47a867ff61dee107a98972ab39",
+                "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638",
+                "docs/market/index.example.json": "1f0c277ae2ba611b0cb306da5beaf93b776e10f97af2de4cce874c17c9e67e4b",
+                "icon.svg": "a74197841c688afaa29ba80d3d0e6f3913c991d98da1e8580c0c6892895ef3aa",
+                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "task.json": "3802b5c252deb0de4ea38b6b111416c1363418189aa1de20aa6540825c95a7e8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-11-29T09:53:55.355587+00:00",
+            "revalidated_at": "2026-11-29T09:53:55.355590+00:00",
+            "reason": "needs real execution: declared proof contract changed"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F1",
+          "text": "Prior art: a third-party dsh-subagent-agy already exists; independent implementation",
+          "disposition": "deferred",
+          "reason": "Independent implementation requested; no code reused",
+          "owner": "lead",
+          "recorded_at": "2026-11-29T08:31:35.130026+00:00"
+        },
+        {
+          "id": "F2",
+          "text": "Publication channel decision: npm + GitHub + self-hosted index under sh-axiom",
+          "disposition": "resolved",
+          "evidence": "docs/market/publish-plan.md",
+          "evidence_sha256": "d43b05dddf21479f513a21ab504546d32e873fe0bbdfc2daa1b37eabf048ef2d",
+          "recorded_at": "2026-11-29T08:31:35.130079+00:00"
+        },
+        {
+          "id": "F3",
+          "text": "npm identity known (sh-axiom); browser-login token expired before release",
+          "disposition": "deferred",
+          "reason": "Fresh npm login required before the npm release",
+          "owner": "user",
+          "recorded_at": "2026-11-29T08:31:35.130083+00:00"
+        },
+        {
+          "id": "F4",
+          "text": "Git identity set repo-locally to sh-axiom for sh-axiom@users.noreply.github.com",
+          "disposition": "resolved",
+          "evidence": "feedback/INT-001.md",
+          "evidence_sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
+          "recorded_at": "2026-11-29T08:31:35.130118+00:00"
+        },
+        {
+          "id": "F5",
+          "text": "Package name dsh-agy-subagent chosen after collision check",
+          "disposition": "resolved",
+          "evidence": "feedback/INT-001.md",
+          "evidence_sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
+          "recorded_at": "2026-11-29T08:31:35.130149+00:00"
+        },
+        {
+          "id": "F6",
+          "text": "Release authorization pending explicit current user confirmation",
+          "disposition": "deferred",
+          "reason": "Publication is a release, separate from technical delivery",
+          "owner": "user",
+          "recorded_at": "2026-11-29T08:31:35.130151+00:00"
+        },
+        {
+          "id": "F7",
+          "text": "agy sandbox constraint and HOME workaround documented",
+          "disposition": "resolved",
+          "evidence": "agent.md",
+          "evidence_sha256": "2e158e414579242d9edb9905302f60b0574fbc87b21b99c396542c7f8ae0cef1",
+          "recorded_at": "2026-11-29T08:31:35.130176+00:00"
+        },
+        {
+          "id": "F8",
+          "text": "Runtime upgraded to 0.2.2-rc.5; engines.dsh accepts it",
+          "disposition": "resolved",
+          "evidence": "package.json",
+          "evidence_sha256": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+          "recorded_at": "2026-11-29T08:31:35.130200+00:00"
+        },
+        {
+          "id": "F9",
+          "text": "Empty SUCCESS result corrected to error",
+          "disposition": "resolved",
+          "evidence": "lib/run.js",
+          "evidence_sha256": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+          "recorded_at": "2026-11-29T08:31:35.130237+00:00"
+        },
+        {
+          "id": "F10",
+          "text": "Independent agy review findings incorporated",
+          "disposition": "resolved",
+          "evidence": "reviews/INT-001.md",
+          "evidence_sha256": "8e1aa665b0a95d69de6f08dd250fb2536f55feaa7a8a857b69724b830a823d40",
+          "recorded_at": "2026-11-29T08:31:35.130270+00:00"
+        },
+        {
+          "id": "F11",
+          "text": "Live agent-level subagent_agy call not exercised by the Lead",
+          "disposition": "deferred",
+          "reason": "Requires a fresh session; user can verify from the Web UI",
+          "owner": "user",
+          "recorded_at": "2026-11-29T08:31:35.130272+00:00"
+        }
+      ],
+      "iterations": [
+        {
+          "id": "IT1",
+          "kind": "spec-revision",
+          "trigger": "spec corrected against installed 0.2.2-rc.5 contract and agy protocol findings",
+          "note": "engines, default model, empty-SUCCESS semantics, terminal-result settlement, log-file removal, prompt guards",
+          "sources": [],
+          "before_state": "delivered",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-001/intent.md",
+              "sha256": "c524708a0c1e68f13eac474f1bd5e3b1cc4c3a4b68295b8fe663f659e2d8b4ca"
+            },
+            "spec": {
+              "path": "spec/INT-001.md",
+              "sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9"
+            },
+            "plan": {
+              "path": "plans/INT-001.md",
+              "sha256": "b593ebcc228b05593416c0cb1323cebd068f95eef75b1ebbac8997c0c955211f"
+            },
+            "delivery": {
+              "path": "delivery/INT-001.md",
+              "sha256": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638"
+            },
+            "feedback": {
+              "path": "feedback/INT-001.md",
+              "sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3"
+            }
+          },
+          "evidence_versions": {
+            "R1": {
+              "path": "evidence/INT-001/plugin-tests-1-1.json",
+              "proof_sha256": "b56a473d765ff24e992829f2c6ed5896249f2958ee6f509e8177784ef20190c3",
+              "result": "pass"
+            },
+            "R2": {
+              "path": "evidence/INT-001/plugin-tests-1-1.json",
+              "proof_sha256": "b56a473d765ff24e992829f2c6ed5896249f2958ee6f509e8177784ef20190c3",
+              "result": "pass"
+            },
+            "R3": {
+              "path": "evidence/INT-001/plugin-tests-1-1.json",
+              "proof_sha256": "b56a473d765ff24e992829f2c6ed5896249f2958ee6f509e8177784ef20190c3",
+              "result": "pass"
+            },
+            "R4": {
+              "path": "evidence/INT-001/plugin-tests-1-1.json",
+              "proof_sha256": "b56a473d765ff24e992829f2c6ed5896249f2958ee6f509e8177784ef20190c3",
+              "result": "pass"
+            },
+            "R6": {
+              "path": "evidence/INT-001/capability-records-1-1.json",
+              "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
+              "result": "pass"
+            },
+            "R5": {
+              "path": "evidence/INT-001/publication-records-1-1.json",
+              "proof_sha256": "9b631b9a9de42022b8ff1b0efaf2a8718a3c87ea3e46f0652d30cebceb22881c",
+              "result": "pass"
+            }
+          },
+          "closed_feedback_snapshot": null,
+          "recorded_at": "2026-11-29T08:32:03.641164+00:00"
+        }
+      ],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T08:31:35.133456+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "planned",
+          "reason": "iteration spec-revision: spec corrected against installed 0.2.2-rc.5 contract and agy protocol findings",
+          "at": "2026-11-29T08:32:03.641175+00:00"
+        },
+        {
+          "from": "planned",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T08:32:08.877811+00:00"
+        }
+      ],
+      "revision": 29,
+      "created_at": "2026-11-15T06:52:26.267209+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-001.md",
+            "sha256": "9b7c66cf09e56a2b732b0e7390f005bb05d2137e25c73d4fb50a854a955884b7",
+            "attached_at": "2026-11-29T08:31:26.366727+00:00"
+          },
+          {
+            "path": "spec/INT-001.md",
+            "sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+            "attached_at": "2026-11-29T08:32:08.166269+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-001.md",
+            "sha256": "b593ebcc228b05593416c0cb1323cebd068f95eef75b1ebbac8997c0c955211f",
+            "attached_at": "2026-11-29T08:31:26.367283+00:00"
+          },
+          {
+            "path": "plans/INT-001.md",
+            "sha256": "e4a8aa5464dd9594713602f549c77c1642ea688b14060567f9fbbf62d89adbde",
+            "attached_at": "2026-11-29T09:53:55.301894+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-001.md",
+            "sha256": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638",
+            "attached_at": "2026-11-29T08:31:26.367831+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-001.md",
+            "sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
+            "attached_at": "2026-11-29T08:31:26.368125+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "ef925487115240f2bd034a2edc82da7d",
+          "owner": "dsh-agent (lead)",
+          "pid": 131575,
+          "acquired_at": "2026-11-29T08:31:26.357282+00:00",
+          "expires_at": "2026-11-29T08:46:26.357282+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "a02bd335f40b4ba1b443daa9f046fcc7",
+          "owner": "dsh-agent (lead)",
+          "pid": 132135,
+          "acquired_at": "2026-11-29T08:31:34.368519+00:00",
+          "expires_at": "2026-11-29T08:46:34.368519+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "ece2e10762e84b6d926791fe5d952c4a",
+          "owner": "dsh-agent (lead)",
+          "pid": 133611,
+          "acquired_at": "2026-11-29T08:32:08.165892+00:00",
+          "expires_at": "2026-11-29T08:47:08.165892+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "5280d9b23e6e490b91f94ffb6488f80c",
+          "owner": "dsh-agent (lead)",
+          "pid": 203834,
+          "acquired_at": "2026-11-29T09:53:55.301152+00:00",
+          "expires_at": "2026-11-29T10:08:55.301152+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "db6b7ef16de0407cba5df687b1acb034",
+          "intent_id": "INT-001",
+          "proof_name": "plugin-tests",
+          "kind": "code",
+          "requirements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "path": "evidence/INT-001/plugin-tests-1-1.json",
+          "proof_sha256": "b56a473d765ff24e992829f2c6ed5896249f2958ee6f509e8177784ef20190c3",
+          "command": "node --test test/",
+          "contract_sha256": "f2a7dda96044e6f0e5dbb9e3166e384fdd17b00528762a9861f18fefd16065eb",
+          "contract": {
+            "command": "node --test test/",
+            "requirements": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "subjects": [
+              "cordis.patch.yml",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "locale/en.json",
+              "locale/zh.json",
+              "package.json",
+              "scripts/probe-agy.mjs",
+              "test/events.test.js",
+              "test/run.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-001.md",
+            "declared_environment": {
+              "agy": "1.5.6 (not contacted by this proof)",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T08:31:34.414314+00:00",
+          "finished_at": "2026-11-29T08:31:35.043636+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T08:31:35.081178+00:00",
+          "status": "superseded",
+          "resolution": {
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-001/plugin-tests-1-2.json"
+            ],
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T08:32:08.874199+00:00"
+          }
+        },
+        {
+          "run_id": "af33992860a746c5ba98e2e4cbbd3548",
+          "intent_id": "INT-001",
+          "proof_name": "capability-records",
+          "kind": "records",
+          "requirements": [
+            "R6"
+          ],
+          "path": "evidence/INT-001/capability-records-1-1.json",
+          "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
+          "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+          "contract_sha256": "315563a39f891275bac5a09dc5bc5fbd69241b0d19a8543002751f30583ae9e4",
+          "contract": {
+            "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+            "requirements": [
+              "R6"
+            ],
+            "subjects": [
+              "docs/recon/agy-capability-report.md",
+              "docs/recon/capability-log.jsonl"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T08:31:35.082847+00:00",
+          "finished_at": "2026-11-29T08:31:35.099313+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T08:31:35.101959+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-001/capability-records-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T08:31:35.130011+00:00"
+          }
+        },
+        {
+          "run_id": "0a452790c10a47c490df0328bd1b7d0f",
+          "intent_id": "INT-001",
+          "proof_name": "publication-records",
+          "kind": "records",
+          "requirements": [
+            "R5"
+          ],
+          "path": "evidence/INT-001/publication-records-1-1.json",
+          "proof_sha256": "9b631b9a9de42022b8ff1b0efaf2a8718a3c87ea3e46f0652d30cebceb22881c",
+          "command": "python3 -c \"import json; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1, 'index format'; assert e['plugins'][0]['name']=='dsh-agy-subagent', 'index plugin name'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state missing'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions missing'; print('publication artifacts consistent')\"",
+          "contract_sha256": "485dfcd389aca09fe6242a783730baee91af662aa6a4eac18f13b74c3b901777",
+          "contract": {
+            "command": "python3 -c \"import json; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1, 'index format'; assert e['plugins'][0]['name']=='dsh-agy-subagent', 'index plugin name'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state missing'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions missing'; print('publication artifacts consistent')\"",
+            "requirements": [
+              "R5"
+            ],
+            "subjects": [
+              "README.md",
+              "delivery/INT-001.md",
+              "docs/market/index.example.json",
+              "package.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T08:31:35.104270+00:00",
+          "finished_at": "2026-11-29T08:31:35.123315+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T08:31:35.126363+00:00",
+          "status": "superseded",
+          "resolution": {
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-001/publication-records-1-2.json"
+            ],
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T09:53:55.355675+00:00"
+          }
+        },
+        {
+          "run_id": "ebc8941a8fcd4c8cb2111ae9066d6ce9",
+          "intent_id": "INT-001",
+          "proof_name": "plugin-tests",
+          "kind": "code",
+          "requirements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "path": "evidence/INT-001/plugin-tests-1-2.json",
+          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "command": "node --test test/",
+          "contract_sha256": "f2a7dda96044e6f0e5dbb9e3166e384fdd17b00528762a9861f18fefd16065eb",
+          "contract": {
+            "command": "node --test test/",
+            "requirements": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "subjects": [
+              "cordis.patch.yml",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "locale/en.json",
+              "locale/zh.json",
+              "package.json",
+              "scripts/probe-agy.mjs",
+              "test/events.test.js",
+              "test/run.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-001.md",
+            "declared_environment": {
+              "agy": "1.5.6 (not contacted by this proof)",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T08:32:08.215374+00:00",
+          "finished_at": "2026-11-29T08:32:08.840114+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T08:32:08.869675+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-001/plugin-tests-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T08:32:08.874189+00:00"
+          }
+        },
+        {
+          "run_id": "026cc82dd8e146b3b651d385a443ccc0",
+          "intent_id": "INT-001",
+          "proof_name": "publication-records",
+          "kind": "records",
+          "requirements": [
+            "R5"
+          ],
+          "path": "evidence/INT-001/publication-records-1-2.json",
+          "proof_sha256": "8e263472288a153a06c83cc1d74f6ed52881676d4d6f45da70165bcd203ff0a6",
+          "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+          "contract_sha256": "d636e542f6be2b59927315b6fb0e0a9380c6a1ba604ac95720bfb5578c34c083",
+          "contract": {
+            "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+            "requirements": [
+              "R5"
+            ],
+            "subjects": [
+              ".ai-sdlc.yaml",
+              ".gitignore",
+              "README.md",
+              "delivery/INT-001.md",
+              "docs/market/index.example.json",
+              "icon.svg",
+              "package.json",
+              "task.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T09:53:55.317182+00:00",
+          "finished_at": "2026-11-29T09:53:55.345277+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T09:53:55.348880+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-001/publication-records-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T09:53:55.355657+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T08:32:08.877817+00:00"
+    }
+  }
+}
