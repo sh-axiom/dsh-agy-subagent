@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 82,
+  "revision": 83,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -3920,7 +3920,8 @@
         "path": "feedback/INT-005.md",
         "document_sha256": "708ba68ea8e71af0fd2beabecf180c486c9089302d443422087914c97795bc2d",
         "dispositions_sha256": "b518eb4f5987a934f8b577ac1f39ac11d073b2824a3151835741120327e435b8"
-      }
+      },
+      "sealed_git_revision": "cedcabb9efb5fc4c16e69a2c72b11df8e0409577"
     }
   }
 }
