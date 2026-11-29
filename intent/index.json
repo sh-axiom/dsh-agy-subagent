@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 81,
+  "revision": 82,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -3692,7 +3692,7 @@
       "requirements": {
         "R19": "README.md and README.zh.md document adding the published index source in Discover and the equivalent explicit git spec, and the documented index URL is the one actually served"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -3808,9 +3808,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T10:54:08.341207+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T10:54:18.229851+00:00"
         }
       ],
-      "revision": 11,
+      "revision": 12,
       "created_at": "2026-11-29T10:53:43.640848+00:00",
       "artifact_versions": {
         "spec": [
@@ -3909,7 +3915,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T10:54:08.341210+00:00"
+      "transitioned_at": "2026-11-29T10:54:18.229858+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-005.md",
+        "document_sha256": "708ba68ea8e71af0fd2beabecf180c486c9089302d443422087914c97795bc2d",
+        "dispositions_sha256": "b518eb4f5987a934f8b577ac1f39ac11d073b2824a3151835741120327e435b8"
+      }
     }
   }
 }
