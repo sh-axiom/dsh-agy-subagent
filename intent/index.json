@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 129,
+  "revision": 130,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -5633,7 +5633,7 @@
         "R29": "scripts/verify-publish.mjs checks manifest shape, optional-peer documentation, index pin, format-1 validity, pinned-commit reachability and tarball contents, and exits non-zero on any failure; --offline skips the network probe",
         "R30": "docs/recon/agy-usage-summary.md reports run counts, per-model tokens, durations and an honest success rate derived from capability-log.jsonl, and both READMEs document the release check"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -5869,9 +5869,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:13:38.177982+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:13:49.633899+00:00"
         }
       ],
-      "revision": 13,
+      "revision": 14,
       "created_at": "2026-11-29T11:12:46.175350+00:00",
       "artifact_versions": {
         "spec": [
@@ -6044,7 +6050,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:13:38.177986+00:00",
+      "transitioned_at": "2026-11-29T11:13:49.633906+00:00",
       "claim_history": [
         {
           "claim_id": "e0cd31bf72414869862722392908b667",
@@ -6062,7 +6068,12 @@
           "expires_at": "2026-11-29T11:28:38.107995+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-010.md",
+        "document_sha256": "439d6ef935ec529a9ffe9b6ef6b704114e3d9d005e5ea60bcd8dd5b93b65c322",
+        "dispositions_sha256": "a06a87b88792c1b5ba069f763e31b7a81ced2f5459a5e9a58ccd397ce9dacdfc"
+      }
     }
   }
 }
