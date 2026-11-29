@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 113,
+  "revision": 114,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -5020,7 +5020,7 @@
         "R25": "test/index.test.js loads the real lib/index.js through scripts/prepare-test-runtime.mjs and asserts the provider posture, Config defaults, Config rejection of invalid input, and the pre-abort guard, skipping cleanly when the copy is absent",
         "R26": "A fresh checkout still runs node --test test/ without network or agy, and the README documents the preparation step in both languages"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -5258,9 +5258,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:07:33.099769+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:07:44.951573+00:00"
         }
       ],
-      "revision": 11,
+      "revision": 12,
       "created_at": "2026-11-29T11:07:04.134306+00:00",
       "artifact_versions": {
         "spec": [
@@ -5373,7 +5379,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:07:33.099779+00:00"
+      "transitioned_at": "2026-11-29T11:07:44.951582+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-008.md",
+        "document_sha256": "9727c26cc9529219a8b2aace04bb6b83efc73345df71cd692ddb2660d4157a9f",
+        "dispositions_sha256": "4879120fe8d097aed1d85fd2a6f7d20ea07c630f3bf6aabdda544b2fb03ac701"
+      }
     }
   }
 }
