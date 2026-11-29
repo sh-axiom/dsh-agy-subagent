@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 135,
+  "revision": 136,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -6087,7 +6087,7 @@
         "R31": "scripts/fake-agy.mjs reproduces the headless stream-json contract (init/step_update/result, artifact write, exit codes) and can simulate both success and a quota rejection",
         "R32": "test/wiring.test.js drives the real provider path through the stub, asserting completed+artifact for success and error+provider reason for the simulated quota case, skipping when the prepared runtime copy is absent"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -6329,9 +6329,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:16:33.158465+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:16:43.898144+00:00"
         }
       ],
-      "revision": 10,
+      "revision": 11,
       "created_at": "2026-11-29T11:15:53.903660+00:00",
       "artifact_versions": {
         "spec": [
@@ -6425,7 +6431,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:16:33.158471+00:00",
+      "transitioned_at": "2026-11-29T11:16:43.898152+00:00",
       "claim_history": [
         {
           "claim_id": "5a37c0fc330a4fd7b88a3d9b6f8c8b86",
@@ -6435,7 +6441,12 @@
           "expires_at": "2026-11-29T11:31:33.062237+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-011.md",
+        "document_sha256": "81b899be4563edfd37c6c6802dca8faa800f9488b6fb0eaa534a2f2b68bf23df",
+        "dispositions_sha256": "3be5ff648b1b8590423061e18cc18ad08d22b5c08bf97547d8e7c8d14db9d976"
+      }
     }
   }
 }
