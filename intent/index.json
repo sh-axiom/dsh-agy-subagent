@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 15,
+  "revision": 16,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -28,7 +28,7 @@
         "R101": "index.json pins every advertised version to a commit that exists in the rewritten history, and the repository/author metadata names this repository",
         "R102": "A fresh delivery chain is established here and the retired chain is archived outside the repository, with the sanitization documented in the public audit and SECURITY.md"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -1329,9 +1329,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T11:45:14.559339+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T11:45:35.794749+00:00"
         }
       ],
-      "revision": 31,
+      "revision": 32,
       "created_at": "2026-11-29T11:43:24.375285+00:00",
       "artifact_versions": {
         "spec": [
@@ -1908,7 +1914,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T11:45:14.559347+00:00"
+      "transitioned_at": "2026-11-29T11:45:35.794769+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-100.md",
+        "document_sha256": "c24aad2366df0727de7c1f51034c6b61670bacb09d8ec8774bf3652777720fcf",
+        "dispositions_sha256": "75b89842de7a8b575290cf44a90c05d2e661f521c73894b6f531c336fccc584c"
+      }
     }
   }
 }
