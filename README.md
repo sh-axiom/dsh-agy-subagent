@@ -51,7 +51,7 @@ Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configu
 | `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
 | `addDirs` | `string[]` | `[]` | Additional workspace directories passed via repeated `--add-dir` flags. |
 | `env` | `Record<string, string>` | `{}` | Explicit child environment entries layered over the scrubbed parent environment. |
-| `printTimeoutMs` | `number` | `0` | Print-mode timeout passed as `--print-timeout <value>s` when `> 0`; `0` waits until turn completion. |
+| `printTimeoutMs` | `number` | `0` | Print-mode timeout in **milliseconds**, passed as `--print-timeout <value>ms` when `> 0`; `0` waits until turn completion. |
 | `disposeGraceMs` | `number` | `3000` | Positive finite grace period in milliseconds (`<= 2147483647`) for managed-range subprocess termination. |
 
 > **Environment variable note:** `ctx.subprocess` scrubs credential-shaped ambient variables and `DSH_*` variables before starting a child process. `env` is merged **after** that scrub, so any credentials or custom environment variables intended for the `agy` child must be explicitly listed in `env`. Native `agy` keyring/account state remains available through the inherited `HOME` and user config paths unless overridden.
@@ -114,6 +114,12 @@ After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the 
 - **`skipPermissions` defaults to `true`**: In headless `-p` mode, `agy` otherwise runs under `request-review` and denies file writes and commands. Because DSH out-of-process subagents have no interactive human approval bridge, `skipPermissions: true` (`--dangerously-skip-permissions`) is enabled by default so implementation tasks can succeed. For untrusted or read-only tasks, explicitly set `skipPermissions: false`, `mode: 'plan'`, or `sandbox: true`.
 - **Safe bounded diagnostics**: Failure diagnostics returned to the parent Session are bounded to 4096 UTF-8 bytes and report only safe structured facts (`stage`, `status`, `denied_actions` names, exit code/signal, malformed line count, and stderr byte count). Prompt text, file contents, raw stderr output, and environment values are never echoed into diagnostics.
 - **Credential isolation**: Child processes start from the subprocess service's scrubbed environment before applying `config.env`.
+- **No `--log-file` override**: the provider deliberately leaves the CLI's default log location alone. A per-run
+  log file inside the caller's workspace would pollute the delegated repository, and the DSH host process (unlike
+  a sandboxed shell) can write the CLI's own state directory. If your deployment needs isolated logs, set
+  `env`/`HOME` for the child instead.
+- **Bounded stdout**: one stdout line is capped at ~1 MiB (oversized lines are dropped and counted), and
+  partial assistant text retained as a fallback is capped at 1 MiB.
 
 ## Limitations
 

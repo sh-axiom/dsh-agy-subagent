@@ -1,0 +1,40 @@
+{
+  "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines); print('rows', len(lines))\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:09:14.010593+00:00",
+  "finished_at": "2026-11-29T10:09:14.028860+00:00",
+  "stdout": "rows 21\n",
+  "stderr": "",
+  "runner": "project_chain.run-proof",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 0,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "snapshot_version": 2,
+  "intent_id": "INT-001",
+  "intent_revision": 37,
+  "iteration_id": "IT2",
+  "state_sha256": "b1399eedd76d7882f7fa609099aa1be97ef9032b4b88083784f788fdb1d3e7b5",
+  "spec_sha256": "adadfb9c0b8be376bdf49ba902783570758bb730872aa5b0b2c12d5216972dcd",
+  "subjects": {
+    "docs/recon/capability-log.jsonl": "7cdf9cdc6ea2b94d17567a8084d26742fc296928dc9a5b4fd66d90f28e6fb729",
+    "docs/recon/agy-capability-report.md": "d73c88f3530d5c48372c3f498a6eb9ca82b36c02b1968f8806ce3e3e479ed937"
+  },
+  "artifact_paths": {
+    "intent": "intent/INT-001/intent.md",
+    "spec": "spec/INT-001.md",
+    "plan": "plans/INT-001.md",
+    "delivery": "delivery/INT-001.md"
+  },
+  "artifact_sha256": {
+    "intent/INT-001/intent.md": "c524708a0c1e68f13eac474f1bd5e3b1cc4c3a4b68295b8fe663f659e2d8b4ca",
+    "spec/INT-001.md": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+    "plans/INT-001.md": "e4a8aa5464dd9594713602f549c77c1642ea688b14060567f9fbbf62d89adbde",
+    "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638"
+  },
+  "inputs_unchanged": true
+}

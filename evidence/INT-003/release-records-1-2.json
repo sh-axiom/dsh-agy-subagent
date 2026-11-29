@@ -1,0 +1,70 @@
+{
+  "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:11:26.809378+00:00",
+  "finished_at": "2026-11-29T10:11:26.882728+00:00",
+  "stdout": "index pins 0.1.1: git+https://github.com/sh-axiom/dsh-agy-subagent.git#d2e35dd538d0ce0e9ede60f14c7c7b58911eaf3f\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 1,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R14": "Package 0.1.1 passes the unit suite and a real provider end-to-end run, and the published index pins the new release commit"
+  },
+  "acceptance_sha256": "36c841967adcf287892505d65fe3aea0ed7eab9250b0462a9df11c9c689267a9",
+  "spec": null,
+  "spec_sha256": null,
+  "subjects": {
+    "delivery/INT-003.md": "0e04c89408f7ea4dcdd8e8a831e259edaa79cb0d7aac10ef848993e3e2e1fc18",
+    "feedback/INT-003.md": "e53f8f71970bf8e5531c6a80cd9d5e035022e345c7bfe997d62cf585aed79175",
+    "index.json": "8d3e36306ff71739398467afe0de983dab4d38968fec4bdab156fca77d938c1f",
+    "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+    "task.json": "d529753cf951701cde06eac035d0724faf1f3beb7b806c08a1851804b73fabc1",
+    "task3.json": "596119d33b4dd36d4b707badd023ea6721d4c2cfb442537bc5ad1dd0ae37c9b6"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.runtime": "node>=24.9.0",
+    "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-003",
+  "scoped_contract": {
+    "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+    "requirements": [
+      "R14"
+    ],
+    "subjects": [
+      "delivery/INT-003.md",
+      "feedback/INT-003.md",
+      "index.json",
+      "package.json",
+      "task.json",
+      "task3.json"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": null,
+    "declared_environment": {
+      "runtime": "node>=24.9.0",
+      "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+    }
+  },
+  "executed_intent_revision": 26,
+  "executed_iteration_id": null,
+  "executed_state": "delivered",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

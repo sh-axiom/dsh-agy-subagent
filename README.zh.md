@@ -51,7 +51,7 @@ dsh plugin --profile <name> add dsh-agy-subagent
 | `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
 | `addDirs` | `string[]` | `[]` | 附加工作区目录列表，将映射为重复的 `--add-dir` 参数。 |
 | `env` | `Record<string, string>` | `{}` | 叠加在已清理凭证的父环境变量之上的显式子进程环境变量。 |
-| `printTimeoutMs` | `number` | `0` | 打印模式超时配置；`> 0` 时传入 `--print-timeout <值>s`，`0` 表示等待至轮次完成。 |
+| `printTimeoutMs` | `number` | `0` | print 模式超时，单位为**毫秒**（大于 0 时传 `--print-timeout <值>ms`）；`0` 表示等待至轮次完成。 |
 | `disposeGraceMs` | `number` | `3000` | 受管进程范围终止流程的宽限期（毫秒，需为正有限数且 `<= 2147483647`）。 |
 
 > **环境变量说明：** `ctx.subprocess` 在启动子进程前会清理具有凭证特征的环境变量以及所有 `DSH_*` 变量。`env` 配置会在清理**之后**合并，因此需要传给 `agy` 子进程的密钥或自定义变量必须在 `env` 中显式声明。原生 `agy` 认证仍沿用宿主的 `HOME` 与系统凭据存储。

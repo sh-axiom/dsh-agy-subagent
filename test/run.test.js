@@ -240,9 +240,10 @@ describe('startAgyRun', () => {
         '--dangerously-skip-permissions',
       ],
       cwd: '/tmp/proj',
-      stdio: { stdin: 'pipe', stdout: 'pipe', stderr: 'pipe' },
+      stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' },
       graceMs: 3000,
       env: {},
+      signal: controller.signal,
     });
     assert.equal(capturedSpecs[0].argv.includes('--log-file'), false);
     assert.equal(capturedSpecs[0].argv.includes('--sandbox'), false);
@@ -296,12 +297,13 @@ describe('startAgyRun', () => {
         '--add-dir',
         '/tmp/extra-b',
         '--print-timeout',
-        '45s',
+        '45ms',
       ],
       cwd: '/tmp/proj-2',
-      stdio: { stdin: 'pipe', stdout: 'pipe', stderr: 'pipe' },
+      stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' },
       graceMs: 5000,
       env: { CUSTOM_FLAG: '1' },
+      signal: controller.signal,
     });
   });
 
@@ -357,6 +359,40 @@ describe('startAgyRun', () => {
     assert.equal(res2.stopReason, 'error');
     assert.match(res2.diagnostic, /denied_actions: write_file/);
     assert.equal(warnings.length, 0);
+  });
+
+  it('discards an oversized stdout line and reports it, and filters untrusted usage keys', async () => {
+    const controller = new AbortController();
+    const fake = createFakeChild();
+    const diagnostics = [];
+    const usages = [];
+    const handle = await startAgyRun(
+      { cwd: '/tmp/work', prompt: [{ type: 'text', text: 'hi' }], signal: controller.signal },
+      makeBaseSpec(() => fake.child, {
+        onUsage: (u) => usages.push(u),
+        onError: () => diagnostics.push('failed'),
+      }),
+    );
+    // A newline-free chunk larger than the per-line cap must be dropped, not buffered.
+    fake.stdout.emit('data', 'x'.repeat(1200 * 1024));
+    fake.stdout.emit('data', `${JSON.stringify({
+      event: 'result',
+      result: {
+        status: 'ERROR',
+        response: '',
+        finished_reason: 'print_timeout',
+        usage: { input_tokens: 7, output_tokens: 3, total_tokens: 10, leaked: 'SECRET', note: { deep: true } },
+      },
+    })}\n`);
+    fake.stdout.emit('end');
+    fake.resolveDone({ exitCode: 3, signal: null });
+    const result = await handle.result;
+
+    assert.equal(result.stopReason, 'error');
+    assert.match(result.diagnostic, /oversized lines: 1/);
+    assert.match(result.diagnostic, /finished: print_timeout/);
+    assert.equal(result.diagnostic.includes('SECRET'), false);
+    assert.deepEqual(usages, [{ input_tokens: 7, output_tokens: 3, total_tokens: 10 }]);
   });
 
   it('settles a terminal result without waiting for process exit', async () => {

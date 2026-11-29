@@ -1,0 +1,72 @@
+{
+  "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:10:42.139401+00:00",
+  "finished_at": "2026-11-29T10:10:42.161739+00:00",
+  "stdout": "publication and repo metadata consistent\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 0,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R5": "Publication: a DSH-installable artifact plus a plugin index entry on the channel chosen by the user, with reproducible install instructions"
+  },
+  "acceptance_sha256": "fb9084fe7bbcc4bd6a69acb7e637453f6bca707b0e85bf9d3b3cc6a50de46ca9",
+  "spec": null,
+  "spec_sha256": null,
+  "subjects": {
+    ".ai-sdlc.yaml": "173f1df56515c52a9909bc9fe41fb0fdc7e150982a7837bc3ea72c21aec3b539",
+    ".gitignore": "302275cd001cc880fdabd8140fbf09a59b00c133c4fb0d99881d91ae56683a76",
+    "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
+    "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638",
+    "docs/market/index.example.json": "1f0c277ae2ba611b0cb306da5beaf93b776e10f97af2de4cce874c17c9e67e4b",
+    "icon.svg": "a74197841c688afaa29ba80d3d0e6f3913c991d98da1e8580c0c6892895ef3aa",
+    "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+    "task.json": "d529753cf951701cde06eac035d0724faf1f3beb7b806c08a1851804b73fabc1"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.runtime": "python3-stdlib"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-001",
+  "scoped_contract": {
+    "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+    "requirements": [
+      "R5"
+    ],
+    "subjects": [
+      ".ai-sdlc.yaml",
+      ".gitignore",
+      "README.md",
+      "delivery/INT-001.md",
+      "docs/market/index.example.json",
+      "icon.svg",
+      "package.json",
+      "task.json"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": null,
+    "declared_environment": {
+      "runtime": "python3-stdlib"
+    }
+  },
+  "executed_intent_revision": 43,
+  "executed_iteration_id": "IT2",
+  "executed_state": "active",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

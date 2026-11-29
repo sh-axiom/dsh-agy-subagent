@@ -155,21 +155,24 @@
       "text": "Runtime upgraded to 0.2.2-rc.5; engines.dsh accepts it",
       "disposition": "resolved",
       "owner": "lead",
-      "evidence": "package.json"
+      "evidence": "package.json",
+      "update_reason": "evidence re-bound to the post-review code (INT-003 rework)"
     },
     {
       "id": "F9",
       "text": "Empty SUCCESS result corrected to error",
       "disposition": "resolved",
       "owner": "lead",
-      "evidence": "lib/run.js"
+      "evidence": "lib/run.js",
+      "update_reason": "evidence re-bound to the post-review code (INT-003 rework)"
     },
     {
       "id": "F10",
       "text": "Independent agy review findings incorporated",
       "disposition": "resolved",
       "owner": "lead",
-      "evidence": "reviews/INT-001.md"
+      "evidence": "reviews/INT-001.md",
+      "update_reason": "independent agy review completed; confirmed findings fixed in INT-003"
     },
     {
       "id": "F11",

@@ -1,0 +1,46 @@
+{
+  "command": "python3 -c \"import json; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent'; i=json.load(open('index.json')); assert i['format']==1; d=open('delivery/INT-001.md').read(); r=open('README.md').read(); print('ok')\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:09:19.773805+00:00",
+  "finished_at": "2026-11-29T10:09:19.791009+00:00",
+  "stdout": "ok\n",
+  "stderr": "",
+  "runner": "project_chain.run-proof",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 0,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "snapshot_version": 2,
+  "intent_id": "INT-001",
+  "intent_revision": 38,
+  "iteration_id": "IT2",
+  "state_sha256": "b1399eedd76d7882f7fa609099aa1be97ef9032b4b88083784f788fdb1d3e7b5",
+  "spec_sha256": "adadfb9c0b8be376bdf49ba902783570758bb730872aa5b0b2c12d5216972dcd",
+  "subjects": {
+    "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+    "index.json": "8d3e36306ff71739398467afe0de983dab4d38968fec4bdab156fca77d938c1f",
+    "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638",
+    "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
+    ".ai-sdlc.yaml": "173f1df56515c52a9909bc9fe41fb0fdc7e150982a7837bc3ea72c21aec3b539",
+    ".gitignore": "302275cd001cc880fdabd8140fbf09a59b00c133c4fb0d99881d91ae56683a76",
+    "icon.svg": "a74197841c688afaa29ba80d3d0e6f3913c991d98da1e8580c0c6892895ef3aa",
+    "task.json": "d529753cf951701cde06eac035d0724faf1f3beb7b806c08a1851804b73fabc1"
+  },
+  "artifact_paths": {
+    "intent": "intent/INT-001/intent.md",
+    "spec": "spec/INT-001.md",
+    "plan": "plans/INT-001.md",
+    "delivery": "delivery/INT-001.md"
+  },
+  "artifact_sha256": {
+    "intent/INT-001/intent.md": "c524708a0c1e68f13eac474f1bd5e3b1cc4c3a4b68295b8fe663f659e2d8b4ca",
+    "spec/INT-001.md": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+    "plans/INT-001.md": "e4a8aa5464dd9594713602f549c77c1642ea688b14060567f9fbbf62d89adbde",
+    "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638"
+  },
+  "inputs_unchanged": true
+}

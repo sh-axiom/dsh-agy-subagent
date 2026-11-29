@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 28,
+  "revision": 56,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -31,7 +31,7 @@
         "R5": "Publication: a DSH-installable artifact plus a plugin index entry on the channel chosen by the user, with reproducible install instructions",
         "R6": "agy capability evidence: per-run JSONL log with model, duration, token usage and outcome, plus a summary report covering at least three delegated tasks"
       },
-      "state": "closed",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -52,21 +52,21 @@
       },
       "evidence": {
         "R1": {
-          "path": "evidence/INT-001/plugin-tests-1-2.json",
-          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "path": "evidence/INT-001/plugin-tests-1-3.json",
+          "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "recorded_at": "2026-11-29T10:10:42.171439+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
-            "started_at": "2026-11-29T08:32:08.215374+00:00",
-            "finished_at": "2026-11-29T08:32:08.840114+00:00",
-            "executed_intent_revision": 23,
-            "executed_iteration_id": "IT1",
-            "executed_state": "planned"
+            "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
+            "started_at": "2026-11-29T10:10:39.938916+00:00",
+            "finished_at": "2026-11-29T10:10:42.076204+00:00",
+            "executed_intent_revision": 43,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
           },
           "applicability": {
             "contract": {
@@ -112,16 +112,16 @@
               "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
               "subjects": {
                 "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
-                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
-                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
-                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
                 "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
                 "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
                 "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
-                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
                 "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
-                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
-                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
               },
               "absent_subjects": [],
               "merge_parents": [],
@@ -134,35 +134,27 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T09:53:55.353636+00:00",
-            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
-            "reason": "current applicability record matches every declared dependency"
-          },
-          "applicability_history": [
-            {
-              "checked_at": "2026-11-29T08:32:08.873124+00:00",
-              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
-              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
-              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
-            }
-          ]
+            "checked_at": "2026-11-29T10:10:42.171446+00:00",
+            "revalidated_at": "2026-11-29T10:10:42.171448+00:00",
+            "reason": "refusing reuse: legacy evidence cannot be promoted to scoped-v1 without a new run"
+          }
         },
         "R2": {
-          "path": "evidence/INT-001/plugin-tests-1-2.json",
-          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "path": "evidence/INT-001/plugin-tests-1-3.json",
+          "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "recorded_at": "2026-11-29T10:10:42.171439+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
-            "started_at": "2026-11-29T08:32:08.215374+00:00",
-            "finished_at": "2026-11-29T08:32:08.840114+00:00",
-            "executed_intent_revision": 23,
-            "executed_iteration_id": "IT1",
-            "executed_state": "planned"
+            "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
+            "started_at": "2026-11-29T10:10:39.938916+00:00",
+            "finished_at": "2026-11-29T10:10:42.076204+00:00",
+            "executed_intent_revision": 43,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
           },
           "applicability": {
             "contract": {
@@ -208,16 +200,16 @@
               "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
               "subjects": {
                 "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
-                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
-                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
-                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
                 "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
                 "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
                 "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
-                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
                 "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
-                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
-                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
               },
               "absent_subjects": [],
               "merge_parents": [],
@@ -230,35 +222,27 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T09:53:55.353636+00:00",
-            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
-            "reason": "current applicability record matches every declared dependency"
-          },
-          "applicability_history": [
-            {
-              "checked_at": "2026-11-29T08:32:08.873124+00:00",
-              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
-              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
-              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
-            }
-          ]
+            "checked_at": "2026-11-29T10:10:42.171446+00:00",
+            "revalidated_at": "2026-11-29T10:10:42.171448+00:00",
+            "reason": "refusing reuse: legacy evidence cannot be promoted to scoped-v1 without a new run"
+          }
         },
         "R3": {
-          "path": "evidence/INT-001/plugin-tests-1-2.json",
-          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "path": "evidence/INT-001/plugin-tests-1-3.json",
+          "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "recorded_at": "2026-11-29T10:10:42.171439+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
-            "started_at": "2026-11-29T08:32:08.215374+00:00",
-            "finished_at": "2026-11-29T08:32:08.840114+00:00",
-            "executed_intent_revision": 23,
-            "executed_iteration_id": "IT1",
-            "executed_state": "planned"
+            "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
+            "started_at": "2026-11-29T10:10:39.938916+00:00",
+            "finished_at": "2026-11-29T10:10:42.076204+00:00",
+            "executed_intent_revision": 43,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
           },
           "applicability": {
             "contract": {
@@ -304,16 +288,16 @@
               "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
               "subjects": {
                 "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
-                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
-                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
-                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
                 "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
                 "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
                 "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
-                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
                 "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
-                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
-                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
               },
               "absent_subjects": [],
               "merge_parents": [],
@@ -326,35 +310,27 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T09:53:55.353636+00:00",
-            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
-            "reason": "current applicability record matches every declared dependency"
-          },
-          "applicability_history": [
-            {
-              "checked_at": "2026-11-29T08:32:08.873124+00:00",
-              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
-              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
-              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
-            }
-          ]
+            "checked_at": "2026-11-29T10:10:42.171446+00:00",
+            "revalidated_at": "2026-11-29T10:10:42.171448+00:00",
+            "reason": "refusing reuse: legacy evidence cannot be promoted to scoped-v1 without a new run"
+          }
         },
         "R4": {
-          "path": "evidence/INT-001/plugin-tests-1-2.json",
-          "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+          "path": "evidence/INT-001/plugin-tests-1-3.json",
+          "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
           "result": "pass",
           "command": "node --test test/",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T09:53:55.353603+00:00",
+          "recorded_at": "2026-11-29T10:10:42.171439+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
-            "started_at": "2026-11-29T08:32:08.215374+00:00",
-            "finished_at": "2026-11-29T08:32:08.840114+00:00",
-            "executed_intent_revision": 23,
-            "executed_iteration_id": "IT1",
-            "executed_state": "planned"
+            "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
+            "started_at": "2026-11-29T10:10:39.938916+00:00",
+            "finished_at": "2026-11-29T10:10:42.076204+00:00",
+            "executed_intent_revision": 43,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
           },
           "applicability": {
             "contract": {
@@ -400,16 +376,16 @@
               "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
               "subjects": {
                 "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
-                "lib/events.js": "1d5b1a4db8fe492d9ea6dc1f04ff826c0c8ea0363f5761c7a316757cd7913cc8",
-                "lib/index.js": "2cf17cc37d23429cf77b857a94fd4766db802182f8ae6a5ab7b06bd16ecdc9d7",
-                "lib/run.js": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
                 "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
                 "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
                 "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
-                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
                 "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
-                "test/events.test.js": "ce6a0d6977487f767d7884e5a94605ef0235d8f82747546cb4d413a077d104e5",
-                "test/run.test.js": "d53d094fee31be12bd6b48f3d679d57ba1973c1a8712bb7e9d312d6b2dd1666f"
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
               },
               "absent_subjects": [],
               "merge_parents": [],
@@ -422,35 +398,27 @@
                 "declared.runtime": "node>=24.9.0"
               }
             },
-            "checked_at": "2026-11-29T09:53:55.353636+00:00",
-            "revalidated_at": "2026-11-29T09:53:55.353638+00:00",
-            "reason": "current applicability record matches every declared dependency"
-          },
-          "applicability_history": [
-            {
-              "checked_at": "2026-11-29T08:32:08.873124+00:00",
-              "revalidated_at": "2026-11-29T08:32:08.873126+00:00",
-              "reason": "needs real execution: R1: scoped dependency changed: specification; R1: receipt does not match current dependency: spec_sha256",
-              "dependencies_sha256": "743a0ea7733444ca286cbdac30b8c88b31546acac375d64284fc69d33c6260eb"
-            }
-          ]
+            "checked_at": "2026-11-29T10:10:42.171446+00:00",
+            "revalidated_at": "2026-11-29T10:10:42.171448+00:00",
+            "reason": "refusing reuse: legacy evidence cannot be promoted to scoped-v1 without a new run"
+          }
         },
         "R6": {
-          "path": "evidence/INT-001/capability-records-1-1.json",
-          "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
+          "path": "evidence/INT-001/capability-records-1-2.json",
+          "proof_sha256": "73f3c93c0399df872b9ec14afacfbdea74539fb9828c6f818109d8372483b2de",
           "result": "pass",
           "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T09:53:55.354223+00:00",
+          "recorded_at": "2026-11-29T10:10:42.171853+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
-            "started_at": "2026-11-29T08:31:35.082847+00:00",
-            "finished_at": "2026-11-29T08:31:35.099313+00:00",
-            "executed_intent_revision": 7,
-            "executed_iteration_id": null,
-            "executed_state": "captured"
+            "proof_sha256": "73f3c93c0399df872b9ec14afacfbdea74539fb9828c6f818109d8372483b2de",
+            "started_at": "2026-11-29T10:10:42.112490+00:00",
+            "finished_at": "2026-11-29T10:10:42.132472+00:00",
+            "executed_intent_revision": 43,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
           },
           "applicability": {
             "contract": {
@@ -480,7 +448,7 @@
               "spec_sha256": null,
               "subjects": {
                 "docs/recon/agy-capability-report.md": "d73c88f3530d5c48372c3f498a6eb9ca82b36c02b1968f8806ce3e3e479ed937",
-                "docs/recon/capability-log.jsonl": "24ca83d303f7380e0db469a037e16675e6c6ab1cd377b2f6b2aa78c4d9d9af99"
+                "docs/recon/capability-log.jsonl": "7cdf9cdc6ea2b94d17567a8084d26742fc296928dc9a5b4fd66d90f28e6fb729"
               },
               "absent_subjects": [],
               "merge_parents": [],
@@ -492,41 +460,27 @@
                 "declared.runtime": "python3-stdlib"
               }
             },
-            "checked_at": "2026-11-29T09:53:55.354231+00:00",
-            "revalidated_at": "2026-11-29T09:53:55.354232+00:00",
-            "reason": "current applicability record matches every declared dependency"
-          },
-          "applicability_history": [
-            {
-              "checked_at": "2026-11-29T08:31:35.129387+00:00",
-              "revalidated_at": "2026-11-29T08:31:35.129388+00:00",
-              "reason": "needs real execution: no current evidence",
-              "dependencies_sha256": "89671f9af00ce5a4d8c03618ec2a5f91ca6fecb026a091bfd8efe4292d7ec452"
-            },
-            {
-              "checked_at": "2026-11-29T08:32:08.873639+00:00",
-              "revalidated_at": "2026-11-29T08:32:08.873640+00:00",
-              "reason": "current applicability record matches every declared dependency",
-              "dependencies_sha256": "89671f9af00ce5a4d8c03618ec2a5f91ca6fecb026a091bfd8efe4292d7ec452"
-            }
-          ]
+            "checked_at": "2026-11-29T10:10:42.171856+00:00",
+            "revalidated_at": "2026-11-29T10:10:42.171857+00:00",
+            "reason": "refusing reuse: legacy evidence cannot be promoted to scoped-v1 without a new run"
+          }
         },
         "R5": {
-          "path": "evidence/INT-001/publication-records-1-2.json",
-          "proof_sha256": "8e263472288a153a06c83cc1d74f6ed52881676d4d6f45da70165bcd203ff0a6",
+          "path": "evidence/INT-001/publication-records-1-3.json",
+          "proof_sha256": "b1a7a80a5a8b7845e1ed97cd7335c1c66492769642ac6a582ebfe4070b157d8c",
           "result": "pass",
           "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
           "exit_code": 0,
-          "recorded_at": "2026-11-29T09:53:55.355570+00:00",
+          "recorded_at": "2026-11-29T10:10:42.172644+00:00",
           "protocol": "scoped-v1",
           "snapshot_version": 3,
           "execution": {
-            "proof_sha256": "8e263472288a153a06c83cc1d74f6ed52881676d4d6f45da70165bcd203ff0a6",
-            "started_at": "2026-11-29T09:53:55.317182+00:00",
-            "finished_at": "2026-11-29T09:53:55.345277+00:00",
-            "executed_intent_revision": 27,
-            "executed_iteration_id": "IT1",
-            "executed_state": "delivered"
+            "proof_sha256": "b1a7a80a5a8b7845e1ed97cd7335c1c66492769642ac6a582ebfe4070b157d8c",
+            "started_at": "2026-11-29T10:10:42.139401+00:00",
+            "finished_at": "2026-11-29T10:10:42.161739+00:00",
+            "executed_intent_revision": 43,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
           },
           "applicability": {
             "contract": {
@@ -563,12 +517,12 @@
               "subjects": {
                 ".ai-sdlc.yaml": "173f1df56515c52a9909bc9fe41fb0fdc7e150982a7837bc3ea72c21aec3b539",
                 ".gitignore": "302275cd001cc880fdabd8140fbf09a59b00c133c4fb0d99881d91ae56683a76",
-                "README.md": "e1cc3573567275685ad322d7d4685a2d69497b47a867ff61dee107a98972ab39",
+                "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
                 "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638",
                 "docs/market/index.example.json": "1f0c277ae2ba611b0cb306da5beaf93b776e10f97af2de4cce874c17c9e67e4b",
                 "icon.svg": "a74197841c688afaa29ba80d3d0e6f3913c991d98da1e8580c0c6892895ef3aa",
-                "package.json": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
-                "task.json": "3802b5c252deb0de4ea38b6b111416c1363418189aa1de20aa6540825c95a7e8"
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+                "task.json": "d529753cf951701cde06eac035d0724faf1f3beb7b806c08a1851804b73fabc1"
               },
               "absent_subjects": [],
               "merge_parents": [],
@@ -580,9 +534,9 @@
                 "declared.runtime": "python3-stdlib"
               }
             },
-            "checked_at": "2026-11-29T09:53:55.355587+00:00",
-            "revalidated_at": "2026-11-29T09:53:55.355590+00:00",
-            "reason": "needs real execution: declared proof contract changed"
+            "checked_at": "2026-11-29T10:10:42.172648+00:00",
+            "revalidated_at": "2026-11-29T10:10:42.172649+00:00",
+            "reason": "refusing reuse: legacy evidence cannot be promoted to scoped-v1 without a new run"
           }
         }
       },
@@ -645,19 +599,45 @@
         },
         {
           "id": "F8",
+          "recorded_at": "2026-11-29T08:31:35.130200+00:00",
+          "feedback_history": [
+            {
+              "changed_at": "2026-11-29T10:10:42.172938+00:00",
+              "reason": "evidence re-bound to the post-review code (INT-003 rework)",
+              "old": {
+                "text": "Runtime upgraded to 0.2.2-rc.5; engines.dsh accepts it",
+                "disposition": "resolved",
+                "evidence": "package.json",
+                "evidence_sha256": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715"
+              }
+            }
+          ],
           "text": "Runtime upgraded to 0.2.2-rc.5; engines.dsh accepts it",
           "disposition": "resolved",
           "evidence": "package.json",
-          "evidence_sha256": "4477eb8973e48d620561bff31dc7d8e250ee1fc69a0075829462efe53ec77715",
-          "recorded_at": "2026-11-29T08:31:35.130200+00:00"
+          "evidence_sha256": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+          "updated_at": "2026-11-29T10:10:42.172945+00:00"
         },
         {
           "id": "F9",
+          "recorded_at": "2026-11-29T08:31:35.130237+00:00",
+          "feedback_history": [
+            {
+              "changed_at": "2026-11-29T10:10:42.173007+00:00",
+              "reason": "evidence re-bound to the post-review code (INT-003 rework)",
+              "old": {
+                "text": "Empty SUCCESS result corrected to error",
+                "disposition": "resolved",
+                "evidence": "lib/run.js",
+                "evidence_sha256": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181"
+              }
+            }
+          ],
           "text": "Empty SUCCESS result corrected to error",
           "disposition": "resolved",
           "evidence": "lib/run.js",
-          "evidence_sha256": "17dc0da533edb9e0208f259710d26fa7434bb0b9f05473f47a0fb228860d3181",
-          "recorded_at": "2026-11-29T08:31:35.130237+00:00"
+          "evidence_sha256": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+          "updated_at": "2026-11-29T10:10:42.173011+00:00"
         },
         {
           "id": "F10",
@@ -740,6 +720,79 @@
           },
           "closed_feedback_snapshot": null,
           "recorded_at": "2026-11-29T08:32:03.641164+00:00"
+        },
+        {
+          "id": "IT2",
+          "kind": "review-rework",
+          "trigger": "independent agy review findings fixed in INT-003 (settlement, buffering, usage sanitizing, startup guards, print-timeout unit)",
+          "note": "code and tests changed after the closed record; re-verify the same acceptance",
+          "sources": [
+            {
+              "path": "reviews/INT-001.md",
+              "sha256": "8e1aa665b0a95d69de6f08dd250fb2536f55feaa7a8a857b69724b830a823d40"
+            }
+          ],
+          "before_state": "closed",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-001/intent.md",
+              "sha256": "c524708a0c1e68f13eac474f1bd5e3b1cc4c3a4b68295b8fe663f659e2d8b4ca"
+            },
+            "spec": {
+              "path": "spec/INT-001.md",
+              "sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9"
+            },
+            "plan": {
+              "path": "plans/INT-001.md",
+              "sha256": "e4a8aa5464dd9594713602f549c77c1642ea688b14060567f9fbbf62d89adbde"
+            },
+            "delivery": {
+              "path": "delivery/INT-001.md",
+              "sha256": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638"
+            },
+            "feedback": {
+              "path": "feedback/INT-001.md",
+              "sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3"
+            }
+          },
+          "evidence_versions": {
+            "R1": {
+              "path": "evidence/INT-001/plugin-tests-1-2.json",
+              "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+              "result": "pass"
+            },
+            "R2": {
+              "path": "evidence/INT-001/plugin-tests-1-2.json",
+              "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+              "result": "pass"
+            },
+            "R3": {
+              "path": "evidence/INT-001/plugin-tests-1-2.json",
+              "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+              "result": "pass"
+            },
+            "R4": {
+              "path": "evidence/INT-001/plugin-tests-1-2.json",
+              "proof_sha256": "1384f24779e0e08b59d91a51f7e9ee34b7f0bc817d675763858cd1c0fb10c4ba",
+              "result": "pass"
+            },
+            "R6": {
+              "path": "evidence/INT-001/capability-records-1-1.json",
+              "proof_sha256": "24255baebe34ddd4d7d18b47cdba740d4e7dd3a2c8712625a2b3c109f89f72fa",
+              "result": "pass"
+            },
+            "R5": {
+              "path": "evidence/INT-001/publication-records-1-2.json",
+              "proof_sha256": "8e263472288a153a06c83cc1d74f6ed52881676d4d6f45da70165bcd203ff0a6",
+              "result": "pass"
+            }
+          },
+          "closed_feedback_snapshot": {
+            "path": "feedback/INT-001.md",
+            "document_sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
+            "dispositions_sha256": "31b9edbb88cc54e434cf17eb24a3a092e5c4c828def1c238f07962a7dc608881"
+          },
+          "recorded_at": "2026-11-29T10:08:09.894495+00:00"
         }
       ],
       "state_history": [
@@ -766,9 +819,21 @@
           "to": "closed",
           "reason": "project transition",
           "at": "2026-11-29T09:54:10.247781+00:00"
+        },
+        {
+          "from": "closed",
+          "to": "active",
+          "reason": "iteration review-rework: independent agy review findings fixed in INT-003 (settlement, buffering, usage sanitizing, startup guards, print-timeout unit)",
+          "at": "2026-11-29T10:08:09.894504+00:00"
+        },
+        {
+          "from": "active",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T10:10:42.176770+00:00"
         }
       ],
-      "revision": 30,
+      "revision": 47,
       "created_at": "2026-11-15T06:52:26.267209+00:00",
       "artifact_versions": {
         "spec": [
@@ -841,6 +906,38 @@
           "pid": 203834,
           "acquired_at": "2026-11-29T09:53:55.301152+00:00",
           "expires_at": "2026-11-29T10:08:55.301152+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "5f9bb2f07e59471ba0d52921dbf71432",
+          "owner": "dsh-agent (lead)",
+          "pid": 226527,
+          "acquired_at": "2026-11-29T10:08:16.549792+00:00",
+          "expires_at": "2026-11-29T10:23:16.549792+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "6df959f027b44983bfd1cf37601f4233",
+          "owner": "lead",
+          "pid": 226746,
+          "acquired_at": "2026-11-29T10:08:33.551490+00:00",
+          "expires_at": "2026-11-29T10:23:33.551490+00:00",
+          "outcome": "released"
+        },
+        {
+          "claim_id": "cb6c02d8fcfb49f4a09cbc9af0e21cbb",
+          "owner": "dsh-agent (lead)",
+          "pid": 228543,
+          "acquired_at": "2026-11-29T10:09:55.021259+00:00",
+          "expires_at": "2026-11-29T10:24:55.021259+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "43712ec8fbca4f4e9ccab497d2a70b7f",
+          "owner": "dsh-agent (lead)",
+          "pid": 229456,
+          "acquired_at": "2026-11-29T10:10:39.903480+00:00",
+          "expires_at": "2026-11-29T10:25:39.903480+00:00",
           "outcome": "completed"
         }
       ],
@@ -939,12 +1036,14 @@
           "finished_at": "2026-11-29T08:31:35.099313+00:00",
           "runner": "project_chain.flow",
           "recorded_at": "2026-11-29T08:31:35.101959+00:00",
-          "status": "registered",
+          "status": "superseded",
           "resolution": {
-            "kind": "registered",
-            "evidence_path": "evidence/INT-001/capability-records-1-1.json",
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-001/capability-records-1-2.json"
+            ],
             "reason": "registered or superseded by a successful flow",
-            "at": "2026-11-29T08:31:35.130011+00:00"
+            "at": "2026-11-29T10:10:42.172683+00:00"
           }
         },
         {
@@ -1043,12 +1142,14 @@
           "finished_at": "2026-11-29T08:32:08.840114+00:00",
           "runner": "project_chain.flow",
           "recorded_at": "2026-11-29T08:32:08.869675+00:00",
-          "status": "registered",
+          "status": "superseded",
           "resolution": {
-            "kind": "registered",
-            "evidence_path": "evidence/INT-001/plugin-tests-1-2.json",
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-001/plugin-tests-1-3.json"
+            ],
             "reason": "registered or superseded by a successful flow",
-            "at": "2026-11-29T08:32:08.874189+00:00"
+            "at": "2026-11-29T10:10:42.172687+00:00"
           }
         },
         {
@@ -1091,22 +1192,193 @@
           "finished_at": "2026-11-29T09:53:55.345277+00:00",
           "runner": "project_chain.flow",
           "recorded_at": "2026-11-29T09:53:55.348880+00:00",
+          "status": "superseded",
+          "resolution": {
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-001/publication-records-1-3.json"
+            ],
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:10:42.172691+00:00"
+          }
+        },
+        {
+          "run_id": "09807b3d991d4c5e89b400a71dacb732",
+          "intent_id": "INT-001",
+          "proof_name": "plugin-tests",
+          "kind": "code",
+          "requirements": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "path": "evidence/INT-001/plugin-tests-1-3.json",
+          "proof_sha256": "6a9cfebdf74c0b5521df87e5ea74c190b2df83e0a233b9d859292b84674e4079",
+          "command": "node --test test/",
+          "contract_sha256": "f2a7dda96044e6f0e5dbb9e3166e384fdd17b00528762a9861f18fefd16065eb",
+          "contract": {
+            "command": "node --test test/",
+            "requirements": [
+              "R1",
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "subjects": [
+              "cordis.patch.yml",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "locale/en.json",
+              "locale/zh.json",
+              "package.json",
+              "scripts/probe-agy.mjs",
+              "test/events.test.js",
+              "test/run.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-001.md",
+            "declared_environment": {
+              "agy": "1.5.6 (not contacted by this proof)",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:10:39.938916+00:00",
+          "finished_at": "2026-11-29T10:10:42.076204+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:10:42.108009+00:00",
           "status": "registered",
           "resolution": {
             "kind": "registered",
-            "evidence_path": "evidence/INT-001/publication-records-1-2.json",
+            "evidence_path": "evidence/INT-001/plugin-tests-1-3.json",
             "reason": "registered or superseded by a successful flow",
-            "at": "2026-11-29T09:53:55.355657+00:00"
+            "at": "2026-11-29T10:10:42.172664+00:00"
+          }
+        },
+        {
+          "run_id": "b825ad4a75514f8e953731431a13a47b",
+          "intent_id": "INT-001",
+          "proof_name": "capability-records",
+          "kind": "records",
+          "requirements": [
+            "R6"
+          ],
+          "path": "evidence/INT-001/capability-records-1-2.json",
+          "proof_sha256": "73f3c93c0399df872b9ec14afacfbdea74539fb9828c6f818109d8372483b2de",
+          "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+          "contract_sha256": "315563a39f891275bac5a09dc5bc5fbd69241b0d19a8543002751f30583ae9e4",
+          "contract": {
+            "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+            "requirements": [
+              "R6"
+            ],
+            "subjects": [
+              "docs/recon/agy-capability-report.md",
+              "docs/recon/capability-log.jsonl"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:10:42.112490+00:00",
+          "finished_at": "2026-11-29T10:10:42.132472+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:10:42.135034+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-001/capability-records-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:10:42.172670+00:00"
+          }
+        },
+        {
+          "run_id": "885680d033bc4f34b02fd2ec363eff07",
+          "intent_id": "INT-001",
+          "proof_name": "publication-records",
+          "kind": "records",
+          "requirements": [
+            "R5"
+          ],
+          "path": "evidence/INT-001/publication-records-1-3.json",
+          "proof_sha256": "b1a7a80a5a8b7845e1ed97cd7335c1c66492769642ac6a582ebfe4070b157d8c",
+          "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+          "contract_sha256": "d636e542f6be2b59927315b6fb0e0a9380c6a1ba604ac95720bfb5578c34c083",
+          "contract": {
+            "command": "python3 -c \"import json,pathlib; p=json.load(open('package.json')); assert p['name']=='dsh-agy-subagent', 'name'; assert p['dsh']['bundle']['patch']=='./cordis.patch.yml', 'bundle patch'; assert p['engines']['dsh']=='^0.2.2-rc.1', 'engines'; e=json.load(open('docs/market/index.example.json')); assert e['format']==1 and e['plugins'][0]['name']=='dsh-agy-subagent', 'index entry'; d=open('delivery/INT-001.md').read(); assert 'Release state' in d and 'NOT_RELEASED' in d, 'release state'; r=open('README.md').read(); assert 'dsh plugin --profile' in r, 'install instructions'; svg=pathlib.Path('icon.svg').read_text(); assert svg.lstrip().startswith('<svg') and 'viewBox=' in svg, 'icon'; assert 'node_modules/' in pathlib.Path('.gitignore').read_text(), 'gitignore'; assert 'profile: lite' in pathlib.Path('.ai-sdlc.yaml').read_text(), 'sdlc config'; m=json.loads(pathlib.Path('task.json').read_text()); assert m['protocol']=='scoped-v1', 'manifest'; print('publication and repo metadata consistent')\"",
+            "requirements": [
+              "R5"
+            ],
+            "subjects": [
+              ".ai-sdlc.yaml",
+              ".gitignore",
+              "README.md",
+              "delivery/INT-001.md",
+              "docs/market/index.example.json",
+              "icon.svg",
+              "package.json",
+              "task.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:10:42.139401+00:00",
+          "finished_at": "2026-11-29T10:10:42.161739+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:10:42.166508+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-001/publication-records-1-3.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:10:42.172672+00:00"
           }
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T09:54:10.247793+00:00",
-      "closed_feedback_snapshot": {
-        "path": "feedback/INT-001.md",
-        "document_sha256": "fd5a9cd4082abe41abdf0f57bac1ca30203f6510ee99858d49d52a7aad483ed3",
-        "dispositions_sha256": "31b9edbb88cc54e434cf17eb24a3a092e5c4c828def1c238f07962a7dc608881"
-      }
+      "transitioned_at": "2026-11-29T10:10:42.176777+00:00",
+      "integrity_failures": [
+        {
+          "requirement": "R1",
+          "path": "evidence/INT-001/plugin-tests-rework2.json",
+          "recorded_sha256": "e89c51b52859ff66868972c46251315b359080c0def444357c8bdb153279c278",
+          "observed_sha256": "e89c51b52859ff66868972c46251315b359080c0def444357c8bdb153279c278",
+          "detail": "legacy evidence cannot be promoted to scoped-v1 without a new run",
+          "at": "2026-11-29T10:10:39.914879+00:00"
+        },
+        {
+          "requirement": "R6",
+          "path": "evidence/INT-001/capability-records-rework.json",
+          "recorded_sha256": "e03023092f41e80a1ef825b49ff525c9c5fd24ee6f9ab8cc7b9ec37f5e631adf",
+          "observed_sha256": "e03023092f41e80a1ef825b49ff525c9c5fd24ee6f9ab8cc7b9ec37f5e631adf",
+          "detail": "legacy evidence cannot be promoted to scoped-v1 without a new run",
+          "at": "2026-11-29T10:10:39.914889+00:00"
+        },
+        {
+          "requirement": "R5",
+          "path": "evidence/INT-001/publication-records-rework.json",
+          "recorded_sha256": "f6b93f49c9140f1eddf63c87ea5e1dd0ff905b0c074b88a83bc05d8d4645d390",
+          "observed_sha256": "f6b93f49c9140f1eddf63c87ea5e1dd0ff905b0c074b88a83bc05d8d4645d390",
+          "detail": "legacy evidence cannot be promoted to scoped-v1 without a new run",
+          "at": "2026-11-29T10:10:39.914891+00:00"
+        }
+      ]
     },
     "INT-002": {
       "id": "INT-002",
@@ -1740,7 +2012,816 @@
         "path": "feedback/INT-002.md",
         "document_sha256": "9fba71a72bdd9ebd3e2ec72bdef2f18abb8b65df6bef839e02568514da361c58",
         "dispositions_sha256": "4b5362a596a36532d69ca8c53596fb19f9430ee19d949592ee206bb2e8056673"
-      }
+      },
+      "sealed_git_revision": "26b4b1feeed10f9f43df560377a8b314019a2cce"
+    },
+    "INT-003": {
+      "id": "INT-003",
+      "title": "Address the independent review findings on dsh-agy-subagent",
+      "request": "把独立 agy 评审中已确认的缺陷修好并重新验证（printTimeoutMs 单位、终态结算与排空、行缓冲上限、usage 键过滤、启动错误信息、前置 abort 检查），发布 0.1.1",
+      "owner": "dsh-agent (lead)",
+      "source_intent": "INT-002",
+      "source": "INT-002",
+      "requirements": {
+        "R10": "The print-timeout value is emitted with the configured millisecond unit and a test pins the exact argv",
+        "R11": "Terminal settlement no longer waits for process exit, trailing stdout is parsed before collection, and an oversized stdout line is dropped and counted without unbounded buffering",
+        "R12": "Untrusted child usage objects retain only finite numeric token counters and diagnostics expose finished_reason without leaking payload fields",
+        "R13": "Provider startup rejects an already-aborted request and reports fixed safe messages for cwd and executable failures",
+        "R14": "Package 0.1.1 passes the unit suite and a real provider end-to-end run, and the published index pins the new release commit"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-003/intent.md",
+        "spec": "spec/INT-003.md",
+        "plan": "plans/INT-003.md",
+        "delivery": "delivery/INT-003.md",
+        "feedback": "feedback/INT-003.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-003.md",
+        "plan": "plans/INT-003.md",
+        "delivery": "delivery/INT-003.md",
+        "feedback": "feedback/INT-003.md",
+        "intent": "intent/INT-003/intent.md",
+        "evidence": "evidence/INT-003/verification.json"
+      },
+      "evidence": {
+        "R10": {
+          "path": "evidence/INT-003/package-tests-1-1.json",
+          "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T10:11:26.893548+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+            "started_at": "2026-11-29T10:06:58.999490+00:00",
+            "finished_at": "2026-11-29T10:07:01.135731+00:00",
+            "executed_intent_revision": 14,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R10",
+                "R11",
+                "R12",
+                "R13"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/provider-e2e.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-003.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R10": "The print-timeout value is emitted with the configured millisecond unit and a test pins the exact argv",
+                "R11": "Terminal settlement no longer waits for process exit, trailing stdout is parsed before collection, and an oversized stdout line is dropped and counted without unbounded buffering",
+                "R12": "Untrusted child usage objects retain only finite numeric token counters and diagnostics expose finished_reason without leaking payload fields",
+                "R13": "Provider startup rejects an already-aborted request and reports fixed safe messages for cwd and executable failures"
+              },
+              "acceptance_sha256": "3cbeb803cf460a2ab68058853a1bab35e1ffc63ddd79a8d372c784872b7a0116",
+              "spec": "spec/INT-003.md",
+              "spec_sha256": "ff10619d599c8d904af722a6721ad30941ba89417a83671f493bab7eff3fbdcc",
+              "subjects": {
+                "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
+                "README.zh.md": "d714766a02d120b86286eaa2f5c1939b7bc7a479e746b2dbc95704e18fa47666",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+                "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T10:11:26.893566+00:00",
+            "revalidated_at": "2026-11-29T10:11:26.893568+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:07:01.241548+00:00",
+              "revalidated_at": "2026-11-29T10:07:01.241549+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "49967bce26d61adb566d33ad4a44b2e5263bc073a1a4217048478aed10db6808"
+            }
+          ]
+        },
+        "R11": {
+          "path": "evidence/INT-003/package-tests-1-1.json",
+          "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T10:11:26.893548+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+            "started_at": "2026-11-29T10:06:58.999490+00:00",
+            "finished_at": "2026-11-29T10:07:01.135731+00:00",
+            "executed_intent_revision": 14,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R10",
+                "R11",
+                "R12",
+                "R13"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/provider-e2e.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-003.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R10": "The print-timeout value is emitted with the configured millisecond unit and a test pins the exact argv",
+                "R11": "Terminal settlement no longer waits for process exit, trailing stdout is parsed before collection, and an oversized stdout line is dropped and counted without unbounded buffering",
+                "R12": "Untrusted child usage objects retain only finite numeric token counters and diagnostics expose finished_reason without leaking payload fields",
+                "R13": "Provider startup rejects an already-aborted request and reports fixed safe messages for cwd and executable failures"
+              },
+              "acceptance_sha256": "3cbeb803cf460a2ab68058853a1bab35e1ffc63ddd79a8d372c784872b7a0116",
+              "spec": "spec/INT-003.md",
+              "spec_sha256": "ff10619d599c8d904af722a6721ad30941ba89417a83671f493bab7eff3fbdcc",
+              "subjects": {
+                "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
+                "README.zh.md": "d714766a02d120b86286eaa2f5c1939b7bc7a479e746b2dbc95704e18fa47666",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+                "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T10:11:26.893566+00:00",
+            "revalidated_at": "2026-11-29T10:11:26.893568+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:07:01.241548+00:00",
+              "revalidated_at": "2026-11-29T10:07:01.241549+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "49967bce26d61adb566d33ad4a44b2e5263bc073a1a4217048478aed10db6808"
+            }
+          ]
+        },
+        "R12": {
+          "path": "evidence/INT-003/package-tests-1-1.json",
+          "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T10:11:26.893548+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+            "started_at": "2026-11-29T10:06:58.999490+00:00",
+            "finished_at": "2026-11-29T10:07:01.135731+00:00",
+            "executed_intent_revision": 14,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R10",
+                "R11",
+                "R12",
+                "R13"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/provider-e2e.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-003.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R10": "The print-timeout value is emitted with the configured millisecond unit and a test pins the exact argv",
+                "R11": "Terminal settlement no longer waits for process exit, trailing stdout is parsed before collection, and an oversized stdout line is dropped and counted without unbounded buffering",
+                "R12": "Untrusted child usage objects retain only finite numeric token counters and diagnostics expose finished_reason without leaking payload fields",
+                "R13": "Provider startup rejects an already-aborted request and reports fixed safe messages for cwd and executable failures"
+              },
+              "acceptance_sha256": "3cbeb803cf460a2ab68058853a1bab35e1ffc63ddd79a8d372c784872b7a0116",
+              "spec": "spec/INT-003.md",
+              "spec_sha256": "ff10619d599c8d904af722a6721ad30941ba89417a83671f493bab7eff3fbdcc",
+              "subjects": {
+                "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
+                "README.zh.md": "d714766a02d120b86286eaa2f5c1939b7bc7a479e746b2dbc95704e18fa47666",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+                "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T10:11:26.893566+00:00",
+            "revalidated_at": "2026-11-29T10:11:26.893568+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:07:01.241548+00:00",
+              "revalidated_at": "2026-11-29T10:07:01.241549+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "49967bce26d61adb566d33ad4a44b2e5263bc073a1a4217048478aed10db6808"
+            }
+          ]
+        },
+        "R13": {
+          "path": "evidence/INT-003/package-tests-1-1.json",
+          "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+          "result": "pass",
+          "command": "node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T10:11:26.893548+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+            "started_at": "2026-11-29T10:06:58.999490+00:00",
+            "finished_at": "2026-11-29T10:07:01.135731+00:00",
+            "executed_intent_revision": 14,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --test test/",
+              "requirements": [
+                "R10",
+                "R11",
+                "R12",
+                "R13"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/provider-e2e.mjs",
+                "test/events.test.js",
+                "test/run.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-003.md",
+              "declared_environment": {
+                "agy": "1.5.6 (not contacted by this proof)",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --test test/",
+              "requirements": {
+                "R10": "The print-timeout value is emitted with the configured millisecond unit and a test pins the exact argv",
+                "R11": "Terminal settlement no longer waits for process exit, trailing stdout is parsed before collection, and an oversized stdout line is dropped and counted without unbounded buffering",
+                "R12": "Untrusted child usage objects retain only finite numeric token counters and diagnostics expose finished_reason without leaking payload fields",
+                "R13": "Provider startup rejects an already-aborted request and reports fixed safe messages for cwd and executable failures"
+              },
+              "acceptance_sha256": "3cbeb803cf460a2ab68058853a1bab35e1ffc63ddd79a8d372c784872b7a0116",
+              "spec": "spec/INT-003.md",
+              "spec_sha256": "ff10619d599c8d904af722a6721ad30941ba89417a83671f493bab7eff3fbdcc",
+              "subjects": {
+                "README.md": "24e8b769d435a07f27e3dac5bec1b6719852fd67d0016ae6f5cfc5a9fb2a78f6",
+                "README.zh.md": "d714766a02d120b86286eaa2f5c1939b7bc7a479e746b2dbc95704e18fa47666",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+                "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+                "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+                "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.6 (not contacted by this proof)",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-11-29T10:11:26.893566+00:00",
+            "revalidated_at": "2026-11-29T10:11:26.893568+00:00",
+            "reason": "current applicability record matches every declared dependency"
+          },
+          "applicability_history": [
+            {
+              "checked_at": "2026-11-29T10:07:01.241548+00:00",
+              "revalidated_at": "2026-11-29T10:07:01.241549+00:00",
+              "reason": "needs real execution: no current evidence",
+              "dependencies_sha256": "49967bce26d61adb566d33ad4a44b2e5263bc073a1a4217048478aed10db6808"
+            }
+          ]
+        },
+        "R14": {
+          "path": "evidence/INT-003/release-records-1-2.json",
+          "proof_sha256": "b6bfc9d6883a5c3b31fddd114a16bf4a778231a96af4dabdaff3e424a89af75d",
+          "result": "pass",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+          "exit_code": 0,
+          "recorded_at": "2026-11-29T10:11:26.894418+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "b6bfc9d6883a5c3b31fddd114a16bf4a778231a96af4dabdaff3e424a89af75d",
+            "started_at": "2026-11-29T10:11:26.809378+00:00",
+            "finished_at": "2026-11-29T10:11:26.882728+00:00",
+            "executed_intent_revision": 26,
+            "executed_iteration_id": null,
+            "executed_state": "delivered"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+              "requirements": [
+                "R14"
+              ],
+              "subjects": [
+                "delivery/INT-003.md",
+                "feedback/INT-003.md",
+                "index.json",
+                "package.json",
+                "task.json",
+                "task3.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": null,
+              "declared_environment": {
+                "runtime": "node>=24.9.0",
+                "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+              "requirements": {
+                "R14": "Package 0.1.1 passes the unit suite and a real provider end-to-end run, and the published index pins the new release commit"
+              },
+              "acceptance_sha256": "36c841967adcf287892505d65fe3aea0ed7eab9250b0462a9df11c9c689267a9",
+              "spec": null,
+              "spec_sha256": null,
+              "subjects": {
+                "delivery/INT-003.md": "0e04c89408f7ea4dcdd8e8a831e259edaa79cb0d7aac10ef848993e3e2e1fc18",
+                "feedback/INT-003.md": "e53f8f71970bf8e5531c6a80cd9d5e035022e345c7bfe997d62cf585aed79175",
+                "index.json": "8d3e36306ff71739398467afe0de983dab4d38968fec4bdab156fca77d938c1f",
+                "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+                "task.json": "d529753cf951701cde06eac035d0724faf1f3beb7b806c08a1851804b73fabc1",
+                "task3.json": "596119d33b4dd36d4b707badd023ea6721d4c2cfb442537bc5ad1dd0ae37c9b6"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.runtime": "node>=24.9.0",
+                "declared.validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+              }
+            },
+            "checked_at": "2026-11-29T10:11:26.894425+00:00",
+            "revalidated_at": "2026-11-29T10:11:26.894426+00:00",
+            "reason": "needs real execution: R14: scoped dependency changed: source/test/config: task3.json; R14: receipt does not match current dependency: subjects"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F16",
+          "text": "printTimeoutMs emitted seconds instead of milliseconds",
+          "disposition": "resolved",
+          "evidence": "lib/run.js",
+          "evidence_sha256": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+          "recorded_at": "2026-11-29T10:07:01.242149+00:00"
+        },
+        {
+          "id": "F17",
+          "text": "terminal settlement waited for process exit and the drain dropped trailing bytes",
+          "disposition": "resolved",
+          "evidence": "lib/run.js",
+          "evidence_sha256": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+          "recorded_at": "2026-11-29T10:07:01.242189+00:00"
+        },
+        {
+          "id": "F18",
+          "text": "unbounded per-line stdout buffering (DoS on a newline-free child)",
+          "disposition": "resolved",
+          "evidence": "lib/run.js",
+          "evidence_sha256": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+          "recorded_at": "2026-11-29T10:07:01.242227+00:00"
+        },
+        {
+          "id": "F19",
+          "text": "untrusted usage keys retained/logged; diagnostics lacked finished_reason",
+          "disposition": "resolved",
+          "evidence": "lib/events.js",
+          "evidence_sha256": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+          "recorded_at": "2026-11-29T10:07:01.242259+00:00"
+        },
+        {
+          "id": "F20",
+          "text": "startup lacked a pre-abort check and leaked raw lookup/cwd error text",
+          "disposition": "resolved",
+          "evidence": "lib/index.js",
+          "evidence_sha256": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+          "recorded_at": "2026-11-29T10:07:01.242290+00:00"
+        },
+        {
+          "id": "F21",
+          "text": "reviewer required a per-run --log-file flag; declined",
+          "disposition": "deferred",
+          "reason": "a per-run log inside the caller workspace pollutes the delegated repository; the DSH host can write the CLI state dir; documented in README",
+          "owner": "lead",
+          "recorded_at": "2026-11-29T10:07:01.242295+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-11-29T10:07:01.245226+00:00"
+        }
+      ],
+      "revision": 28,
+      "created_at": "2026-11-29T10:03:39.233392+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-003.md",
+            "sha256": "ff10619d599c8d904af722a6721ad30941ba89417a83671f493bab7eff3fbdcc",
+            "attached_at": "2026-11-29T10:04:45.335979+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-003.md",
+            "sha256": "141569694f21ad6f142e1b75ef64fd8cef40a5edfed0688df79fb4312ef10135",
+            "attached_at": "2026-11-29T10:04:45.336154+00:00"
+          },
+          {
+            "path": "plans/INT-003.md",
+            "sha256": "825af4cdfc4130ee6f3efadf2186080938c9182ca44852cab498ba3653f520c1",
+            "attached_at": "2026-11-29T10:06:16.470909+00:00"
+          },
+          {
+            "path": "plans/INT-003.md",
+            "sha256": "14140fd390766dc68fe9b389df6c9ab221040e18ba3c9755d4ba2c522b537bf6",
+            "attached_at": "2026-11-29T10:11:26.790088+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-003.md",
+            "sha256": "0e04c89408f7ea4dcdd8e8a831e259edaa79cb0d7aac10ef848993e3e2e1fc18",
+            "attached_at": "2026-11-29T10:04:45.336353+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-003.md",
+            "sha256": "e53f8f71970bf8e5531c6a80cd9d5e035022e345c7bfe997d62cf585aed79175",
+            "attached_at": "2026-11-29T10:04:45.336601+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "c3ef0a67f19d499c8853c29485dfcbb0",
+          "owner": "dsh-agent (lead)",
+          "pid": 221985,
+          "acquired_at": "2026-11-29T10:04:45.335738+00:00",
+          "expires_at": "2026-11-29T10:19:45.335738+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "07989325bb834f478b1efa380307aa30",
+          "owner": "dsh-agent (lead)",
+          "pid": 222413,
+          "acquired_at": "2026-11-29T10:05:00.596915+00:00",
+          "expires_at": "2026-11-29T10:20:00.596915+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "84ac399a53534fe6a8d2e6a540835725",
+          "owner": "dsh-agent (lead)",
+          "pid": 224346,
+          "acquired_at": "2026-11-29T10:06:16.470313+00:00",
+          "expires_at": "2026-11-29T10:21:16.470313+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "08c1345cedf64b119f9499287c59dcc1",
+          "owner": "dsh-agent (lead)",
+          "pid": 224843,
+          "acquired_at": "2026-11-29T10:06:43.544460+00:00",
+          "expires_at": "2026-11-29T10:21:43.544460+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "15ec6feff8c44956b1dc8c0cab279470",
+          "owner": "dsh-agent (lead)",
+          "pid": 225229,
+          "acquired_at": "2026-11-29T10:06:58.909212+00:00",
+          "expires_at": "2026-11-29T10:21:58.909212+00:00",
+          "outcome": "completed"
+        },
+        {
+          "claim_id": "a894b3e41b69429a835707ee6fa4ecc0",
+          "owner": "dsh-agent (lead)",
+          "pid": 230591,
+          "acquired_at": "2026-11-29T10:10:57.465374+00:00",
+          "expires_at": "2026-11-29T10:25:57.465374+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "00c96f0f6d384ac09fb68e1d2b48b174",
+          "owner": "dsh-agent (lead)",
+          "pid": 232104,
+          "acquired_at": "2026-11-29T10:11:26.789353+00:00",
+          "expires_at": "2026-11-29T10:26:26.789353+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "1c61b2d32eee400aa00d50fb7f1b0232",
+          "intent_id": "INT-003",
+          "proof_name": "package-tests",
+          "kind": "code",
+          "requirements": [
+            "R10",
+            "R11",
+            "R12",
+            "R13"
+          ],
+          "path": "evidence/INT-003/package-tests-1-1.json",
+          "proof_sha256": "cdbd23a307009f62d75d9e253d8f2677d5c910d7036af0ec7d870aea011df7e9",
+          "command": "node --test test/",
+          "contract_sha256": "93718c368c4ab31466c3e4d5f9a4a1cbc117ffa8c360b5d03794f67d5122eb6d",
+          "contract": {
+            "command": "node --test test/",
+            "requirements": [
+              "R10",
+              "R11",
+              "R12",
+              "R13"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "cordis.patch.yml",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "package.json",
+              "scripts/provider-e2e.mjs",
+              "test/events.test.js",
+              "test/run.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-003.md",
+            "declared_environment": {
+              "agy": "1.5.6 (not contacted by this proof)",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:06:58.999490+00:00",
+          "finished_at": "2026-11-29T10:07:01.135731+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:07:01.165160+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-003/package-tests-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:07:01.242096+00:00"
+          }
+        },
+        {
+          "run_id": "25c17ed340a84f65b3bb6b75b192679c",
+          "intent_id": "INT-003",
+          "proof_name": "release-records",
+          "kind": "records",
+          "requirements": [
+            "R14"
+          ],
+          "path": "evidence/INT-003/release-records-1-1.json",
+          "proof_sha256": "9f91485f8d0f2448b7f4b7f5322654f00c30439388b4a237a79764b5cf50ea91",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+          "contract_sha256": "cf8ec8346b16bc3214b49b9b02aed1715115925d1f30e85b049f83518681bc9b",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+            "requirements": [
+              "R14"
+            ],
+            "subjects": [
+              "delivery/INT-003.md",
+              "feedback/INT-003.md",
+              "index.json",
+              "package.json",
+              "task3.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "node>=24.9.0",
+              "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:07:01.169343+00:00",
+          "finished_at": "2026-11-29T10:07:01.233241+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:07:01.236829+00:00",
+          "status": "superseded",
+          "resolution": {
+            "kind": "superseded",
+            "successor_paths": [
+              "evidence/INT-003/release-records-1-2.json"
+            ],
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:11:26.894461+00:00"
+          }
+        },
+        {
+          "run_id": "303caa8cfecc40f1b435090172d9a1a0",
+          "intent_id": "INT-003",
+          "proof_name": "release-records",
+          "kind": "records",
+          "requirements": [
+            "R14"
+          ],
+          "path": "evidence/INT-003/release-records-1-2.json",
+          "proof_sha256": "b6bfc9d6883a5c3b31fddd114a16bf4a778231a96af4dabdaff3e424a89af75d",
+          "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+          "contract_sha256": "fbf3cb1bf6d79dbb0761488fb0fa66a41de47f1e95191c4a7d5a34e9b80edbcc",
+          "contract": {
+            "command": "node --input-type=module -e \"import { parseMarketIndex, marketInstallTarget } from '<dsh-runtime>/node_modules/@deepseek-ai/dsh-plugin-market-index/lib/index.js';import { readFileSync } from 'node:fs';const p = parseMarketIndex(JSON.parse(readFileSync('index.json','utf8')), 'https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json');const pkg = JSON.parse(readFileSync('package.json','utf8'));if (pkg.version !== '0.1.1') throw new Error('version ' + pkg.version);const versions = p.plugins[0].versions.map(v => v.version);if (!versions.includes('0.1.1') || !versions.includes('0.1.0')) throw new Error('index versions ' + versions.join(','));const v011 = p.plugins[0].versions.find(v => v.version === '0.1.1');if (v011.engines.dsh !== '^0.2.2-rc.1') throw new Error('engines');const d = readFileSync('delivery/INT-003.md','utf8'); for (const r of ['R10','R11','R12','R13']) if (!d.includes(r)) throw new Error('missing ' + r);const f = readFileSync('feedback/INT-003.md','utf8'); if (!f.toLowerCase().includes('review')) throw new Error('feedback provenance');const t1 = JSON.parse(readFileSync('task.json','utf8')); if (t1.protocol !== 'scoped-v1' || t1.intent.id !== 'INT-001') throw new Error('legacy manifest');const m = JSON.parse(readFileSync('task3.json','utf8')); if (m.protocol !== 'scoped-v1' || m.intent.id !== 'INT-003') throw new Error('manifest');console.log('index pins 0.1.1:', marketInstallTarget(p.plugins[0].name, v011).spec)\"",
+            "requirements": [
+              "R14"
+            ],
+            "subjects": [
+              "delivery/INT-003.md",
+              "feedback/INT-003.md",
+              "index.json",
+              "package.json",
+              "task.json",
+              "task3.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": null,
+            "declared_environment": {
+              "runtime": "node>=24.9.0",
+              "validator": "@deepseek-ai/dsh-plugin-market-index (installed)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-11-29T10:11:26.809378+00:00",
+          "finished_at": "2026-11-29T10:11:26.882728+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-11-29T10:11:26.886858+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-003/release-records-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-11-29T10:11:26.894445+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-11-29T10:07:01.245232+00:00"
     }
   }
 }

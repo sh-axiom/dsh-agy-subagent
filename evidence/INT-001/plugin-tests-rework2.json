@@ -1,0 +1,47 @@
+{
+  "command": "node --test test/",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:09:06.465622+00:00",
+  "finished_at": "2026-11-29T10:09:08.599506+00:00",
+  "stdout": "▶ parseAgyLine\n  ✔ returns null for blank lines and non-string values without throwing (0.54165ms)\n  ✔ returns null for malformed JSON and non-object JSON values (0.136044ms)\n  ✔ parses valid stream-json object lines (0.40711ms)\n✔ parseAgyLine (1.802847ms)\n▶ createAgyStreamCollector\n  ✔ collects SUCCESS result with response, usage, and conversationId (0.420966ms)\n  ✔ collects SUCCESS result with empty response and denied_actions (0.178787ms)\n  ✔ maps non-SUCCESS statuses (FAILED, ERROR, CANCELLED) to failure with partial text (0.178717ms)\n  ✔ accumulates agent_response text_delta as fallback when result is absent or empty (0.237932ms)\n  ✔ counts malformed lines without counting blank lines or failing on unknown events (0.1601ms)\n✔ createAgyStreamCollector (1.458368ms)\n▶ startAgyRun\n  ✔ rejects empty, non-text, or blank prompts before calling spawn (1.377161ms)\n  ✔ rejects pre-aborted signals before calling spawn (0.166272ms)\n  ✔ builds exact argv for defaults and overrides and joins multi-block prompts (1.346902ms)\n  ✔ maps SUCCESS with text and empty response, and records usage (0.820942ms)\n  ✔ discards an oversized stdout line and reports it, and filters untrusted usage keys (2.09363ms)\n  ✔ settles a terminal result without waiting for process exit (0.436727ms)\n  ✔ maps FAILED status to error with safe bounded diagnostic without leaking secrets (0.594523ms)\n  ✔ handles malformed NDJSON mixed with valid lines and handles missing result + process exit (0.6292ms)\n  ✔ settles as aborted on request signal abort with partial output (2003.048278ms)\n  ✔ keeps stderr tail bounded <= 8192 bytes and keeps teardown idempotent when called twice (0.782968ms)\n✔ startAgyRun (2012.551789ms)\nℹ tests 18\nℹ suites 3\nℹ pass 18\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2081.354597\n",
+  "stderr": "",
+  "runner": "project_chain.run-proof",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 42,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "snapshot_version": 2,
+  "intent_id": "INT-001",
+  "intent_revision": 36,
+  "iteration_id": "IT2",
+  "state_sha256": "b1399eedd76d7882f7fa609099aa1be97ef9032b4b88083784f788fdb1d3e7b5",
+  "spec_sha256": "adadfb9c0b8be376bdf49ba902783570758bb730872aa5b0b2c12d5216972dcd",
+  "subjects": {
+    "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+    "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+    "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+    "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+    "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+    "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46",
+    "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+    "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+    "scripts/provider-e2e.mjs": "a6043f8abc48973c70eb6b83216f1e410e3ecf3342d497d8cbb6e769763f57a8"
+  },
+  "artifact_paths": {
+    "intent": "intent/INT-001/intent.md",
+    "spec": "spec/INT-001.md",
+    "plan": "plans/INT-001.md",
+    "delivery": "delivery/INT-001.md"
+  },
+  "artifact_sha256": {
+    "intent/INT-001/intent.md": "c524708a0c1e68f13eac474f1bd5e3b1cc4c3a4b68295b8fe663f659e2d8b4ca",
+    "spec/INT-001.md": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+    "plans/INT-001.md": "e4a8aa5464dd9594713602f549c77c1642ea688b14060567f9fbbf62d89adbde",
+    "delivery/INT-001.md": "77e54530302f9e951f001cf9a286c6d3ff1caaf0b094e7bfc2dc3c7c0e867638"
+  },
+  "inputs_unchanged": true
+}

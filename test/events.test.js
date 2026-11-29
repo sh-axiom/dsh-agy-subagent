@@ -79,6 +79,8 @@ describe('createAgyStreamCollector', () => {
       },
       status: 'SUCCESS',
       deniedActions: [],
+      errorText: null,
+      finishedReason: null,
       conversationId: 'conv-1',
       malformedLines: 0,
     });
@@ -133,6 +135,8 @@ describe('createAgyStreamCollector', () => {
       usage: { input_tokens: 50, output_tokens: 12, total_tokens: 62 },
       status: 'FAILED',
       deniedActions: [{ action: 'run_command', display_name: 'RunCommand' }],
+      errorText: null,
+      finishedReason: null,
       conversationId: 'conv-fail',
       malformedLines: 0,
     });
@@ -164,13 +168,27 @@ describe('createAgyStreamCollector', () => {
     assert.equal(collector.result().kind, 'failure');
     assert.equal(collector.result().text, 'Hello world!');
 
-    // If result provides explicit non-empty response, it wins without duplication.
+    // A duplicate terminal result never overrides the first one.
     collector.push(JSON.stringify({
       event: 'result',
       result: { status: 'SUCCESS', response: 'Authoritative final text' },
     }));
-    assert.equal(collector.result().kind, 'success');
-    assert.equal(collector.result().text, 'Authoritative final text');
+    assert.equal(collector.result().kind, 'failure');
+    assert.equal(collector.result().status, 'ERROR');
+    assert.equal(collector.result().text, 'Hello world!');
+
+    // A first non-empty response wins over the accumulated deltas.
+    const fresh = createAgyStreamCollector();
+    fresh.push(JSON.stringify({
+      event: 'step_update',
+      step_update: { step_index: 1, step_type: 'agent_response', state: 'DONE', text_delta: 'partial ' },
+    }));
+    fresh.push(JSON.stringify({
+      event: 'result',
+      result: { status: 'SUCCESS', response: 'Authoritative final text' },
+    }));
+    assert.equal(fresh.result().kind, 'success');
+    assert.equal(fresh.result().text, 'Authoritative final text');
   });
 
   it('counts malformed lines without counting blank lines or failing on unknown events', () => {

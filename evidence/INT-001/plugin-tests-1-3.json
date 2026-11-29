@@ -1,0 +1,86 @@
+{
+  "command": "node --test test/",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:10:39.938916+00:00",
+  "finished_at": "2026-11-29T10:10:42.076204+00:00",
+  "stdout": "▶ parseAgyLine\n  ✔ returns null for blank lines and non-string values without throwing (0.483342ms)\n  ✔ returns null for malformed JSON and non-object JSON values (0.151662ms)\n  ✔ parses valid stream-json object lines (0.454005ms)\n✔ parseAgyLine (1.872982ms)\n▶ createAgyStreamCollector\n  ✔ collects SUCCESS result with response, usage, and conversationId (0.429207ms)\n  ✔ collects SUCCESS result with empty response and denied_actions (0.177522ms)\n  ✔ maps non-SUCCESS statuses (FAILED, ERROR, CANCELLED) to failure with partial text (0.153566ms)\n  ✔ accumulates agent_response text_delta as fallback when result is absent or empty (0.199675ms)\n  ✔ counts malformed lines without counting blank lines or failing on unknown events (0.185859ms)\n✔ createAgyStreamCollector (1.425729ms)\n▶ startAgyRun\n  ✔ rejects empty, non-text, or blank prompts before calling spawn (1.595868ms)\n  ✔ rejects pre-aborted signals before calling spawn (0.247577ms)\n  ✔ builds exact argv for defaults and overrides and joins multi-block prompts (1.62809ms)\n  ✔ maps SUCCESS with text and empty response, and records usage (0.952877ms)\n  ✔ discards an oversized stdout line and reports it, and filters untrusted usage keys (1.369511ms)\n  ✔ settles a terminal result without waiting for process exit (0.46151ms)\n  ✔ maps FAILED status to error with safe bounded diagnostic without leaking secrets (0.614465ms)\n  ✔ handles malformed NDJSON mixed with valid lines and handles missing result + process exit (0.7934ms)\n  ✔ settles as aborted on request signal abort with partial output (2002.518057ms)\n  ✔ keeps stderr tail bounded <= 8192 bytes and keeps teardown idempotent when called twice (0.887481ms)\n✔ startAgyRun (2012.985963ms)\nℹ tests 18\nℹ suites 3\nℹ pass 18\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2083.964251\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 42,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R1": "A DSH plugin package registers an agy (antigravity-cli) one-shot subagent provider and exposes a subagent_agy model-facing tool, semantically equivalent to the codex and claude-code backends",
+    "R2": "Runs an agy child process in the caller workspace over its headless stream-json protocol, maps agy events and failures to subagent results, honors cancellation and teardown",
+    "R3": "The default model is a currently available top Gemini 4 tier chosen by a recorded benchmark, and is configurable per provider instance",
+    "R4": "Verification: parser/unit tests pass with node --test, a real agy integration probe succeeds, and the plugin installs into the local DSH web profile with the subagent_agy tool visible"
+  },
+  "acceptance_sha256": "4af288ca17606973735e96374467d3c89f0a9eac68084e4f28e44fa0dff9155d",
+  "spec": "spec/INT-001.md",
+  "spec_sha256": "fb6d9328c7b837cc1315d4c38dafb5927f7994192581695ef9c59cf3a33086f9",
+  "subjects": {
+    "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+    "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+    "lib/index.js": "eb7ddb690d230f57de78f7f552030b67811782b76f76df22d85af5845df08c15",
+    "lib/run.js": "ea331fdcd53478207b149e2081fc0c314816cc53aaf9eec9fd146f0a61031b70",
+    "lib/types/index.d.ts": "26c3f3abecdfd0dd1eb29843018306cc273a73dd52ad37226ef301d4411c922e",
+    "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+    "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+    "package.json": "6dfac9ee5907479832dddb3a75e89a9451cdc2feaca2523351d4b107e9b15a23",
+    "scripts/probe-agy.mjs": "134ab99ea2608b5575b24c51671595827f6818d82626c7f012380fe8f7c66e5d",
+    "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+    "test/run.test.js": "5a94171987b71c3c5651d3d124c79dd3550202f6b193183840ec0def9c0c0c46"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.agy": "1.5.6 (not contacted by this proof)",
+    "declared.runtime": "node>=24.9.0"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-001",
+  "scoped_contract": {
+    "command": "node --test test/",
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "subjects": [
+      "cordis.patch.yml",
+      "lib/events.js",
+      "lib/index.js",
+      "lib/run.js",
+      "lib/types/index.d.ts",
+      "locale/en.json",
+      "locale/zh.json",
+      "package.json",
+      "scripts/probe-agy.mjs",
+      "test/events.test.js",
+      "test/run.test.js"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": "spec/INT-001.md",
+    "declared_environment": {
+      "agy": "1.5.6 (not contacted by this proof)",
+      "runtime": "node>=24.9.0"
+    }
+  },
+  "executed_intent_revision": 43,
+  "executed_iteration_id": "IT2",
+  "executed_state": "active",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

@@ -1,0 +1,60 @@
+{
+  "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+  "exit_code": 0,
+  "started_at": "2026-11-29T10:10:42.112490+00:00",
+  "finished_at": "2026-11-29T10:10:42.132472+00:00",
+  "stdout": "capability rows: 21\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 0,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R6": "agy capability evidence: per-run JSONL log with model, duration, token usage and outcome, plus a summary report covering at least three delegated tasks"
+  },
+  "acceptance_sha256": "13e67f0ab596842f86414459a42cf989614dc3b44c94c79438031e44b232990e",
+  "spec": null,
+  "spec_sha256": null,
+  "subjects": {
+    "docs/recon/agy-capability-report.md": "d73c88f3530d5c48372c3f498a6eb9ca82b36c02b1968f8806ce3e3e479ed937",
+    "docs/recon/capability-log.jsonl": "7cdf9cdc6ea2b94d17567a8084d26742fc296928dc9a5b4fd66d90f28e6fb729"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.runtime": "python3-stdlib"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-001",
+  "scoped_contract": {
+    "command": "python3 -c \"import json; lines=[json.loads(l) for l in open('docs/recon/capability-log.jsonl') if l.strip()]; assert len(lines) >= 3, 'fewer than 3 rows'; assert all({'ts','task','model','usage','outcome'} <= set(x) for x in lines), 'missing fields'; assert 'argon-high' in open('docs/recon/agy-capability-report.md').read(), 'report missing recommendation'; print('capability rows:', len(lines))\"",
+    "requirements": [
+      "R6"
+    ],
+    "subjects": [
+      "docs/recon/agy-capability-report.md",
+      "docs/recon/capability-log.jsonl"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": null,
+    "declared_environment": {
+      "runtime": "python3-stdlib"
+    }
+  },
+  "executed_intent_revision": 43,
+  "executed_iteration_id": "IT2",
+  "executed_state": "active",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}
