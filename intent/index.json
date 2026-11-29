@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-15T06:52:06.555468+00:00",
-  "revision": 27,
+  "revision": 28,
   "claims": {},
   "intents": {
     "INT-001": {
@@ -1120,7 +1120,7 @@
         "R8": "The plugin's public apply() export registers the agy provider against DSH's own subagent helpers and drives a real agy child to a verified side effect, recorded in the delivery report",
         "R9": "npm publication state is explicitly recorded as released or blocked with the concrete blocker"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -1444,9 +1444,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-11-29T09:58:42.109625+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-11-29T09:59:02.571016+00:00"
         }
       ],
-      "revision": 17,
+      "revision": 18,
       "created_at": "2026-11-29T09:57:15.234344+00:00",
       "artifact_versions": {
         "spec": [
@@ -1703,7 +1709,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-11-29T09:58:42.109631+00:00",
+      "transitioned_at": "2026-11-29T09:59:02.571024+00:00",
       "claim_history": [
         {
           "claim_id": "474a4aa0954d4f96bd2806df37449c62",
@@ -1729,7 +1735,12 @@
           "expires_at": "2026-11-29T10:13:49.803219+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-002.md",
+        "document_sha256": "9fba71a72bdd9ebd3e2ec72bdef2f18abb8b65df6bef839e02568514da361c58",
+        "dispositions_sha256": "4b5362a596a36532d69ca8c53596fb19f9430ee19d949592ee206bb2e8056673"
+      }
     }
   }
 }
