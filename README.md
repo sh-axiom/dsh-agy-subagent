@@ -4,6 +4,12 @@ English | [中文](README.zh.md)
 
 One-shot Google Antigravity CLI (`agy`) subagent provider bundle for DeepSeek Harness (DSH). It registers an external `agy` provider on `ctx.subagents` and exposes a model-facing `subagent_agy` tool via `@deepseek-ai/dsh-tool-subagent`.
 
+## Repository history
+
+The public history was rewritten on 2026-11-29 to remove a personal identity and local absolute
+paths from file content and commit metadata; every listed version is re-pinned to its rewritten
+commit, so installs are unaffected. See `docs/security/public-repo-audit.md`.
+
 ## Prerequisites
 
 - **Node.js**: `>=24.9.0` (the installed DSH 0.2.2-rc.1 requirement)

@@ -58,10 +58,10 @@
         "en": "One-shot DSH subagent backend that spawns the locally authenticated agy CLI and streams its headless stream-json output. Exposes the subagent_agy tool; model, mode, timeout and permission flags are configurable.",
         "zh": "一次性 DSH 子智能体后端：调用本机已登录的 agy CLI，解析其 headless stream-json 输出，并注册 subagent_agy 工具；模型、模式、超时与权限参数可配置。"
       },
-      "author": "account-b",
-      "homepage": "https://github.com/account-b/dsh-agy-subagent",
+      "author": "sh-axiom",
+      "homepage": "https://github.com/sh-axiom/dsh-agy-subagent",
       "repository": {
-        "url": "https://github.com/account-b/dsh-agy-subagent"
+        "url": "https://github.com/sh-axiom/dsh-agy-subagent"
       },
       "metadata": {
         "category": "subagents",
@@ -91,7 +91,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sh-axiom/dsh-agy-subagent",
-            "commit": "41c7a11fccd85df0c10adb6be4b780bfb893e354"
+            "commit": "b93bb8e7f70da0dcabc30a6057d1b05eb7c64c8a"
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"
@@ -103,7 +103,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sh-axiom/dsh-agy-subagent",
-            "commit": "3172ba3465185f0efb0fbf19d6eb5a9d92de47e2"
+            "commit": "7f9d5b11f4ffc9a5dc3272d992cfa82f1f51bf05"
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"
@@ -115,7 +115,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sh-axiom/dsh-agy-subagent",
-            "commit": "c5fa58a2f7fd1d5e54319ba72a914d577752772a"
+            "commit": "8a2f701ebd5a6494be78e92f96a094b2638409f6"
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"
@@ -127,7 +127,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sh-axiom/dsh-agy-subagent",
-            "commit": "d2e35dd538d0ce0e9ede60f14c7c7b58911eaf3f"
+            "commit": "a965b55b8a9c3480803aedd8658b332c442ef6f9"
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"

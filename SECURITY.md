@@ -34,8 +34,7 @@ identities and absolute local paths, and fails when a **new** finding appears. R
 pre-existing findings live in `.security-baseline.json` (values are hashed, never stored). CI
 runs the same scan.
 
-Known residual exposure (reviewed, tracked in `docs/security/public-repo-audit.md`): the public
-git history contains a personal/corporate e-mail address and local absolute paths from the
-development records. Removing them requires rewriting the repository history — a destructive
-operation that also invalidates the delivery records — so it is a decision for the maintainer,
-not something the plugin changes silently.
+The public history was sanitized on 2026-11-29: identity strings and absolute local paths were
+removed from content and from commit author/committer metadata, and the secret scan now reports
+zero findings with an empty baseline. The rewrite is irreversible; pre-rewrite objects can still
+exist in clones or caches created earlier. Details: `docs/security/public-repo-audit.md`.

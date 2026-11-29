@@ -1,7 +1,0 @@
-{
-  "checked_at": "2026-11-29T19:22:00+08:00",
-  "origin_main_pin": "41c7a11",
-  "raw_cdn_served_pin": "e8ca382 (stale edge cache of main immediately after the force-push)",
-  "remediation": "the pre-squash release commit e8ca382 was made reachable again by pushing the branch release-0.1.3, so the stale pin resolves (raw package.json at that commit -> HTTP 200, version 0.1.3) until the CDN refreshes to 41c7a11",
-  "verification": "raw.githubusercontent.com/<owner>/<repo>/<pin>/package.json returns 200 for both pins"
-}

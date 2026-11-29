@@ -1,35 +1,24 @@
 # Project instructions (agent.md, canonical)
 
-Repository: a DeepSeek Harness (DSH) plugin that adds an agy (Google antigravity-cli)
-subagent provider, modeled after `@deepseek-ai/dsh-subagent-codex` and
-`@deepseek-ai/dsh-subagent-claude-code`.
+Repository: a DeepSeek Harness (DSH) plugin that adds an agy (Google Antigravity CLI) subagent
+provider, modeled after `@deepseek-ai/dsh-subagent-codex` and `dsh-subagent-claude-code`.
 
-## Scope and authority
-- The user request in `intent/INT-001/intent.md` authorizes its stated scope:
-  build the plugin, install it into the local `web` profile for verification, and
-  publish it through a DSH plugin channel (channel choice pending user answer).
-- Never write files outside this repository except DSH profile changes performed by
-  `plugin_manager` / `dsh plugin`. Temporary files go to `.scratch/` (git-ignored).
-- Approvals: agents never write approval trailers. Release requires the channel
-  decision recorded in `feedback/INT-001.md` and an explicit user confirmation.
-
-## agy runs inside this sandbox
-The DSH bash tool runs with a workspace-write file policy, so `agy` cannot write its
-default state directory. Always pass `--log-file <path inside this repo>` when calling
-`agy` from a bash tool call; without it the CLI fails to start logging. The provider
-plugin itself runs inside the DSH host process and is not subject to this path
-restriction.
+## History note
+The delivery chain recorded before 2026-11-29 was retired when the public repository history was
+sanitized (personal identity and local absolute paths removed from content and commit metadata).
+Those records are archived outside this repository; their recorded commit ids no longer exist.
+Work here starts a fresh chain.
 
 ## Commands
-- Unit/parser tests: `node --test test/`
-- Syntax check: `node --check lib/index.js lib/events.js`
-- Integration probe (real agy, costs quota): `node scripts/probe-agy.mjs`
-- Local install for verification: `plugin_manager` action `install_bundle` with the
-  absolute package directory, then confirm the tool row with the Host inspector.
-- Plugin chain checks: `python3 .agent/skills/ai-native-sdlc/scripts/ai_sdlc.py ...`
+- Unit tests: `node --test test/` (the DSH-dependent suites need `node scripts/prepare-test-runtime.mjs`
+  first and skip themselves otherwise)
+- Deterministic wiring test: `node scripts/provider-e2e.mjs --cwd . --agy-command scripts/fake-agy.mjs`
+- Release checks: `node scripts/verify-publish.mjs` (`--offline` skips the network probe)
+- Secret/PII gate: `node scripts/scan-secrets.mjs` (must stay at zero findings)
+- Chain checks: `python3 <skill>/scripts/ai_sdlc.py ...`
 
-## Records
-- Keep intent/spec/plan/delivery/feedback under their directories; evidence receipts
-  under `evidence/INT-001/`. Do not hand-edit generated receipts.
-- agy capability observations go to `docs/recon/capability-log.jsonl` (one JSON object
-  per run) and the summary in `docs/recon/agy-capability-report.md`.
+## Rules
+- Keep the secret scan at zero: no credentials, personal identities, or absolute local paths in
+  tracked files or commit metadata.
+- `agy` invoked from a workspace-write sandbox must receive `--log-file <repo path>`.
+- Never write approval trailers for a human; releases need an explicit maintainer decision.

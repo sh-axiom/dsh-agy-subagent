@@ -26,7 +26,28 @@ the real e-mail/identity and the pseudonymous account, which also exists in git 
 and can only be removed by rewriting history; path information is a low-severity information-
 hygiene issue." It recommended rewriting history within hours if the repository is newly public.
 
-## Remediation performed now (non-destructive)
+## Sanitization executed (2026-11-29, destructive)
+
+The maintainer approved option **B**, and it was executed after taking a full offline backup
+(`git bundle --all`, verified restorable, plus a tree archive; the retired delivery records are
+kept beside it):
+
+- `git filter-repo` with literal replacements removed the personal/corporate e-mail, the alternative
+  GitHub handle, the local user name, the profile name and the absolute home/install paths from
+  **every commit's content**;
+- a commit callback normalised **author and committer name/e-mail** to the neutral repository
+  identity, so metadata no longer carries the personal address;
+- `index.json` was re-pinned through `.git/filter-repo/commit-map`, so 0.1.0-0.1.3 still resolve
+  to the rewritten commits;
+- the old `release-0.1.3` remote branch was deleted so pre-rewrite objects are no longer reachable;
+- the recorded delivery chain could not survive the rewrite (its `sealed_git_revision` values
+  name commits that no longer exist), so it was archived outside the repository and a fresh chain
+  starts here.
+
+Result: `node scripts/scan-secrets.mjs` reports **0 findings with an empty baseline**, and
+`git log --format='%an <%ae>' | sort -u` shows one neutral identity.
+
+## Remediation performed before the rewrite (non-destructive)
 
 - Removed hard-coded absolute paths from the shipped scripts (`prepare-test-runtime.mjs`,
   `provider-e2e.mjs`, `verify-publish.mjs`); they now discover the DSH runtime via
@@ -35,27 +56,16 @@ hygiene issue." It recommended rewriting history within hours if the repository 
   findings, values hashed and shape-masked) so **no new** secret/PII can be committed; CI runs it.
 - Added `SECURITY.md` with the delegation posture and this residual-exposure note.
 
-## Remaining exposure and the decision it needs
+## Residual exposure
 
-The following cannot be fixed by editing files, because the content is part of sealed delivery
-records and of git history:
+None in the repository itself: content and commit metadata are clean and the scan baseline is
+empty. Caveats outside our control:
 
-1. A personal/corporate e-mail address and classic absolute paths inside `evidence/*.json`,
-   `intent/`, `plans/`, `spec/`, `feedback/` and `task*.json`.
-2. The same e-mail in **every commit's author/committer metadata** (that is the identity the
-   repository was pushed with).
+- clones/forks and GitHub caches created before the force-push may still hold the old objects
+  until GitHub garbage-collects them; asking GitHub Support to purge cached views is the only
+  remaining lever, and it was not done here.
+- already-published npm artefacts (none: the registry publish never completed) or third-party mirrors would
+  keep their own copies.
 
-Options, in increasing aggressiveness:
-
-| Option | Effect | Cost / risk |
-|---|---|---|
-| A. Accept and disclose (current state) | Exposure stays; documented in `SECURITY.md` and this audit | Highest residual privacy risk; zero technical risk |
-| B. Sanitised history rewrite (`git filter-repo` on paths + author metadata, then force-push, then ask GitHub Support to purge cached views) | Removes both file and metadata exposure for new clones | Destructive: rewrites all commit ids, invalidates the recorded `sealed_git_revision` values of the delivery chain (`project check` would fail), forks/clones that already exist keep the old objects |
-| C. Start a fresh public repository from a sanitised snapshot | Clean history | Loses the published release history and the pinned index commits; existing installs keep working via pinned SHAs only if the old repo stays |
-
-Recommendation: **B** if the maintainer wants the identity removed for good, executed together
-with re-establishing a fresh delivery chain in the new history (the old records can be archived
-outside the repository). Otherwise **A** with this disclosure, plus never reusing that e-mail
-address for public commits.
-
-This audit deliberately does **not** rewrite history or change the identity on its own.
+The history rewrite is irreversible. The pre-rewrite state exists only in the maintainer's
+offline backup.

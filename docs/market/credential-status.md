@@ -35,7 +35,7 @@ publish token.
 |---|---|---|
 | `dsh-agy-subagent` | 404 | free |
 | `dsh-antigravity-subagent` | 404 | free |
-| `@kingxiao/dsh-subagent-agy` | 404 | free name, but scope ownership is unverified (npm scopes are lowercase; GitHub login is `account-b`) |
+| `@kingxiao/dsh-subagent-agy` | 404 | free name, but scope ownership is unverified (npm scopes are lowercase; GitHub login is `sh-axiom`) |
 | `dsh-subagent-agy` | 200 | taken: latest `0.6.3`, author `mokngai`, repo `Michael-LY/dsh-subagent-agy`, 9 versions, created 2026-11-03; `engines.dsh = ">=0.2.2-rc.3 <0.3.0-0"` → incompatible with the running 0.2.2-rc.1 |
 | `dsh-subagent-antigravity` | 200 | taken: latest `0.1.0`, author `PipeDream941`, repo `PipeDream941/dsh-subagent-antigravity`, 2 versions, created 2026-10-19; `engines.dsh = ">=0.2.1-rc.2 <0.3.0-0"` |
 | `dsh-plugin-shop-catalog` | 200 | community catalog data package (LivXue), latest `2026.1113.0`, 142 versions |
@@ -45,14 +45,14 @@ publish token.
 
 | Check | Result |
 |---|---|
-| Active account | **account-b** (keyring, Git protocol https) |
+| Active account | **sh-axiom** (keyring, Git protocol https) |
 | Token scopes | `gist`, `read:org`, `repo`, `workflow` |
 | Second account | `sh-axiom`, logged in but inactive |
-| Account facts | user `account-b`, name "K ", email `null` (token lacks `user:email`), 13 public repos, created 2013-03-04 |
+| Account facts | user `sh-axiom`, name "K ", email `null` (token lacks `user:email`), 13 public repos, created 2013-03-04 |
 | API budget | GitHub REST rate limit 4816/5000 remaining (plenty) |
-| `account-b/dsh-agy-subagent` | **404 — free** |
-| `account-b/dsh-antigravity-subagent` | 404 — free |
-| `account-b/agy-plugins` | 404 — free |
+| `sh-axiom/dsh-agy-subagent` | **404 — free** |
+| `sh-axiom/dsh-antigravity-subagent` | 404 — free |
+| `sh-axiom/agy-plugins` | 404 — free |
 
 Conclusion: repository creation and pushes for a public repo are available **with the `repo` scope**, but
 repository creation was **not exercised** (it would modify external state). Treat "can create repo" as
@@ -66,7 +66,7 @@ highly likely, not proven.
 | `git config --global user.email` | **empty** |
 
 Any release commit needs an identity, either set globally or passed per commit
-(`git -c user.name=… -c user.email=… commit`). `account-b@users.noreply.github.com` is an acceptable
+(`git -c user.name=… -c user.email=… commit`). `the owner GitHub noreply address` is an acceptable
 noreply identity.
 
 ## Registry and raw-host reachability (from this machine)
@@ -98,8 +98,8 @@ to fall back on.
 |---|---|
 | Validator copied read-only into `.scratch/market/validator/` (`lib/index.js` + `node_modules/semver` 7.8.6, copied from the DSH installation) | no install performed |
 | `node` [validate-example.mjs](.scratch/market/validate-example.mjs) | **exit 0**: [index.example.json](docs/market/index.example.json) parses; icon resolves to
-`https://raw.githubusercontent.com/account-b/dsh-agy-subagent/main/icon.svg`; install target
-`git+https://github.com/account-b/dsh-agy-subagent.git#aaaa…`; 9/9 negative cases rejected with the
+`https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/icon.svg`; install target
+`git+https://github.com/sh-axiom/dsh-agy-subagent.git#aaaa…`; 9/9 negative cases rejected with the
 expected `MarketIndexError` paths |
 | Output retained at | [validation-output.txt](.scratch/market/validation-output.txt) |
 
@@ -118,9 +118,9 @@ expected `MarketIndexError` paths |
 1. **npm path (only if channel (a) is chosen):** run `npm login --auth-type=web` on this machine (or
    supply a granular publish token with publish permission, not pasted into documents/chat), report the
    npm **username** (to decide the scoped fallback name), and complete 2FA/`--otp` at publish time.
-2. **Git identity:** authorize `user.name=account-b` / `user.email=account-b@users.noreply.github.com`
+2. **Git identity:** authorize `user.name=sh-axiom` / `user.email=the owner GitHub noreply address`
    (or supply other values).
-3. **Repo name and visibility:** confirm `account-b/dsh-agy-subagent` (free) and **public** visibility;
+3. **Repo name and visibility:** confirm `sh-axiom/dsh-agy-subagent` (free) and **public** visibility;
    private repos cannot be fetched by Discover or installed by third parties.
 4. **Authorization to create the repo and push** — this session's agents are limited to research and
    must not modify npm/gh/profile/DSH state; the user (or an explicitly authorized step) runs the

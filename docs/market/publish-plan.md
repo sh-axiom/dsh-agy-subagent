@@ -3,7 +3,7 @@
 Decision-ready comparison for publishing the agy subagent bundle through a DSH plugin channel.
 Runtime facts: DSH **0.2.2-rc.1**, profile **`web`**, npm **12.2.2**, pnpm **10.33.3**, Node **26.13.1**,
 `plugin-market` bundle already listed in the profile's `dsh.profile.bundles`, **no index source
-configured**, npm unauthenticated, `gh` authenticated as **account-b** with `repo` scope.
+configured**, npm unauthenticated, `gh` authenticated as **sh-axiom** with `repo` scope.
 Evidence for every claim below is recorded in [credential-status.md](docs/market/credential-status.md).
 
 The DSH installation under `node_modules/@deepseek-ai/` states the channel situation itself:
@@ -21,7 +21,7 @@ ship their own schema are separate delivery surfaces.
 
 | | (a) npm public package | (b) public GitHub repo + self-hosted format-1 index | (c) community catalogs | (d) local install only |
 |---|---|---|---|---|
-| Credentials needed | npm auth (missing) | `gh`/git push as account-b (present) | none (automatic harvest) | none |
+| Credentials needed | npm auth (missing) | `gh`/git push as sh-axiom (present) | none (automatic harvest) | none |
 | Artifact | registry tarball, `name@version` | commit-pinned `git+https…#<commit>` | listed in someone else's catalog | package directory / `link:` dependency |
 | Discovery in DSH Discover | only via an index entry (no official index) | **directly**, user adds one URL | LivXue via its shop plugin; bruc only if it clears review + top-1000-by-stars | none (local only) |
 | Reproducible | yes, by version | yes, by 40-hex commit | depends on catalog | no |
@@ -40,7 +40,7 @@ ship their own schema are separate delivery surfaces.
 | `dsh-antigravity-subagent` | 404 — free | equally usable; less specific |
 | `dsh-subagent-agy` | **taken** | third party `0.6.3` (author mokngai, repo `Michael-LY/dsh-subagent-agy`, 9 versions); its `engines.dsh` is `>=0.2.2-rc.3 <0.3.0-0`, so it is **not compatible with the running 0.2.2-rc.1** |
 | `dsh-subagent-antigravity` | **taken** | `0.1.0` (author PipeDream941, repo `PipeDream941/dsh-subagent-antigravity`, 2 versions); `engines.dsh` `>=0.2.1-rc.2 <0.3.0-0` |
-| `@kingxiao/dsh-subagent-agy` | 404 — free | scoped; publish only works if the npm account owns the `@kingxiao` scope, and npm scopes are lowercase, so the GitHub name `account-b` is not proof of ownership |
+| `@kingxiao/dsh-subagent-agy` | 404 — free | scoped; publish only works if the npm account owns the `@kingxiao` scope, and npm scopes are lowercase, so the GitHub name `sh-axiom` is not proof of ownership |
 
 Recommended npm name: **`dsh-agy-subagent`** (unscoped, verified free). Scoped fallback only after the
 user reports the npm username/scope.
@@ -105,8 +105,8 @@ without provenance there is no build attestation; a bad version cannot be unpubl
 
 ## (b) Public GitHub repo + self-hosted format-1 index at a raw URL (recommended primary)
 
-The `gh` session is authenticated as **account-b** (`repo`, `workflow`, `read:org`, `gist` scopes),
-13 public repos, and `account-b/dsh-agy-subagent` is free (404). A public repo plus an `index.json`
+The `gh` session is authenticated as **sh-axiom** (`repo`, `workflow`, `read:org`, `gist` scopes),
+13 public repos, and `sh-axiom/dsh-agy-subagent` is free (404). A public repo plus an `index.json`
 committed at its root satisfies "a DSH-installable artifact plus a plugin index entry" without any npm
 credentials. The index is served by `raw.githubusercontent.com` (verified reachable from this machine; a
 canonical `https:` URL with no query/fragment, and Discover's fetch does not accept redirects). Git
@@ -117,22 +117,22 @@ sources are first-class in format 1 (bruc3van's own index carries 397 Git entrie
 
 ```sh
 # identity is currently unset globally — set it once (GitHub noreply is fine)
-git config --global user.name "account-b"
-git config --global user.email "account-b@users.noreply.github.com"
+git config --global user.name "sh-axiom"
+git config --global user.email "the owner GitHub noreply address"
 
 # 1) create the public repo and push this package (repo root = package root)
 #    from an existing checkout:
-gh repo create account-b/dsh-agy-subagent --public \
+gh repo create sh-axiom/dsh-agy-subagent --public \
   --description "DSH subagent backend for the Google Antigravity CLI (agy)" \
   --source . --push
 #    or from an empty directory first, then copy the package in and push:
-# gh repo create account-b/dsh-agy-subagent --public --license MIT \
+# gh repo create sh-axiom/dsh-agy-subagent --public --license MIT \
 #   --description "DSH subagent backend for the Google Antigravity CLI (agy)"
 # git init -b main && git add -A && git commit -m "0.1.0"
-# git remote add origin https://github.com/account-b/dsh-agy-subagent.git && git push -u origin main
+# git remote add origin https://github.com/sh-axiom/dsh-agy-subagent.git && git push -u origin main
 
 # 2) mark it for community harvesters (both crawls key off this topic + description)
-gh repo edit account-b/dsh-agy-subagent --add-topic dsh-plugin --add-topic deepseek-harness
+gh repo edit sh-axiom/dsh-agy-subagent --add-topic dsh-plugin --add-topic deepseek-harness
 
 # 3) the release commit that goes into the index
 git rev-parse HEAD            # 40-hex lowercase SHA
@@ -156,7 +156,7 @@ not show **Installed / Discover** tabs):
 1. **Plugins** → **More** beside **Experimental plugins** → switch on **Custom plugin indexes**
    (some 0.2.x docs label it "Custom plugin markets"; this toggles the same bundle).
 2. **Discover** → **Add index source** (or market dropdown → **Manage index sources…**) → paste
-   `https://raw.githubusercontent.com/account-b/dsh-agy-subagent/main/index.json` → **Add**.
+   `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json` → **Add**.
 3. Choose the index in the market dropdown; the entry's versions, compatibility and install target come
    from the index.
 
@@ -165,13 +165,13 @@ danger-full-access / user approval) takes it as `target`:
 
 ```text
 plugin_manager action=install_bundle
-  target="git+https://github.com/account-b/dsh-agy-subagent.git#<40-hex-commit>"
+  target="git+https://github.com/sh-axiom/dsh-agy-subagent.git#<40-hex-commit>"
 ```
 
 CLI equivalent (forwards to pnpm in the profile directory, with the user's git credentials):
 
 ```sh
-dsh plugin --profile web add "git+https://github.com/account-b/dsh-agy-subagent.git#<40-hex-commit>"
+dsh plugin --profile web add "git+https://github.com/sh-axiom/dsh-agy-subagent.git#<40-hex-commit>"
 ```
 
 `plugin_manager.installBundle` runs `git ls-remote` against GitHub before pnpm (public HTTPS repo), then
@@ -189,7 +189,7 @@ otherwise pnpm 11 build-script approval intervenes.
 4. Validate, commit, push `index.json`. Discover caches for 10 minutes; users can **Refresh**.
 
 **Hosting alternatives.** `raw.githubusercontent.com` is the lowest-friction option and works as a
-subscription URL. GitHub Pages (`https://account-b.github.io/dsh-agy-subagent/index.json`) also works
+subscription URL. GitHub Pages (`https://sh-axiom.github.io/dsh-agy-subagent/index.json`) also works
 after enabling Pages, with extra setup and cache latency. Do not use a private repo: Discover's fetch
 carries no credentials. Do not use gist raw URLs for the index itself unless the repo stays public too —
 the index's git `source.url` must be the public repository.
@@ -282,7 +282,7 @@ real install fails.
 ## Recommendation
 
 **Primary: channel (b).** Rationale: it is the only route that is executable today with the credentials
-present (account-b `gh` auth, no npm auth); it produces a public, reproducible, commit-pinned artifact
+present (sh-axiom `gh` auth, no npm auth); it produces a public, reproducible, commit-pinned artifact
 that Discover can install; the only maintenance is pushing a release commit and appending a version
 entry to a validated JSON file; it avoids npm 2FA, provenance gaps and release-cooldown delays; and the
 same repo doubles as the source for community crawls.
@@ -300,9 +300,9 @@ Actions OIDC using the same repository, not from a local terminal.
 ## Exact user actions required
 
 1. **Confirm the channel** (recommend primary (b) + fallback (d)) and the public repo name
-   `account-b/dsh-agy-subagent` (free today) and that it will be **public**.
+   `sh-axiom/dsh-agy-subagent` (free today) and that it will be **public**.
 2. **Provide git identity** — `user.name` and `user.email` are unset globally on this machine; either
-   authorize setting `account-b` / `account-b@users.noreply.github.com`, or supply the values to use.
+   authorize setting `sh-axiom` / `the owner GitHub noreply address`, or supply the values to use.
 3. **Authorize repository creation and pushes** — agents in this session are constrained not to modify
    npm/gh/profile state; the commands above must be run by the user (or explicitly delegated).
 4. **Decide the package name** — `dsh-agy-subagent` (verified free) unless the user prefers a name that

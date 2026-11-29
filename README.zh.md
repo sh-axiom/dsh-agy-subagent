@@ -4,6 +4,11 @@
 
 面向 DeepSeek Harness（DSH）的一次性 Google Antigravity CLI（`agy`）subagent 提供方插件包。本包在 `ctx.subagents` 上注册外部 `agy` 提供方，并通过 `@deepseek-ai/dsh-tool-subagent` 向模型暴露 `subagent_agy` 委派工具。
 
+## 仓库历史
+
+2026-11-29 对公开历史做了一次重写：从文件内容和提交元数据中移除了个人身份与本地绝对路径；
+索引里的每个版本都已重新固定到重写后的提交，安装不受影响。详见 `docs/security/public-repo-audit.md`。
+
 ## 前置条件
 
 - **Node.js**：`>=24.9.0`（当前安装的 DSH 0.2.2-rc.1 要求）

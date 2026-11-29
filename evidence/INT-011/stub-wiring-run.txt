@@ -1,9 +1,0 @@
-$ node scripts/provider-e2e.mjs --cwd <repo> --agy-command <repo>/scripts/fake-agy.mjs
-registered provider: agy | capabilities: {"agentOptions":false,"agentPreset":false,"outputSchema":false,"depthLimit":false} | inheritsParentContext: false
-run id: e0801491-c66d-4301-b444-00bd9a649d5c
-[info] subagent-agy "agy" usage (model=gemini-4-argon-high): {"input_tokens":11,"output_tokens":7,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":18}
-stopReason: completed | elapsed: 0.0s
-output: [{"type":"text","text":"Created e2e.txt and wrote E2E_OK.\n"}]
-disposed
-artifact verified: <repo>/.scratch/e2e/run-roQQ0f/e2e.txt
-E2E OK

@@ -1,4 +1,6 @@
-# ai-native-sdlc settings for the dsh-subagent-agy plugin repo.
+# ai-native-sdlc settings for the dsh-agy-subagent plugin repository.
+# The delivery chain before the 2026-11-29 history sanitization is archived outside this
+# repository (its recorded commit ids no longer exist); the chain starts fresh here.
 version: 1
 profile: lite
 tier_default: auto

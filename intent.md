@@ -1,6 +1,6 @@
-# dsh-subagent-agy — project intent
+# dsh-agy-subagent — project intent
 
-开发 DSH 的 agy 子智能体插件并发布，过程中以 agy 作为子智能体执行任务并记录能力表现
+维护 DSH 的 agy 子智能体插件：历史清理后的新交付链
 
 Requirements and ownership: [intent/index.json](intent/index.json).
 
