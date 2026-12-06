@@ -26,7 +26,7 @@ agy models
 
 ```bash
 # 固定到当前发布提交，安装结果可复现
-dsh plugin --profile <name> add github:sh-axiom/dsh-agy-subagent#b93bb8e7f70da0dcabc30a6057d1b05eb7c64c8a
+dsh plugin --profile <name> add github:sh-axiom/dsh-agy-subagent#<index.json 中 0.1.4 对应的提交>
 ```
 
 由 Electron 应用托管的 profile（例如桌面版）必须由应用自身管理：请在它的“插件”页面安装，
@@ -55,7 +55,7 @@ npm 发布完成后，`dsh plugin --profile <name> add dsh-agy-subagent` 会有�
 1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
 2. 插件 → **发现** → **添加索引源**：
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.1.3）。
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.1.4）。
 
 索引中的版本都固定到发布提交，安装结果可复现：
 

@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 31,
+  "revision": 32,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -2734,6 +2734,39 @@
         "dispositions_sha256": "fbec1276a244d6b51d5db96746ba963a169e6591a8251ac05508b29a1b374ada"
       },
       "sealed_git_revision": "b9bd6ae99edc74de9ac351adfb20e2f5081e07ea"
+    },
+    "INT-103": {
+      "id": "INT-103",
+      "title": "Release 0.1.4 with the corrected default and re-pinned index",
+      "request": "已发布的 0.1.3 仍带失效的默认模型，装到其他主机开箱即失败；需要发 0.1.4 并把索引 pin 到新提交",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R112": "package.json and index.json advertise the same new version, pinned to a full 40-hex commit that exists in the published history, and verify-publish passes",
+        "R113": "The desktop and web profiles install the 0.1.4 pin and their resolved copies report the new default model"
+      },
+      "state": "captured",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-103/intent.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-103.md",
+        "plan": "plans/INT-103.md",
+        "delivery": "delivery/INT-103.md",
+        "feedback": "feedback/INT-103.md",
+        "intent": "intent/INT-103/intent.md",
+        "evidence": "evidence/INT-103/verification.json"
+      },
+      "evidence": {},
+      "feedback": [],
+      "iterations": [],
+      "state_history": [],
+      "revision": 0,
+      "created_at": "2026-12-06T14:08:54.756197+00:00"
     }
   }
 }

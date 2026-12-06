@@ -28,7 +28,7 @@ index below.
 
 ```bash
 # pinned to the current release commit, so the install is reproducible
-dsh plugin --profile <name> add github:sh-axiom/dsh-agy-subagent#b93bb8e7f70da0dcabc30a6057d1b05eb7c64c8a
+dsh plugin --profile <name> add github:sh-axiom/dsh-agy-subagent#<the 0.1.4 commit shown in index.json>
 ```
 
 Profiles owned by the Electron application (for example the desktop app) are managed by the app
@@ -59,7 +59,7 @@ without knowing a commit hash:
 1. Turn on **Custom plugin indexes** (Plugins page → Experimental plugins → More).
 2. Plugins → **Discover** → **Add index source**:
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.1.3).
+3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.1.4).
 
 Versions are pinned to release commits, so an install is reproducible:
 
