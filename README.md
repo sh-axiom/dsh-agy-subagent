@@ -23,11 +23,19 @@ agy models
 
 ## Installation
 
-Add the bundle to a DSH profile:
+This package is **not on npm yet**; install it from this public repository or from the published
+index below.
 
 ```bash
-dsh plugin --profile <name> add dsh-agy-subagent
+# pinned to the current release commit, so the install is reproducible
+dsh plugin --profile <name> add github:sh-axiom/dsh-agy-subagent#b93bb8e7f70da0dcabc30a6057d1b05eb7c64c8a
 ```
+
+Profiles owned by the Electron application (for example the desktop app) are managed by the app
+itself: install from its Plugins page, or use the hosted plugin manager, instead of this CLI.
+
+Once npm publishing completes, `dsh plugin --profile <name> add dsh-agy-subagent` will behave the
+same way.
 
 The bundle ships a `cordis.patch.yml` layer that inserts two host rows:
 
@@ -51,7 +59,7 @@ without knowing a commit hash:
 1. Turn on **Custom plugin indexes** (Plugins page → Experimental plugins → More).
 2. Plugins → **Discover** → **Add index source**:
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. Pick `dsh-agy-subagent` and install the version you want (0.1.0, 0.1.1, or 0.1.2).
+3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.1.3).
 
 Versions are pinned to release commits, so an install is reproducible:
 
@@ -73,7 +81,7 @@ Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configu
 |---|---|---|---|
 | `providerName` | `string` | `'agy'` | Provider name registered on `ctx.subagents`. Must be non-empty and unique per mounted instance. |
 | `command` | `string` | `'agy'` | Executable name or path invoked for each child run. |
-| `model` | `string` | `'gemini-4-argon-high'` | Model ID passed to `agy --model`. Run `agy models` to list available IDs. |
+| `model` | `string` | `'gemini-4-carbon-high'` | Model ID passed to `agy --model`. Run `agy models` to list the IDs **your** CLI version exposes — the catalog changes between releases (`gemini-4-argon-*` disappeared in agy 1.5.25). |
 | `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | Execution permission mode passed to `agy --mode`. |
 | `skipPermissions` | `boolean` | `true` | Passes `--dangerously-skip-permissions` so headless runs can execute tools without interactive approval prompts. |
 | `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
@@ -110,7 +118,7 @@ process is external and one-shot, it does not see the parent conversation:
 - id: subagent-agy
   name: 'dsh-agy-subagent'
   config:
-    model: gemini-4-argon-high
+    model: gemini-4-carbon-high
     mode: plan
     skipPermissions: false
     sandbox: true
@@ -137,7 +145,7 @@ node --test test/
 Optional live integration probe (invokes real `agy` and consumes account quota):
 
 ```bash
-node scripts/probe-agy.mjs --model gemini-4-argon-high
+node scripts/probe-agy.mjs --model gemini-4-carbon-high
 ```
 
 A deterministic wiring test needs no account quota: `scripts/fake-agy.mjs` stands in for the CLI and

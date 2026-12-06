@@ -61,7 +61,7 @@ const pkgPath = join(scratchPkg, 'lib', 'index.js');
 const { scrubbedParentEnv } = await import(
   pathToFileURL(join(scratchPkg, 'node_modules', '@deepseek-ai', 'dsh-subprocess', 'lib', 'index.js')).href
 );
-const model = arg('model', 'gemini-4-argon-high');
+const model = arg('model', 'gemini-4-carbon-high');
 // A stub can stand in for the real CLI, so the wiring can be exercised without account quota.
 const agyCommand = arg('agy-command', 'agy');
 // The provider resolves `command` through the Host seam; the stub reports its own path verbatim.

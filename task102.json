@@ -1,0 +1,110 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-102",
+    "title": "Fix the stale default model and the install instructions",
+    "request": "agy 1.5.25 移除了 gemini-4-argon-*，插件默认模型失效导致开箱即失败；README 的安装主命令指向未发布的 npm 包",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R105": "The shipped default model is one the current agy catalog accepts (gemini-4-carbon-high), overridable via config, and a live end-to-end run through the provider completes with a verified artifact",
+      "R106": "Both READMEs lead with a pinned git install command, state that npm is not published yet, list versions through 0.1.3, and document that the model catalog varies by CLI version"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-102.md",
+    "plan": "plans/INT-102.md",
+    "delivery": "delivery/INT-102.md",
+    "feedback": "feedback/INT-102.md"
+  },
+  "proofs": [
+    {
+      "name": "model-and-e2e",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+      "subjects": [
+        "lib/run.js",
+        "lib/index.js",
+        "lib/types/index.d.ts",
+        "scripts/probe-agy.mjs",
+        "scripts/provider-e2e.mjs",
+        "test/index.test.js",
+        "test/run.test.js",
+        "test/events.test.js",
+        "test/manifest.test.js",
+        "test/wiring.test.js",
+        "README.md",
+        "README.zh.md",
+        "docs/design/plugin-contract.md",
+        "docs/recon/agy-capability-report.md",
+        "evidence/INT-102/live-e2e.txt",
+        "delivery/INT-102.md",
+        "feedback/INT-102.md",
+        "task102.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "1.5.25",
+        "network": "none"
+      },
+      "requirements": [
+        "R105",
+        "R106"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-102/",
+    "task102.json",
+    "lib/run.js",
+    "lib/index.js",
+    "lib/types/index.d.ts",
+    "scripts/probe-agy.mjs",
+    "scripts/provider-e2e.mjs",
+    "test/index.test.js",
+    "README.md",
+    "README.zh.md",
+    "docs/design/plugin-contract.md",
+    "docs/recon/agy-capability-report.md",
+    "spec/INT-102.md",
+    "plans/INT-102.md",
+    "delivery/INT-102.md",
+    "feedback/INT-102.md",
+    "intent/INT-102/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F108",
+      "text": "stale default model fixed and verified live",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-102/live-e2e.txt"
+    },
+    {
+      "id": "F109",
+      "text": "README install docs corrected",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "README.md"
+    },
+    {
+      "id": "F110",
+      "text": "published 0.1.3 keeps the stale default; 0.1.4 needed",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "handled as INT-103"
+    },
+    {
+      "id": "F111",
+      "text": "model catalog drift documented",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "README.md"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

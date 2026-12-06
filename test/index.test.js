@@ -39,7 +39,7 @@ describe('plugin module (apply/Config)', { skip: available ? false : 'run script
   it('resolves defaults through the exported Config schema', async () => {
     const mod = await import(pathToFileURL(prepared).href);
     const resolved = mod.Config({});
-    assert.equal(resolved.model, 'gemini-4-argon-high');
+    assert.equal(resolved.model, 'gemini-4-carbon-high');
     assert.equal(resolved.mode, 'accept-edits');
     assert.equal(resolved.skipPermissions, true);
     assert.equal(resolved.sandbox, false);

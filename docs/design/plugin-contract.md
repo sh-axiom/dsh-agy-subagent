@@ -1,3 +1,7 @@
+<!-- AMENDMENT 2026-12-06: this design record describes the state at design time, when the local
+agy catalog exposed `gemini-4-argon-high`. agy 1.5.25 removed the Argon tiers (only
+`gemini-pro-orchestrator-argon` remains) and added Carbon/Neon. The shipped default is now
+`gemini-4-carbon-high`, verified end-to-end; the rest of this document is unchanged history. -->
 # DSH plugin contract — `agy` one-shot subagent bundle
 
 Status: implementation-ready contract for DSH **0.2.2-rc.1** (as installed).

@@ -13,7 +13,7 @@ export interface Config {
   providerName?: string;
   /** Executable name or path for Google Antigravity CLI (default `agy`). */
   command?: string;
-  /** Model id passed via `--model` (default `gemini-4-argon-high`). */
+  /** Model id passed via `--model` (default `gemini-4-carbon-high`). */
   model?: string;
   /** Agent execution mode passed via `--mode` (default `accept-edits`). */
   mode?: AgyMode;

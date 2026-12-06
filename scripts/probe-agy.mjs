@@ -3,7 +3,7 @@
  * Manual real-agy integration probe (consumes account quota; never run in `node --test`).
  *
  * Usage:
- *   node scripts/probe-agy.mjs --model gemini-4-argon-high [--prompt "..."] [--mode accept-edits]
+ *   node scripts/probe-agy.mjs --model gemini-4-carbon-high [--prompt "..."] [--mode accept-edits]
  */
 
 import { spawn } from 'node:child_process';
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { createAgyStreamCollector } from '../lib/events.js';
 
 function parseArgs(argv) {
-  let model = 'gemini-4-argon-high';
+  let model = 'gemini-4-carbon-high';
   let prompt = 'Reply with exactly: PROBE_OK';
   let mode = 'accept-edits';
   for (let i = 0; i < argv.length; i += 1) {

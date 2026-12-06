@@ -1,3 +1,6 @@
+<!-- FOLLOW-UP 2026-12-06: `gemini-4-argon-high` is no longer in the CLI catalog (agy 1.5.25), so
+that recommendation cannot run on current installations. `gemini-4-carbon-high` is now exposed on
+this account and is the shipped default; its ranking here was not re-benchmarked. -->
 # agy model capability report — Gemini 4 Argon vs Hydrogen
 
 Status: evidence-backed recommendation for the plugin's default model (spec R3).

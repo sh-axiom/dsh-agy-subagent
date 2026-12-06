@@ -1,0 +1,98 @@
+{
+  "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+  "exit_code": 0,
+  "started_at": "2026-12-06T14:08:25.140214+00:00",
+  "finished_at": "2026-12-06T14:08:25.194413+00:00",
+  "stdout": "scan-secrets: 0 total (0 report-only in receipts), 0 new, 0 baseline entries gone, 0 large file(s) skipped\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 1,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R105": "The shipped default model is one the current agy catalog accepts (gemini-4-carbon-high), overridable via config, and a live end-to-end run through the provider completes with a verified artifact",
+    "R106": "Both READMEs lead with a pinned git install command, state that npm is not published yet, list versions through 0.1.3, and document that the model catalog varies by CLI version"
+  },
+  "acceptance_sha256": "221ec4c6daaed5dc05a36d2b012cd7788025547b572e7bc9fd0f7b84101e820e",
+  "spec": "spec/INT-102.md",
+  "spec_sha256": "d31c6696839aaf8c376dcc574206c47bf7730ae22746af35397d91522a579b4d",
+  "subjects": {
+    "README.md": "bff14e3d09c32ed29fdb91465db461d8731d5dafb5407ba74da4ac06845c4fa0",
+    "README.zh.md": "cb31933d640e63ce45b53d305c53e3e9fd2872578cf5721a776bd8d5fe178a66",
+    "delivery/INT-102.md": "9a209af8d7d7693721fada417e583e2363164943d80630a603a69db33f038ef5",
+    "docs/design/plugin-contract.md": "8171810667151c13dcd5627c63b07977df33864b32fc928ec432481d07467143",
+    "docs/recon/agy-capability-report.md": "a9d18622252fb44dfd7c17d42ef7fb5f0acd1334872f2d18a4ca658f31f75bc1",
+    "evidence/INT-102/live-e2e.txt": "6efb8f1a859c2c51a3d090a460c53c32c5f7217fb8916296af80d485af4fafff",
+    "feedback/INT-102.md": "5ffa7bd772c25c2f51f40ef6717e9a443175b0edb82143580ab86ea216bcf1d2",
+    "lib/index.js": "aeff73c75abc5651c7bdfa0c7a24274fa2be7cc280c2ab4c0152dcc394dd0e2e",
+    "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+    "lib/types/index.d.ts": "879ea2239e061f36fb06a067d96e1f05a038f91d993e2030895f9b332130e2c6",
+    "scripts/probe-agy.mjs": "8bb4f7e0dc200c41dd47c34e6cb9825ee1d99efd91a83086a9bb369a4179a76b",
+    "scripts/provider-e2e.mjs": "af508699025b2d5fbaa68cf474354f01db7b09fba77cc0c2f3a0df4c03e196ae",
+    "task102.json": "eab172d146c511b6583982b2e417b77959bc0bdee70d29a23900b269adc1ad87",
+    "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+    "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+    "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+    "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+    "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.agy": "1.5.25",
+    "declared.network": "none",
+    "declared.runtime": "node>=24.9.0"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-102",
+  "scoped_contract": {
+    "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && node scripts/verify-publish.mjs --offline",
+    "requirements": [
+      "R105",
+      "R106"
+    ],
+    "subjects": [
+      "README.md",
+      "README.zh.md",
+      "delivery/INT-102.md",
+      "docs/design/plugin-contract.md",
+      "docs/recon/agy-capability-report.md",
+      "evidence/INT-102/live-e2e.txt",
+      "feedback/INT-102.md",
+      "lib/index.js",
+      "lib/run.js",
+      "lib/types/index.d.ts",
+      "scripts/probe-agy.mjs",
+      "scripts/provider-e2e.mjs",
+      "task102.json",
+      "test/events.test.js",
+      "test/index.test.js",
+      "test/manifest.test.js",
+      "test/run.test.js",
+      "test/wiring.test.js"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": "spec/INT-102.md",
+    "declared_environment": {
+      "agy": "1.5.25",
+      "network": "none",
+      "runtime": "node>=24.9.0"
+    }
+  },
+  "executed_intent_revision": 7,
+  "executed_iteration_id": null,
+  "executed_state": "captured",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

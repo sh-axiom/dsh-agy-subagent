@@ -22,11 +22,17 @@ agy models
 
 ## 安装
 
-将插件包添加到指定的 DSH Profile：
+本包**尚未发布到 npm**，请从本公开仓库或下方索引安装：
 
 ```bash
-dsh plugin --profile <name> add dsh-agy-subagent
+# 固定到当前发布提交，安装结果可复现
+dsh plugin --profile <name> add github:sh-axiom/dsh-agy-subagent#b93bb8e7f70da0dcabc30a6057d1b05eb7c64c8a
 ```
+
+由 Electron 应用托管的 profile（例如桌面版）必须由应用自身管理：请在它的“插件”页面安装，
+或使用应用内置的插件管理器，不要用上面的命令行。
+
+npm 发布完成后，`dsh plugin --profile <name> add dsh-agy-subagent` 会有同样的效果。
 
 插件包内置 `cordis.patch.yml`，会自动插入两条 Host 配置项：
 
@@ -49,7 +55,7 @@ dsh plugin --profile <name> add dsh-agy-subagent
 1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
 2. 插件 → **发现** → **添加索引源**：
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 / 0.1.1 / 0.1.2）。
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.1.3）。
 
 索引中的版本都固定到发布提交，安装结果可复现：
 
@@ -70,7 +76,7 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 |---|---|---|---|
 | `providerName` | `string` | `'agy'` | 注册到 `ctx.subagents` 上的提供方名称，每个挂载实例必须非空且唯一。 |
 | `command` | `string` | `'agy'` | 每次子进程运行调用的 CLI 可执行文件名称或路径。 |
-| `model` | `string` | `'gemini-4-argon-high'` | 传给 `agy --model` 的模型 ID；可通过 `agy models` 查询。 |
+| `model` | `string` | `'gemini-4-carbon-high'` | 传给 `agy --model` 的模型 ID；请用 `agy models` 查看**你本地 CLI 版本**实际提供的 ID —— 目录会随版本变化（agy 1.5.25 已移除 `gemini-4-argon-*`）。 |
 | `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | 传给 `agy --mode` 的代理执行模式。 |
 | `skipPermissions` | `boolean` | `true` | 是否传入 `--dangerously-skip-permissions`，以便在无交互模式下自动放行工具调用。 |
 | `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
@@ -106,7 +112,7 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 - id: subagent-agy
   name: 'dsh-agy-subagent'
   config:
-    model: gemini-4-argon-high
+    model: gemini-4-carbon-high
     mode: plan
     skipPermissions: false
     sandbox: true
@@ -144,7 +150,7 @@ node scripts/verify-publish.mjs
 可选：显式运行真实 `agy` 集成探测脚本（会消耗账号配额）：
 
 ```bash
-node scripts/probe-agy.mjs --model gemini-4-argon-high
+node scripts/probe-agy.mjs --model gemini-4-carbon-high
 ```
 
 安装到 DSH Profile 后，可在插件/工具列表确认 `subagent_agy` 已注册，并发起一次简单委派验证端到端返回文本。
