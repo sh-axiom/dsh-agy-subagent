@@ -1,0 +1,7 @@
+== profiles ==
+web | dep pin: 10760034a3598aede1cfb5cd6fe898c10351c9b5 | installed: 0.1.4
+desktop | dep pin: 10760034a3598aede1cfb5cd6fe898c10351c9b5 | installed: 0.1.4
+
+== installed default model ==
+web: gemini-4-carbon-high
+desktop: gemini-4-carbon-high

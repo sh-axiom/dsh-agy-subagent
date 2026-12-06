@@ -1,0 +1,9 @@
+verify-publish: dsh-agy-subagent@0.1.4
+  ok   manifest declares a bundle patch and a semver version — 0.1.4
+  ok   runtime packages stay documented but optional — 6 peers
+  ok   index pins this version with a full commit — 0.1.4 @ 1076003
+  skip format-1 validation — the DSH validator package is not available here
+  ok   pinned commit is reachable — https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/… → 0.1.4
+  ok   tarball ships the runtime files and nothing accidental — 12 files, 19.2 KiB
+
+verify-publish: all checks passed

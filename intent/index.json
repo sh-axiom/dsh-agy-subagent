@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 32,
+  "revision": 37,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -2746,12 +2746,16 @@
         "R112": "package.json and index.json advertise the same new version, pinned to a full 40-hex commit that exists in the published history, and verify-publish passes",
         "R113": "The desktop and web profiles install the 0.1.4 pin and their resolved copies report the new default model"
       },
-      "state": "captured",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
       "artifacts": {
-        "intent": "intent/INT-103/intent.md"
+        "intent": "intent/INT-103/intent.md",
+        "spec": "spec/INT-103.md",
+        "plan": "plans/INT-103.md",
+        "delivery": "delivery/INT-103.md",
+        "feedback": "feedback/INT-103.md"
       },
       "recommended_paths": {
         "spec": "spec/INT-103.md",
@@ -2761,12 +2765,407 @@
         "intent": "intent/INT-103/intent.md",
         "evidence": "evidence/INT-103/verification.json"
       },
-      "evidence": {},
-      "feedback": [],
-      "iterations": [],
-      "state_history": [],
-      "revision": 0,
-      "created_at": "2026-12-06T14:08:54.756197+00:00"
+      "evidence": {
+        "R112": {
+          "path": "evidence/INT-103/release-consistency-1-1.json",
+          "proof_sha256": "efc5b43094e968b37998e056a8f350abf4f5f782d649125d9da071a89964e97e",
+          "result": "pass",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-12-06T14:11:33.456378+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "efc5b43094e968b37998e056a8f350abf4f5f782d649125d9da071a89964e97e",
+            "started_at": "2026-12-06T14:11:31.470015+00:00",
+            "finished_at": "2026-12-06T14:11:33.418392+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": "IT1",
+            "executed_state": "active"
+          },
+          "applicability": {
+            "contract": {
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R112",
+                "R113"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-103.md",
+                "evidence/INT-103/profiles.txt",
+                "evidence/INT-103/release-check.txt",
+                "feedback/INT-103.md",
+                "index.json",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task103.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-103.md",
+              "declared_environment": {
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R112": "package.json and index.json advertise the same new version, pinned to a full 40-hex commit that exists in the published history, and verify-publish passes",
+                "R113": "The desktop and web profiles install the 0.1.4 pin and their resolved copies report the new default model"
+              },
+              "acceptance_sha256": "e5344e2fe25349b0373670e01cc54a865a84deb40f2df65f6652afee7485afec",
+              "spec": "spec/INT-103.md",
+              "spec_sha256": "a2c10c7d444d89b81adbd370a955b3dd1fd706f942238f57101c1ead963932e2",
+              "subjects": {
+                "README.md": "51e2f6b10dd679ed62a16368cf0d9b22a7f9900445c99f4671b8b20128efda9d",
+                "README.zh.md": "5e48ae65e358d25067b3a7d3ab84197bac87952d48e5916f5667a0e9ee7675b2",
+                "delivery/INT-103.md": "763e994c1729d2ec9e5987274080694160f38aac9378492b94a5bf718abdf823",
+                "evidence/INT-103/profiles.txt": "235cc8ce0549aa2c6b7e235b9682a85c93457f689122b64b6345406a50baea2d",
+                "evidence/INT-103/release-check.txt": "02179d7f9b2932be10dfdb4cdf998f303cc290c48829c5cf02ec4b201b60ea83",
+                "feedback/INT-103.md": "2343513088898f2195840e2e5b20906168b9ae001ca541743682ea94cbf8c439",
+                "index.json": "9ee8e31d87c1e483ec5fcb988d0e9af5d223347c0391de1644de689228783219",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "aeff73c75abc5651c7bdfa0c7a24274fa2be7cc280c2ab4c0152dcc394dd0e2e",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "package.json": "6b1eb8b583331ba30272ccec0462bff135db8078e7eba23a918fd036ca10eda7",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0b66268c06b1561d46ea7606e8fab12b923af843055b2aafa815b619d8e357c0",
+                "task103.json": "d47e298d7a610c3f465dbc20203badf2d10fb17925b3dd1e272a3cc188fe877b",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-06T14:11:33.456388+00:00",
+            "revalidated_at": "2026-12-06T14:11:33.456390+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R113": {
+          "path": "evidence/INT-103/release-consistency-1-1.json",
+          "proof_sha256": "efc5b43094e968b37998e056a8f350abf4f5f782d649125d9da071a89964e97e",
+          "result": "pass",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-12-06T14:11:33.456378+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "efc5b43094e968b37998e056a8f350abf4f5f782d649125d9da071a89964e97e",
+            "started_at": "2026-12-06T14:11:31.470015+00:00",
+            "finished_at": "2026-12-06T14:11:33.418392+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": "IT1",
+            "executed_state": "active"
+          },
+          "applicability": {
+            "contract": {
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R112",
+                "R113"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-103.md",
+                "evidence/INT-103/profiles.txt",
+                "evidence/INT-103/release-check.txt",
+                "feedback/INT-103.md",
+                "index.json",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task103.json",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-103.md",
+              "declared_environment": {
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R112": "package.json and index.json advertise the same new version, pinned to a full 40-hex commit that exists in the published history, and verify-publish passes",
+                "R113": "The desktop and web profiles install the 0.1.4 pin and their resolved copies report the new default model"
+              },
+              "acceptance_sha256": "e5344e2fe25349b0373670e01cc54a865a84deb40f2df65f6652afee7485afec",
+              "spec": "spec/INT-103.md",
+              "spec_sha256": "a2c10c7d444d89b81adbd370a955b3dd1fd706f942238f57101c1ead963932e2",
+              "subjects": {
+                "README.md": "51e2f6b10dd679ed62a16368cf0d9b22a7f9900445c99f4671b8b20128efda9d",
+                "README.zh.md": "5e48ae65e358d25067b3a7d3ab84197bac87952d48e5916f5667a0e9ee7675b2",
+                "delivery/INT-103.md": "763e994c1729d2ec9e5987274080694160f38aac9378492b94a5bf718abdf823",
+                "evidence/INT-103/profiles.txt": "235cc8ce0549aa2c6b7e235b9682a85c93457f689122b64b6345406a50baea2d",
+                "evidence/INT-103/release-check.txt": "02179d7f9b2932be10dfdb4cdf998f303cc290c48829c5cf02ec4b201b60ea83",
+                "feedback/INT-103.md": "2343513088898f2195840e2e5b20906168b9ae001ca541743682ea94cbf8c439",
+                "index.json": "9ee8e31d87c1e483ec5fcb988d0e9af5d223347c0391de1644de689228783219",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "aeff73c75abc5651c7bdfa0c7a24274fa2be7cc280c2ab4c0152dcc394dd0e2e",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "package.json": "6b1eb8b583331ba30272ccec0462bff135db8078e7eba23a918fd036ca10eda7",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0b66268c06b1561d46ea7606e8fab12b923af843055b2aafa815b619d8e357c0",
+                "task103.json": "d47e298d7a610c3f465dbc20203badf2d10fb17925b3dd1e272a3cc188fe877b",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "2b09551e9855de6e3ef822539efa4bedcad0240aba00c962c810c081ecaea76a"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-06T14:11:33.456388+00:00",
+            "revalidated_at": "2026-12-06T14:11:33.456390+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F112",
+          "text": "0.1.4 pinned in the index",
+          "disposition": "resolved",
+          "evidence": "index.json",
+          "evidence_sha256": "9ee8e31d87c1e483ec5fcb988d0e9af5d223347c0391de1644de689228783219",
+          "recorded_at": "2026-12-06T14:11:33.456446+00:00"
+        },
+        {
+          "id": "F113",
+          "text": "web and desktop profiles carry 0.1.4",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-103/profiles.txt",
+          "evidence_sha256": "235cc8ce0549aa2c6b7e235b9682a85c93457f689122b64b6345406a50baea2d",
+          "recorded_at": "2026-12-06T14:11:33.456488+00:00"
+        },
+        {
+          "id": "F114",
+          "text": "desktop app restart needed to load 0.1.4",
+          "disposition": "deferred",
+          "reason": "restarting the desktop application is the user's call",
+          "owner": "user",
+          "recorded_at": "2026-12-06T14:11:33.456491+00:00"
+        },
+        {
+          "id": "F115",
+          "text": "release commit is a bootstrap; the gate runs on the follow-up commit",
+          "disposition": "deferred",
+          "reason": "an index cannot name a commit that does not exist yet",
+          "owner": "lead",
+          "recorded_at": "2026-12-06T14:11:33.456494+00:00"
+        }
+      ],
+      "iterations": [
+        {
+          "id": "IT1",
+          "kind": "verification-failure",
+          "trigger": "flow verification failed",
+          "note": "flow stopped before all current-version proofs passed",
+          "sources": [],
+          "before_state": "captured",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-103/intent.md",
+              "sha256": "5904a0a971fea8692b68de91246f92140a2a1012d5f45c6d9a39ab6d34c77857"
+            },
+            "spec": {
+              "path": "spec/INT-103.md",
+              "sha256": "a2c10c7d444d89b81adbd370a955b3dd1fd706f942238f57101c1ead963932e2"
+            },
+            "plan": {
+              "path": "plans/INT-103.md",
+              "sha256": "1464d0aceccc7c913eab9e554e09a0827f4094f824c6eaaed74511c1f42dc349"
+            },
+            "delivery": {
+              "path": "delivery/INT-103.md",
+              "sha256": "763e994c1729d2ec9e5987274080694160f38aac9378492b94a5bf718abdf823"
+            },
+            "feedback": {
+              "path": "feedback/INT-103.md",
+              "sha256": "2343513088898f2195840e2e5b20906168b9ae001ca541743682ea94cbf8c439"
+            }
+          },
+          "evidence_versions": {},
+          "closed_feedback_snapshot": null,
+          "recorded_at": "2026-12-06T14:11:27.535022+00:00"
+        }
+      ],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "active",
+          "reason": "iteration verification-failure: flow verification failed",
+          "at": "2026-12-06T14:11:27.535027+00:00"
+        },
+        {
+          "from": "active",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-06T14:11:33.458663+00:00"
+        }
+      ],
+      "revision": 14,
+      "created_at": "2026-12-06T14:08:54.756197+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-103.md",
+            "sha256": "a2c10c7d444d89b81adbd370a955b3dd1fd706f942238f57101c1ead963932e2",
+            "attached_at": "2026-12-06T14:11:27.515526+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-103.md",
+            "sha256": "1464d0aceccc7c913eab9e554e09a0827f4094f824c6eaaed74511c1f42dc349",
+            "attached_at": "2026-12-06T14:11:27.515696+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-103.md",
+            "sha256": "763e994c1729d2ec9e5987274080694160f38aac9378492b94a5bf718abdf823",
+            "attached_at": "2026-12-06T14:11:27.515906+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-103.md",
+            "sha256": "2343513088898f2195840e2e5b20906168b9ae001ca541743682ea94cbf8c439",
+            "attached_at": "2026-12-06T14:11:27.516154+00:00"
+          }
+        ]
+      },
+      "transitioned_at": "2026-12-06T14:11:33.458669+00:00",
+      "claim_history": [
+        {
+          "claim_id": "79b45c96fd1a4194a37acf00ff545bc5",
+          "owner": "dsh-agent (lead)",
+          "pid": 1225793,
+          "acquired_at": "2026-12-06T14:11:27.515311+00:00",
+          "expires_at": "2026-12-06T14:26:27.515311+00:00",
+          "outcome": "failed"
+        },
+        {
+          "claim_id": "376217486f1745d6ac3199c8858b445b",
+          "owner": "dsh-agent (lead)",
+          "pid": 1225821,
+          "acquired_at": "2026-12-06T14:11:31.451590+00:00",
+          "expires_at": "2026-12-06T14:26:31.451590+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "88360502b2124c549b82fb20378473d7",
+          "intent_id": "INT-103",
+          "proof_name": "release-consistency",
+          "kind": "code",
+          "requirements": [
+            "R112",
+            "R113"
+          ],
+          "path": "evidence/INT-103/release-consistency-1-1.json",
+          "proof_sha256": "efc5b43094e968b37998e056a8f350abf4f5f782d649125d9da071a89964e97e",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "contract_sha256": "7759ddbc222f303c3d99d69325c07e5e39a187553ab048330acd041c7f079159",
+          "contract": {
+            "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+            "requirements": [
+              "R112",
+              "R113"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-103.md",
+              "evidence/INT-103/profiles.txt",
+              "evidence/INT-103/release-check.txt",
+              "feedback/INT-103.md",
+              "index.json",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "package.json",
+              "scripts/scan-secrets.mjs",
+              "scripts/verify-publish.mjs",
+              "task103.json",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-103.md",
+            "declared_environment": {
+              "network": "index pin reachability only",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-06T14:11:31.470015+00:00",
+          "finished_at": "2026-12-06T14:11:33.418392+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-06T14:11:33.450524+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-103/release-consistency-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-06T14:11:33.456401+00:00"
+          }
+        }
+      ],
+      "pending_executions": []
     }
   }
 }
