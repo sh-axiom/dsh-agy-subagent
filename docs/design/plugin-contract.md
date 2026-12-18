@@ -1,3 +1,9 @@
+<!-- AMENDMENT 2026-12-18 (alignment with the official providers, release 0.4.0): `model` is
+optional again (omitted inherits agy settings), `skipPermissions` defaults to false and permission
+requests are denied unless explicitly enabled, the ACP run is published only after the handshake
+and optional `thought_level`/model/mode application, diagnostics carry a fixed `category` while
+product-authored text stays in the host log, and agent/thoughtLevel/mcpServers were added. The
+original design below describes the 0.2.2-rc.1 baseline. -->
 <!-- AMENDMENT 2026-12-18 (compatibility): the manifest described below targets DSH 0.2.2-rc.1.
 Release 0.3.0 widens `engines.dsh` to `^0.2.2-rc.1 || ^0.3.0-rc.2` and the peer ranges to the
 same two runtime lines after checking the 0.3.0-rc.2 runtime exports and the upgrade guides from

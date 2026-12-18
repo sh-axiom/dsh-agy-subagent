@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { MAX_PROMPT_BYTES, startAgyRun } from '../lib/run.js';
+import { buildAgyArgv, MAX_PROMPT_BYTES, startAgyRun } from '../lib/run.js';
 
 function createFakeChild({ autoWaitForExit = true } = {}) {
   const stdout = new EventEmitter();
@@ -135,6 +135,18 @@ function makeBaseSpec(spawn, overrides = {}) {
     ...overrides,
   };
 }
+
+describe('buildAgyArgv (print transport)', () => {
+  it('omits an unset model and maps new options to CLI flags', () => {
+    assert.deepEqual(buildAgyArgv('hi', {}), [
+      'agy', '-p', 'hi', '--output-format', 'stream-json', '--mode', 'accept-edits',
+    ]);
+    assert.deepEqual(
+      buildAgyArgv('hi', { model: 'm1', mode: 'default', agent: 'reviewer', thoughtLevel: 'high' }),
+      ['agy', '-p', 'hi', '--output-format', 'stream-json', '--model', 'm1', '--agent', 'reviewer', '--effort', 'high'],
+    );
+  });
+});
 
 describe('startAgyRun', () => {
   it('rejects empty, non-text, or blank prompts before calling spawn', async () => {
@@ -409,7 +421,7 @@ describe('startAgyRun', () => {
     assert.deepEqual(usages, [{ input_tokens: 7, output_tokens: 3, total_tokens: 10 }]);
   });
 
-  it('surfaces the CLI one-line error as a bounded safe diagnostic', async () => {
+  it('classifies a CLI quota error as limit and keeps product text out of the diagnostic', async () => {
     const controller = new AbortController();
     const fake = createFakeChild();
     const handle = await startAgyRun(
@@ -431,8 +443,9 @@ describe('startAgyRun', () => {
 
     assert.equal(result.stopReason, 'error');
     assert.match(result.diagnostic, /finished: error/);
-    assert.match(result.diagnostic, /cli: Individual quota reached/);
-    assert.equal(result.diagnostic.includes('Resets in'), false); // first line only
+    assert.match(result.diagnostic, /category: limit/);
+    assert.equal(result.diagnostic.includes('Individual quota reached'), false);
+    assert.equal(result.diagnostic.includes('Resets in'), false);
     assert.ok(Buffer.byteLength(result.diagnostic, 'utf8') <= 4096);
   });
 

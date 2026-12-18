@@ -2,7 +2,10 @@ import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
 
 /** Supported execution modes for Google Antigravity CLI (`--mode` / ACP `session/set_mode`). */
-export type AgyMode = 'auto' | 'accept-edits' | 'plan';
+export type AgyMode = 'default' | 'auto' | 'accept-edits' | 'plan';
+
+/** Supported reasoning levels (ACP `thought_level` / print `--effort`). */
+export type AgyThoughtLevel = 'low' | 'medium' | 'high' | 'xhigh';
 
 /** Wire protocol used to drive the CLI. */
 export type AgyTransport = 'acp' | 'print';
@@ -16,13 +19,19 @@ export interface Config {
   providerName?: string;
   /** Executable name or path for Google Antigravity CLI (default `agy`). */
   command?: string;
-  /** Model id passed via `--model` (default `gemini-4-carbon-high`). */
+  /** Optional model id; omitted inherits agy's native model selection. When set it is validated against the session's catalogue. */
   model?: string;
   /** Agent execution mode passed via `--mode` or ACP `session/set_mode` (default `accept-edits`). */
   mode?: AgyMode;
+  /** Optional agy agent selected via `--agent`. */
+  agent?: string;
+  /** Optional reasoning level (ACP `thought_level` / print `--effort`). */
+  thoughtLevel?: AgyThoughtLevel;
+  /** ACP-only per-session MCP server definitions passed to `session/new` (default `[]`). */
+  mcpServers?: Array<Record<string, unknown>>;
   /** Wire protocol: ACP over `agy acp --stdio`, or the legacy one-shot print mode (default `acp`). */
   transport?: AgyTransport;
-  /** Pass `--dangerously-skip-permissions` to auto-approve tool calls in headless runs (default `true`). */
+  /** Pass `--dangerously-skip-permissions` and auto-approve ACP permission requests (default `false`; unattended approvals are denied). */
   skipPermissions?: boolean;
   /** Pass `--sandbox` to run with terminal restrictions enabled (default `false`). */
   sandbox?: boolean;

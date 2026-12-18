@@ -79,22 +79,25 @@ manager still tries to (older releases did), upgrade to 0.1.3 or later — the e
 |---|---|---|
 | Child command | `agy acp --stdio` | `agy -p <prompt> --output-format stream-json` |
 | Prompt transport | JSON-RPC `session/prompt` over stdio | process argument list |
-| Handshake | `initialize` → `session/new` → `session/set_model` → `session/set_mode` → `session/prompt` | none |
+| Handshake | `initialize` → `session/new` → `session/set_model` (only when `model` is set) → `session/set_mode` → optional `session/set_config_option` (`thought_level`) → `session/prompt` | none |
 | Streaming | `session/update` notifications (`agent_message_chunk`, `agent_thought_chunk`, `tool_call`, …) | `init` / `step_update` / `result` lines |
-| Model selection | validated against the session's `availableModels`, then `session/set_model` | `--model` flag |
-| Approvals | answers `session/request_permission` | `--dangerously-skip-permissions` |
+| Model selection | optional: when `model` is set, validated against `availableModels` then `session/set_model`; omitted leaves agy's own choice | `--model` only when set |
+| Approvals | answers `session/request_permission`: allows only when `skipPermissions: true`, otherwise denies | `--dangerously-skip-permissions` when `skipPermissions: true` |
 | Cancellation | `session/cancel` notification | process termination |
 
 Two consequences worth knowing:
 
+- **The run is published only after the ACP session is ready.** Handshake, model, mode and thought
+  level are validated before `start()` returns a run; a failure rejects the start instead of
+  producing an error run.
 - **A model the CLI does not offer fails fast.** ACP sessions advertise their catalog, so a stale
-  `model` value is reported as an error naming the offered ids instead of silently running another
+  `model` value is reported at startup with the offered ids instead of silently running another
   model.
 - **Account limits arrive as ordinary text.** `agy` reports `quota reached` as a normal agent
   message with `stopReason: end_turn`; this provider recognises that shape and reports it as
-  `stopReason: error` rather than a successful empty delegation.
+  `stopReason: error` with `category: limit` rather than a successful empty delegation.
 
-Print mode is still supported and unchanged for anyone who pins `transport: 'print'`.
+Print mode is still supported for anyone who pins `transport: 'print'`.
 
 ## Configuration
 
@@ -104,10 +107,13 @@ Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configu
 |---|---|---|---|
 | `providerName` | `string` | `'agy'` | Provider name registered on `ctx.subagents`. Must be non-empty and unique per mounted instance. |
 | `command` | `string` | `'agy'` | Executable name or path invoked for each child run. |
-| `model` | `string` | `'gemini-4-carbon-high'` | Model ID passed to `agy --model`. Run `agy models` to list the IDs **your** CLI version exposes — the catalog changes between releases (`gemini-4-argon-*` disappeared in agy 1.5.25). |
-| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | Execution mode: `--mode` in print mode, ACP `session/set_mode` in ACP mode. |
+| `model` | `string` | — (inherit agy) | Optional model ID. When set, it is validated against the session's `availableModels` and applied via `session/set_model` (ACP) or `--model` (print). Omitted leaves agy's own model selection in force. |
+| `mode` | `'default' \| 'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | Execution mode. ACP: `session/set_mode`; print: `--mode` (`default` omits the flag). |
+| `agent` | `string` | — | Optional agy agent selected via `--agent`. |
+| `thoughtLevel` | `'low' \| 'medium' \| 'high' \| 'xhigh'` | — | Optional reasoning level. ACP: `session/set_config_option` (`thought_level`); print: `--effort`. |
+| `mcpServers` | `object[]` | `[]` | ACP only: per-session MCP server definitions passed to `session/new`. |
 | `transport` | `'acp' \| 'print'` | `'acp'` | Wire protocol. `acp` runs `agy acp --stdio` and speaks the Agent Client Protocol; `print` runs the legacy one-shot `agy -p … --output-format stream-json`. |
-| `skipPermissions` | `boolean` | `true` | Passes `--dangerously-skip-permissions` so headless runs can execute tools without interactive approval prompts. |
+| `skipPermissions` | `boolean` | `false` | When true, passes `--dangerously-skip-permissions` and auto-approves ACP permission requests. Off by default: unattended permission requests are denied. |
 | `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
 | `addDirs` | `string[]` | `[]` | Additional workspace directories passed via repeated `--add-dir` flags. |
 | `env` | `Record<string, string>` | `{}` | Explicit child environment entries layered over the scrubbed parent environment. |
@@ -162,7 +168,7 @@ node --test test/
 ```
 
 ```bash
-node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs
+node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/probe-agy.mjs
 node --test test/
 ```
 
@@ -187,22 +193,23 @@ After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the 
 
 ## Security Notes
 
-- **`skipPermissions` defaults to `true`**: In headless `-p` mode, `agy` otherwise runs under `request-review` and denies file writes and commands. Because DSH out-of-process subagents have no interactive human approval bridge, `skipPermissions: true` (`--dangerously-skip-permissions`) is enabled by default so implementation tasks can succeed. For untrusted or read-only tasks, explicitly set `skipPermissions: false`, `mode: 'plan'`, or `sandbox: true`.
-- **Safe bounded diagnostics**: Failure diagnostics returned to the parent Session are bounded to 4096 UTF-8 bytes and report only safe structured facts (`stage`, `status`, `denied_actions` names, exit code/signal, malformed line count, and stderr byte count). Prompt text, file contents, raw stderr output, and environment values are never echoed into diagnostics.
+- **Unattended approval is denied by default**: there is no human approval bridge for an out-of-process subagent. With `skipPermissions: false` (the default), ACP `session/request_permission` requests are answered with the reject option and unknown client requests fail the run. Set `skipPermissions: true` only for trusted tasks; it enables `--dangerously-skip-permissions` (print) and auto-approves ACP permission requests.
+- **Fixed-fact diagnostics**: failure diagnostics returned to the parent Session are bounded to 4096 UTF-8 bytes and contain only fixed facts (`stage`, `category`, `reason`, status/stop/finished, mode/model, exit code/signal, counters). Product-authored text (CLI error lines, answers, tool titles) is written to the host log and never into the parent-visible diagnostic; prompt text, file contents and environment values are never echoed.
 - **Credential isolation**: Child processes start from the subprocess service's scrubbed environment before applying `config.env`.
 - **No `--log-file` override**: the provider deliberately leaves the CLI's default log location alone. A per-run
   log file inside the caller's workspace would pollute the delegated repository, and the DSH host process (unlike
   a sandboxed shell) can write the CLI's own state directory. If your deployment needs isolated logs, set
   `env`/`HOME` for the child instead.
-- **Bounded stdout**: one stdout line is capped at 1088 KiB (oversized lines are dropped and counted), and
-  partial assistant text retained as a fallback is capped at 1 MiB (1,048,576 characters).
-- **Prompt on argv**: the task travels as one process argument (`agy -p <prompt>`), so it is visible to
-  same-user process inspection while the child runs; the prompt is capped at 120 KiB, below the measured
-  execve argument boundary. `agy` offers no stdin prompt transport for print mode.
+- **Bounded streams**: print mode caps one stdout line at 1088 KiB (oversized lines are dropped and counted) and retained fallback text at 1 MiB; ACP mode caps one JSON-RPC frame at 8 MiB.
+- **Prompt transport**: print mode passes the task as one process argument (`agy -p <prompt>`, visible to same-user process inspection while the child runs; capped at 120 KiB). ACP mode carries the prompt in JSON-RPC over the child's stdio pipes, so it does not appear on the command line.
 
 ## Limitations
 
-- **One-shot execution**: Every call spawns a fresh `agy -p` child process (`inheritsParentContext = false`, `NO_START_CAPABILITIES`). Follow-up messages (`send_message`), conversation resume, and session persistence are not supported.
+- **One-shot execution**: Every call starts a fresh `agy` child (`inheritsParentContext = false`, `NO_START_CAPABILITIES`). Follow-up messages (`send_message`), conversation resume and session continuation are not supported.
+- **agy keeps its own conversation history**: measured on agy 1.6.0, `session/new` creates a saved conversation whose id equals the ACP `sessionId`, and `session/close` does not remove it; neither the ACP protocol nor `agy acp --help` offers an ephemeral switch. The provider documents this instead of deleting user data; clean it manually with `agy conversations clean <sessionId> --yes`.
 - **Text-only prompts**: Requests containing empty prompts or non-text content blocks are rejected before spawning. Multi-block text prompts are concatenated with blank lines (`\n\n`).
-- **`stream-json` transport only**: Runs strictly use `agy -p <prompt> --output-format stream-json`.
+- **Two transports**: ACP (`agy acp --stdio`) is the default; `transport: 'print'` keeps the legacy one-shot `agy -p <prompt> --output-format stream-json` path.
+- **No wall-clock timeout for ACP** (the official providers have the same limitation); `printTimeoutMs` applies to print mode only. The caller cancels long work, and files changed before cancellation are not rolled back.
+- **No human approval path**: unattended permission and elicitation requests are denied; see Security Notes.
 - **No parent-enforced start capabilities**: `agentOptions`, `agentPreset`, `outputSchema`, and harness-side `maxDepth` are unsupported; the tool configuration uses `maxDepth: provider-managed`.
+- **Optional choices are validated when set**: a `model` or `thoughtLevel` value the CLI does not offer fails at startup with the offered values; omitting them inherits agy's settings.

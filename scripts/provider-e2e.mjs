@@ -68,12 +68,29 @@ const pkgPath = join(scratchPkg, 'lib', 'index.js');
 const { scrubbedParentEnv } = await import(
   pathToFileURL(join(scratchPkg, 'node_modules', '@deepseek-ai', 'dsh-subprocess', 'lib', 'index.js')).href
 );
-const model = arg('model', 'gemini-4-carbon-high');
+// Optional: omitted leaves agy's native model selection in force (the provider default).
+const model = arg('model', undefined);
 // A stub can stand in for the real CLI, so the wiring can be exercised without account quota.
 const agyCommand = arg('agy-command', 'agy');
 // The provider resolves `command` through the Host seam; the stub reports its own path verbatim.
 const transport = arg('transport', 'acp');
-const providerConfig = { model, mode: 'accept-edits', transport, skipPermissions: true, disposeGraceMs: 3000 };
+const skipPermissions = arg('skip-permissions', 'false') === 'true';
+const agent = arg('agent', undefined);
+const thoughtLevel = arg('thought-level', undefined);
+const mcpServers = [];
+for (let i = 0; i < process.argv.length; i += 1) {
+  if (process.argv[i] === '--mcp-server' && process.argv[i + 1]) mcpServers.push(JSON.parse(process.argv[i + 1]));
+}
+const providerConfig = {
+  ...(model === undefined ? {} : { model }),
+  ...(agent === undefined ? {} : { agent }),
+  ...(thoughtLevel === undefined ? {} : { thoughtLevel }),
+  ...(mcpServers.length > 0 ? { mcpServers } : {}),
+  mode: 'accept-edits',
+  transport,
+  skipPermissions,
+  disposeGraceMs: 3000,
+};
 
 const prompt = arg('prompt', 'Create a file named e2e.txt containing exactly E2E_OK, then run `cat e2e.txt` and report its stdout.');
 
@@ -136,11 +153,18 @@ console.log('registered provider:', provider.name, '| capabilities:', JSON.strin
 
 const controller = new AbortController();
 const started = Date.now();
-const run = await provider.start({
-  cwd: workdir,
-  prompt: [{ type: 'text', text: prompt }],
-  signal: controller.signal,
-});
+let run;
+try {
+  run = await provider.start({
+    cwd: workdir,
+    prompt: [{ type: 'text', text: prompt }],
+    signal: controller.signal,
+  });
+} catch (error) {
+  // Startup failures (handshake / config validation) are thrown before a run is published.
+  console.log('start failure:', error?.message ?? error);
+  process.exit(1);
+}
 console.log('run id:', run.id);
 const result = await run.result;
 console.log('stopReason:', result.stopReason, '| elapsed:', ((Date.now() - started) / 1000).toFixed(1) + 's');

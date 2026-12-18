@@ -1,0 +1,28 @@
+== tests ==
+prepared .scratch/e2e-pkg
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+
+== ACP stub, no model configured (inherits CLI model) ==
+stopReason: completed | elapsed: 0.0s
+artifact verified: <repo>/.scratch/e2e/run-2nV1Hx/e2e.txt
+
+== permission request with default skipPermissions=false ==
+[warn] subagent-agy: ACP permission decision: denied a permission request (no interactive approval path)
+output: [{"type":"text","text":"permission outcome: reject-once\nWriting e2e.txt…\nCreated e2e.txt and wrote E2E_OK.\n"}]
+
+== permission request with skipPermissions=true ==
+output: [{"type":"text","text":"permission outcome: allow-once\nWriting e2e.txt…\nCreated e2e.txt and wrote E2E_OK.\n"}]
+
+== unoffered model fails at start ==
+start failure: subagent-agy: Subagent failure (product: agy; transport: acp; stage: session/set_model; category: invalid-request; reason: configured model is not offered; offered: gemini-4-carbon-high, gemini-4-neon-high, gemini-4-hydrogen-high; mode: default; model: bad-model)
+
+== thought level + MCP servers ==
+registered provider: agy | capabilities: {"agentOptions":false,"agentPreset":false,"outputSchema":false,"depthLimit":false} | inheritsParentContext: false
+stopReason: completed | elapsed: 0.0s
+output: [{"type":"text","text":"mcp servers: [{\"name\":\"demo\",\"command\":\"echo\"}]\nWriting e2e.txt…\nCreated e2e.txt and wrote E2E_OK.\n"}]
+
+== print quota category ==
+[warn] subagent-agy: CLI failure detail: Individual quota reached. Please upgrade your subscription.
+diagnostic: Subagent failure (product: agy; transport: print; stage: result; category: limit; status: ERROR; finished: error)

@@ -27,9 +27,12 @@ if (!process.argv.includes('acp') || !process.argv.includes('--stdio')) {
 
 const MODELS = ['gemini-4-carbon-high', 'gemini-4-neon-high', 'gemini-4-hydrogen-high'];
 const MODES = ['default', 'accept-edits', 'auto', 'plan'];
+const THOUGHT_LEVELS = ['low', 'medium', 'high', 'xhigh'];
 const sessionId = `fake-acp-${String(process.pid)}`;
 let modelId = 'gemini-4-neon-high';
 let modeId = 'default';
+let thoughtLevel = 'high';
+let receivedMcpServers = [];
 let promptAllowedByUser = false;
 
 function send(frame) {
@@ -114,6 +117,7 @@ function handle(line) {
       });
       return;
     case 'session/new':
+      receivedMcpServers = Array.isArray(frame.params?.mcpServers) ? frame.params.mcpServers : [];
       reply({
         sessionId,
         models: {
@@ -126,6 +130,12 @@ function handle(line) {
         },
         configOptions: [
           { id: 'model', type: 'select', currentValue: 'gemini-4-neon', options: [] },
+          {
+            id: 'thought_level',
+            type: 'select',
+            currentValue: thoughtLevel,
+            options: THOUGHT_LEVELS.map((value) => ({ value, name: value })),
+          },
         ],
       });
       return;
@@ -147,6 +157,14 @@ function handle(line) {
       notify({ sessionUpdate: 'current_mode_update', currentModeId: modeId });
       reply({});
       return;
+    case 'session/set_config_option':
+      if (frame.params?.configId !== 'thought_level' || !THOUGHT_LEVELS.includes(frame.params?.value)) {
+        fail(-32602, `Unknown config option or value: ${String(frame.params?.configId)}=${String(frame.params?.value)}`);
+        return;
+      }
+      thoughtLevel = frame.params.value;
+      reply({ configOptions: [] });
+      return;
     case 'session/prompt':
       void runPrompt(frame);
       return;
@@ -164,6 +182,10 @@ async function runPrompt(frame) {
   if (prompt.includes('FAKE_PERMISSION')) {
     const option = await requestPermission('write e2e.txt');
     chunk(`permission outcome: ${String(option)}\n`);
+  }
+
+  if (prompt.includes('FAKE_MCP')) {
+    chunk(`mcp servers: ${JSON.stringify(receivedMcpServers)}\n`);
   }
 
   if (prompt.includes('FAKE_QUOTA')) {

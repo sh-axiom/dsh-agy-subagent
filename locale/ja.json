@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "agy（Antigravity CLI）サブエージェント",
+    "description": "Google Antigravity CLI（agy）のネイティブな認証と設定を使ってタスクを 1 つ委任します。"
+  }
+}

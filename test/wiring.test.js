@@ -40,6 +40,8 @@ describe('provider wiring against a deterministic stub', { skip: available ? fal
     assert.ok(failed, 'the stub must make the run fail');
     const output = `${failed.stdout ?? ''}${failed.stderr ?? ''}`;
     assert.match(output, /stopReason: error/);
-    assert.match(output, /cli: Individual quota reached/);
+    // Fixed diagnostic category; product-authored CLI text stays out of the parent-visible diagnostic.
+    assert.match(output, /category: limit/);
+    assert.match(output, /transport: print/);
   });
 });

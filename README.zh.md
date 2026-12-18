@@ -74,18 +74,19 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 |---|---|---|
 | 子进程命令 | `agy acp --stdio` | `agy -p <prompt> --output-format stream-json` |
 | 提示词传输 | JSON-RPC `session/prompt`（stdio） | 命令行参数 |
-| 握手 | `initialize` → `session/new` → `session/set_model` → `session/set_mode` → `session/prompt` | 无 |
+| 握手 | `initialize` → `session/new` → `session/set_model`（仅配置了 `model` 时）→ `session/set_mode` → 可选 `session/set_config_option`（`thought_level`）→ `session/prompt` | 无 |
 | 流式事件 | `session/update` 通知（`agent_message_chunk`、`agent_thought_chunk`、`tool_call`…） | `init` / `step_update` / `result` 行 |
-| 选模型 | 先按会话的 `availableModels` 校验，再 `session/set_model` | `--model` 参数 |
-| 授权 | 应答 `session/request_permission` | `--dangerously-skip-permissions` |
+| 选模型 | 可选：配置了 `model` 时先按 `availableModels` 校验再 `session/set_model`；未配置则沿用 agy 自身选择 | 仅配置时传 `--model` |
+| 授权 | 应答 `session/request_permission`：仅 `skipPermissions: true` 时允许，否则拒绝 | `skipPermissions: true` 时传 `--dangerously-skip-permissions` |
 | 取消 | `session/cancel` 通知 | 终止进程 |
 
 两个值得注意的后果：
 
-- **模型不存在会立即失败**：ACP 会话会公布可用模型目录，过期的 `model` 会被报成错误并列出可用 ID，而不是悄悄换成一个别的模型跑。
-- **额度上限是以普通文本返回的**：`agy` 把 `quota reached` 当作正常 agent 消息并给 `stopReason: end_turn`；本插件识别这种形态，报成 `stopReason: error`，不会伪装成一次成功的空委派。
+- **ACP 会话就绪后才发布 run**：握手、模型、模式与思考强度都在 `start()` 返回前校验；失败会拒绝启动，而不是产出一次 error run。
+- **模型不存在会立即失败**：ACP 会话会公布可用模型目录，过期的 `model` 会在启动阶段报错并列出可用 ID，而不是悄悄换成一个别的模型跑。
+- **额度上限是以普通文本返回的**：`agy` 把 `quota reached` 当作正常 agent 消息并给 `stopReason: end_turn`；本插件识别这种形态，报成 `stopReason: error` 且 `category: limit`，不会伪装成一次成功的空委派。
 
-需要旧行为的话，固定 `transport: 'print'` 即可，print 路径保持不变。
+需要旧行为的话，固定 `transport: 'print'` 即可。
 
 ## 配置
 
@@ -95,10 +96,13 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 |---|---|---|---|
 | `providerName` | `string` | `'agy'` | 注册到 `ctx.subagents` 上的提供方名称，每个挂载实例必须非空且唯一。 |
 | `command` | `string` | `'agy'` | 每次子进程运行调用的 CLI 可执行文件名称或路径。 |
-| `model` | `string` | `'gemini-4-carbon-high'` | 传给 `agy --model` 的模型 ID；请用 `agy models` 查看**你本地 CLI 版本**实际提供的 ID —— 目录会随版本变化（agy 1.5.25 已移除 `gemini-4-argon-*`）。 |
-| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | 执行模式：print 模式走 `--mode`，ACP 模式走 `session/set_mode`。 |
+| `model` | `string` | —（继承 agy） | 可选的模型 ID。配置后先按会话 `availableModels` 校验，再通过 `session/set_model`（ACP）或 `--model`（print）应用；不配置则沿用 agy 自身模型选择。 |
+| `mode` | `'default' \| 'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | 执行模式。ACP：`session/set_mode`；print：`--mode`（`default` 不传该参数）。 |
+| `agent` | `string` | — | 可选的 agy agent，通过 `--agent` 指定。 |
+| `thoughtLevel` | `'low' \| 'medium' \| 'high' \| 'xhigh'` | — | 可选思考强度。ACP：`session/set_config_option`（`thought_level`）；print：`--effort`。 |
+| `mcpServers` | `object[]` | `[]` | 仅 ACP：传给 `session/new` 的会话级 MCP 服务器定义。 |
 | `transport` | `'acp' \| 'print'` | `'acp'` | 通信协议：`acp` 启动 `agy acp --stdio` 并讲 Agent Client Protocol；`print` 走旧的 `agy -p … --output-format stream-json`。 |
-| `skipPermissions` | `boolean` | `true` | 是否传入 `--dangerously-skip-permissions`，以便在无交互模式下自动放行工具调用。 |
+| `skipPermissions` | `boolean` | `false` | 为 true 时传入 `--dangerously-skip-permissions` 并自动批准 ACP 权限请求。默认关闭：无交互审批的权限请求一律拒绝。 |
 | `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
 | `addDirs` | `string[]` | `[]` | 附加工作区目录列表，将映射为重复的 `--add-dir` 参数。 |
 | `env` | `Record<string, string>` | `{}` | 叠加在已清理凭证的父环境变量之上的显式子进程环境变量。 |
@@ -154,7 +158,7 @@ node --test test/
 运行语法检查与单元测试（不调用真实 `agy`，不依赖外部 DSH 安装包）：
 
 ```bash
-node --check lib/events.js lib/run.js lib/index.js scripts/probe-agy.mjs
+node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/probe-agy.mjs
 node --test test/
 ```
 
@@ -177,17 +181,20 @@ node scripts/probe-agy.mjs --model gemini-4-carbon-high
 
 ## 安全说明
 
-- **`skipPermissions` 默认为 `true`**：在无头 `-p` 模式下，如果未跳过权限检查，`agy` 默认处于 `request-review` 模式并会拒绝文件写入与命令执行。由于外部一次性 subagent 无法在 DSH 中交互式确认审批，默认开启 `--dangerously-skip-permissions` 以保证实施类子任务可运行。对于只读或不受信任的任务，请显式配置 `skipPermissions: false`、`mode: 'plan'` 或 `sandbox: true`。
-- **安全且受限的诊断信息**：返回给父会话的失败诊断严格限制在 4096 UTF-8 字节以内，仅包含结构化状态信息（阶段、状态、`denied_actions` 名称、退出码/信号、畸形行计数、stderr 字节数），绝不包含提示词文本、文件内容、原始 stderr 内容或环境变量值。
-- **凭证隔离**：子进程默认从已清理敏感变量的环境启动，仅注入显式配置的 `env`。
-
-- **stdout 有界**：单行上限 1088 KiB（超长行被丢弃并计数），保留的助手文本兜底上限 1 MiB（1,048,576 字符）。
-- **提示词在 argv**：任务以单个进程参数传给 `agy -p <prompt>`，子进程运行期间同用户的其他进程可见；提示词上限
-  120 KiB，低于实测的 execve 参数上限。`agy` 的 print 模式不提供 stdin 方式传入提示词。
+- **默认不自动批准**：外部一次性 subagent 没有交互式人工审批通道。`skipPermissions: false`（默认）时，ACP 的 `session/request_permission` 一律选择拒绝，未知客户端请求会让本次运行失败。只有受信任的任务才显式设 `skipPermissions: true`——它会开启 `--dangerously-skip-permissions`（print）并自动批准 ACP 权限请求。
+- **固定事实诊断**：返回给父会话的失败诊断限制在 4096 UTF-8 字节，仅包含固定事实（`stage`、`category`、`reason`、status/stop/finished、mode/model、退出码/信号、计数器）。产品自撰文本（CLI 错误行、回答、工具标题）只写 host 日志，不进父会话可见诊断；提示词文本、文件内容与环境变量值绝不回显。
+- **凭证隔离**：子进程从已清理敏感变量的环境启动，仅注入显式配置的 `env`。
+- **不覆盖 `--log-file`**：provider 保留 CLI 默认日志位置；把日志写进调用方工作区会污染仓库，而宿主进程本身可以写 CLI 状态目录。需要隔离时通过 `env`/`HOME` 配置子进程。
+- **流有界**：print 模式单行上限 1088 KiB（超长行丢弃并计数），保留兜底文本上限 1 MiB；ACP 模式单帧上限 8 MiB。
+- **提示词传输**：print 模式把任务作为单个进程参数传给 `agy -p <prompt>`（同用户进程可见；上限 120 KiB）；ACP 模式把提示词放在子进程 stdio 的 JSON-RPC 里，不出现在命令行上。
 
 ## 已知限制
 
-- **仅支持一次性执行**：每次调用均启动全新 `agy -p` 子进程（`inheritsParentContext = false`，`NO_START_CAPABILITIES`），不支持追加消息（`send_message`）、会话恢复或跨轮续接。
-- **仅支持纯文本提示词**：空提示词或包含非文本内容块的请求会在启动进程前被拒绝；多段文本块以空行（`\n\n`）拼接。
-- **仅使用 `stream-json` 传输**：固定通过 `agy -p <prompt> --output-format stream-json` 执行并解析事件流。
-- **不支持共享启动扩展能力**：不支持 `agentOptions`、`agentPreset`、`outputSchema` 与宿主侧 `maxDepth`，工具配置固定使用 `maxDepth: provider-managed`。
+- **仅支持一次性执行**：每次调用启动全新 `agy` 子进程（`inheritsParentContext = false`，`NO_START_CAPABILITIES`）；不支持追加消息（`send_message`）、会话恢复或续接。
+- **agy 会保留自己的会话历史**：在 agy 1.6.0 实测，`session/new` 会创建一条已保存会话（其 ID 等于 ACP 的 `sessionId`），且 `session/close` 不会删除它；ACP 协议与 `agy acp --help` 都没有禁用持久化的开关。provider 选择记录该事实而不擅自删除用户数据；可用 `agy conversations clean <sessionId> --yes` 手动清理。
+- **仅支持纯文本提示词**：空提示词或非文本内容块在启动前被拒绝；多段文本以空行（`\n\n`）拼接。
+- **两种传输**：默认 ACP（`agy acp --stdio`）；`transport: 'print'` 保留旧的一次性 `agy -p <prompt> --output-format stream-json` 路径。
+- **ACP 没有墙钟超时**（官方 provider 同样如此）；`printTimeoutMs` 只对 print 生效。长任务由调用方取消，取消前已发生的文件改动不会回滚。
+- **没有人工审批通道**：无交互的权限/elicitation 请求一律拒绝；见安全说明。
+- **不支持共享启动扩展能力**：不支持 `agentOptions`、`agentPreset`、`outputSchema` 与宿主侧 `maxDepth`，工具配置固定为 `maxDepth: provider-managed`。
+- **可选值会被校验**：配置了 CLI 不提供的 `model` 或 `thoughtLevel` 时，启动阶段失败并列出可用值；不配置则沿用 agy 自身设置。

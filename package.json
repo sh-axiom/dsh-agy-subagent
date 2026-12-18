@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-subagent",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "One-shot Google Antigravity CLI (agy) subagent provider for DeepSeek Harness",
   "publishConfig": {
     "access": "public"
@@ -32,6 +32,10 @@
     "LICENSE"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sh-axiom/dsh-agy-subagent.git"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

@@ -39,13 +39,32 @@ describe('plugin module (apply/Config)', { skip: available ? false : 'run script
   it('resolves defaults through the exported Config schema', async () => {
     const mod = await import(pathToFileURL(prepared).href);
     const resolved = mod.Config({});
-    assert.equal(resolved.model, 'gemini-4-carbon-high');
+    // Omitted model leaves agy's native model selection in force (official providers' posture).
+    assert.equal(resolved.model, undefined);
     assert.equal(resolved.mode, 'accept-edits');
-    assert.equal(resolved.skipPermissions, true);
+    // Unattended approval prompts are denied unless skipPermissions is explicitly enabled.
+    assert.equal(resolved.skipPermissions, false);
     assert.equal(resolved.sandbox, false);
     assert.equal(resolved.printTimeoutMs, 0);
     assert.equal(resolved.disposeGraceMs, 3000);
     assert.deepEqual(resolved.addDirs, []);
+    assert.equal(resolved.agent, undefined);
+    assert.equal(resolved.thoughtLevel, undefined);
+    assert.deepEqual(resolved.mcpServers, []);
+  });
+
+  it('accepts the optional P3 fields through the schema', async () => {
+    const mod = await import(pathToFileURL(prepared).href);
+    const resolved = mod.Config({
+      mode: 'default',
+      agent: 'reviewer',
+      thoughtLevel: 'high',
+      mcpServers: [{ name: 'demo', command: 'echo' }],
+    });
+    assert.equal(resolved.mode, 'default');
+    assert.equal(resolved.agent, 'reviewer');
+    assert.equal(resolved.thoughtLevel, 'high');
+    assert.deepEqual(resolved.mcpServers, [{ name: 'demo', command: 'echo' }]);
   });
 
   it('rejects an invalid configuration instead of coercing it', async () => {

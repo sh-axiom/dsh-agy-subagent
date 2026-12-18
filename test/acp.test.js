@@ -28,8 +28,8 @@ function runE2e(args) {
 describe('acp helpers', () => {
   it('builds `agy acp --stdio` argv without putting the prompt on the command line', () => {
     assert.deepEqual(buildAcpArgv({ command: 'agy' }), ['agy', 'acp', '--stdio']);
-    const flagged = buildAcpArgv({ command: 'agy', skipPermissions: true, sandbox: true, addDirs: ['/w/a', ''] });
-    assert.deepEqual(flagged, ['agy', 'acp', '--stdio', '--dangerously-skip-permissions', '--sandbox', '--add-dir', '/w/a']);
+    const flagged = buildAcpArgv({ command: 'agy', agent: 'reviewer', skipPermissions: true, sandbox: true, addDirs: ['/w/a', ''] });
+    assert.deepEqual(flagged, ['agy', 'acp', '--stdio', '--agent', 'reviewer', '--dangerously-skip-permissions', '--sandbox', '--add-dir', '/w/a']);
   });
 
   it('recognises the account-limit text the CLI masks as a normal message', () => {
@@ -55,13 +55,21 @@ describe('acp provider path against a deterministic stub', { skip: available ? f
     assert.match(output, /artifact verified/);
   });
 
-  it('answers a permission request and still completes', () => {
-    const { status, output } = runE2e([
+  it('denies a permission request unless skipPermissions is explicitly enabled', () => {
+    const denied = runE2e([
       '--agy-command', stub, '--transport', 'acp', '--prompt', 'write it FAKE_PERMISSION',
     ]);
-    assert.equal(status, 0, output.slice(-400));
-    assert.match(output, /permission outcome: allow-once/);
-    assert.match(output, /stopReason: completed/);
+    assert.equal(denied.status, 0, denied.output.slice(-400));
+    assert.match(denied.output, /permission outcome: reject-once/);
+    assert.match(denied.output, /stopReason: completed/);
+
+    const allowed = runE2e([
+      '--agy-command', stub, '--transport', 'acp', '--skip-permissions', 'true',
+      '--prompt', 'write it FAKE_PERMISSION',
+    ]);
+    assert.equal(allowed.status, 0, allowed.output.slice(-400));
+    assert.match(allowed.output, /permission outcome: allow-once/);
+    assert.match(allowed.output, /stopReason: completed/);
   });
 
   it('rejects a configured model the session does not offer', () => {
@@ -69,8 +77,11 @@ describe('acp provider path against a deterministic stub', { skip: available ? f
       '--agy-command', stub, '--transport', 'acp', '--model', 'not-a-real-model',
     ]);
     assert.notEqual(status, 0);
+    // A configured-but-unoffered model fails at startup, before a run is published.
+    assert.match(output, /start failure:/);
+    assert.match(output, /category: invalid-request/);
     assert.match(output, /reason: configured model is not offered/);
-    assert.match(output, /available: gemini-4-carbon-high/);
+    assert.match(output, /offered: gemini-4-carbon-high/);
   });
 
   it('turns an account-limit message into an error instead of success', () => {
@@ -78,6 +89,7 @@ describe('acp provider path against a deterministic stub', { skip: available ? f
       '--agy-command', stub, '--transport', 'acp', '--prompt', 'run FAKE_QUOTA',
     ]);
     assert.match(output, /stopReason: error/);
+    assert.match(output, /category: limit/);
     assert.match(output, /reason: account limit reported as a message/);
   });
 
@@ -89,9 +101,27 @@ describe('acp provider path against a deterministic stub', { skip: available ? f
       assert.match(output, /stopReason: error/, marker);
     }
     assert.match(runE2e(['--agy-command', stub, '--transport', 'acp', '--prompt', 'run FAKE_REFUSAL']).output,
-      /reason: agent refused the task/);
+      /category: product-error/);
     assert.match(runE2e(['--agy-command', stub, '--transport', 'acp', '--prompt', 'run FAKE_EMPTY']).output,
-      /reason: empty answer/);
+      /category: invalid-result/);
+  });
+
+  it('applies a thought level through the ACP session config option', () => {
+    const { status, output } = runE2e([
+      '--agy-command', stub, '--transport', 'acp', '--thought-level', 'medium',
+    ]);
+    assert.equal(status, 0, output.slice(-400));
+    assert.match(output, /stopReason: completed/);
+  });
+
+  it('passes configured MCP servers into session/new', () => {
+    const { status, output } = runE2e([
+      '--agy-command', stub, '--transport', 'acp',
+      '--mcp-server', '{"name":"demo","command":"echo"}',
+      '--prompt', 'report FAKE_MCP',
+    ]);
+    assert.equal(status, 0, output.slice(-400));
+    assert.match(output, /mcp servers: .*demo.*echo/);
   });
 
   it('keeps the legacy print transport working', () => {
