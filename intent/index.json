@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 60,
+  "revision": 61,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -4274,7 +4274,7 @@
         "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
         "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -4558,9 +4558,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-12-18T07:16:57.783152+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-12-18T07:17:05.793074+00:00"
         }
       ],
-      "revision": 11,
+      "revision": 12,
       "created_at": "2026-12-18T07:16:44.199866+00:00",
       "artifact_versions": {
         "spec": [
@@ -4645,7 +4651,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-12-18T07:16:57.783160+00:00",
+      "transitioned_at": "2026-12-18T07:17:05.793083+00:00",
       "claim_history": [
         {
           "claim_id": "60e43f3a05d449829fdcd402596535c4",
@@ -4655,7 +4661,12 @@
           "expires_at": "2026-12-18T07:31:57.731684+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-106.md",
+        "document_sha256": "40221275439f1adb4857871d4ba7309415cae90a6a875952766d71f36dea3973",
+        "dispositions_sha256": "94ca151de25554e7df9bf8bf18526112c3e61a8d96126350e45e0560bf5d69d9"
+      }
     }
   }
 }
