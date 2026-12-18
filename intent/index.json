@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 66,
+  "revision": 67,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -4680,7 +4680,7 @@
         "R129": "engines.dsh and all runtime peer ranges accept both the 0.2.x line and 0.3.x (>=0.3.0-rc.2 <0.4.0), and the manifest test asserts the widened range",
         "R130": "Version 0.3.0 is pinned in index.json to a full 40-hex reachable commit, verify-publish passes, and both desktop (DSH 0.3.0-rc.2) and web (DSH 0.3.0-rc.4) profiles install it without an incompatibility error and register subagent_agy"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -4970,9 +4970,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-12-18T07:51:38.040192+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-12-18T07:51:46.354322+00:00"
         }
       ],
-      "revision": 12,
+      "revision": 13,
       "created_at": "2026-12-18T07:49:40.700142+00:00",
       "artifact_versions": {
         "spec": [
@@ -5074,7 +5080,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-12-18T07:51:38.040196+00:00",
+      "transitioned_at": "2026-12-18T07:51:46.354331+00:00",
       "claim_history": [
         {
           "claim_id": "76be8725c3ce4bceb6fc4bf5a32ceb03",
@@ -5084,7 +5090,12 @@
           "expires_at": "2026-12-18T08:06:37.908832+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-107.md",
+        "document_sha256": "6b1bd5f5515624032d7089514def1c3bb72c6960f8706b84aeb19af1e2361d8b",
+        "dispositions_sha256": "d389845a34fd1bf75f26dcaafa06f6810d5bf742a7eeca6d5457c220997fba45"
+      }
     }
   }
 }
