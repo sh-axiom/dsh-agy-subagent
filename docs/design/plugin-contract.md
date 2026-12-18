@@ -1,3 +1,7 @@
+<!-- AMENDMENT 2026-12-18: the transport section below describes the original one-shot print
+mode (`agy -p … --output-format stream-json`). Release 0.2.0 adds an Agent Client Protocol
+transport (`agy acp --stdio`, JSON-RPC over stdio) and makes it the default; print mode remains
+available as `transport: 'print'` and is unchanged. -->
 <!-- AMENDMENT 2026-12-06: this design record describes the state at design time, when the local
 agy catalog exposed `gemini-4-argon-high`. agy 1.5.25 removed the Argon tiers (only
 `gemini-pro-orchestrator-argon` remains) and added Carbon/Neon. The shipped default is now

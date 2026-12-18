@@ -59,7 +59,7 @@ without knowing a commit hash:
 1. Turn on **Custom plugin indexes** (Plugins page → Experimental plugins → More).
 2. Plugins → **Discover** → **Add index source**:
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.1.4).
+3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.2.0).
 
 Versions are pinned to release commits, so an install is reproducible:
 
@@ -73,6 +73,29 @@ The bundle imports only packages the DSH runtime already provides; they are decl
 manager still tries to (older releases did), upgrade to 0.1.3 or later — the error names a
 `chmod ... EPERM` inside the profile's read-only runtime copy.
 
+## How it talks to `agy`
+
+| | `transport: 'acp'` (default) | `transport: 'print'` |
+|---|---|---|
+| Child command | `agy acp --stdio` | `agy -p <prompt> --output-format stream-json` |
+| Prompt transport | JSON-RPC `session/prompt` over stdio | process argument list |
+| Handshake | `initialize` → `session/new` → `session/set_model` → `session/set_mode` → `session/prompt` | none |
+| Streaming | `session/update` notifications (`agent_message_chunk`, `agent_thought_chunk`, `tool_call`, …) | `init` / `step_update` / `result` lines |
+| Model selection | validated against the session's `availableModels`, then `session/set_model` | `--model` flag |
+| Approvals | answers `session/request_permission` | `--dangerously-skip-permissions` |
+| Cancellation | `session/cancel` notification | process termination |
+
+Two consequences worth knowing:
+
+- **A model the CLI does not offer fails fast.** ACP sessions advertise their catalog, so a stale
+  `model` value is reported as an error naming the offered ids instead of silently running another
+  model.
+- **Account limits arrive as ordinary text.** `agy` reports `quota reached` as a normal agent
+  message with `stopReason: end_turn`; this provider recognises that shape and reports it as
+  `stopReason: error` rather than a successful empty delegation.
+
+Print mode is still supported and unchanged for anyone who pins `transport: 'print'`.
+
 ## Configuration
 
 Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configuration UI).
@@ -82,7 +105,8 @@ Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configu
 | `providerName` | `string` | `'agy'` | Provider name registered on `ctx.subagents`. Must be non-empty and unique per mounted instance. |
 | `command` | `string` | `'agy'` | Executable name or path invoked for each child run. |
 | `model` | `string` | `'gemini-4-carbon-high'` | Model ID passed to `agy --model`. Run `agy models` to list the IDs **your** CLI version exposes — the catalog changes between releases (`gemini-4-argon-*` disappeared in agy 1.5.25). |
-| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | Execution permission mode passed to `agy --mode`. |
+| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | Execution mode: `--mode` in print mode, ACP `session/set_mode` in ACP mode. |
+| `transport` | `'acp' \| 'print'` | `'acp'` | Wire protocol. `acp` runs `agy acp --stdio` and speaks the Agent Client Protocol; `print` runs the legacy one-shot `agy -p … --output-format stream-json`. |
 | `skipPermissions` | `boolean` | `true` | Passes `--dangerously-skip-permissions` so headless runs can execute tools without interactive approval prompts. |
 | `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
 | `addDirs` | `string[]` | `[]` | Additional workspace directories passed via repeated `--add-dir` flags. |

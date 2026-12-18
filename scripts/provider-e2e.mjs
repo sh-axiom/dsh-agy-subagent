@@ -24,12 +24,17 @@ function arg(name, fallback) {
 
 const repo = resolve(arg('cwd', process.cwd()));
 // Prepare an isolated importable copy so the repository itself stays node_modules-free.
+// The copy is shared: concurrent runs (test files, a live probe) must not delete it under each
+// other, so it is created once and only rebuilt when missing or when --reprepare is passed.
 const { cpSync, symlinkSync, rmSync } = await import('node:fs');
 const scratchPkg = join(repo, '.scratch', 'e2e-pkg');
-rmSync(scratchPkg, { recursive: true, force: true });
-mkdirSync(scratchPkg, { recursive: true });
-for (const part of ['lib', 'locale', 'package.json', 'cordis.patch.yml', 'icon.svg']) {
-  cpSync(join(repo, part), join(scratchPkg, part), { recursive: true });
+const reprepare = process.argv.includes('--reprepare');
+if (reprepare || !existsSync(join(scratchPkg, 'lib', 'index.js'))) {
+  rmSync(scratchPkg, { recursive: true, force: true });
+  mkdirSync(scratchPkg, { recursive: true });
+  for (const part of ['lib', 'locale', 'package.json', 'cordis.patch.yml', 'icon.svg']) {
+    cpSync(join(repo, part), join(scratchPkg, part), { recursive: true });
+  }
 }
 function discoverRuntimeRoot(explicit) {
   if (explicit) return resolve(explicit);
@@ -54,7 +59,9 @@ const runtimeRoot = discoverRuntimeRoot(arg('runtime-root', ''));
 if (!existsSync(join(runtimeRoot, 'cordis'))) throw new Error('the resolved runtime root has no cordis package; pass --runtime-root');
 mkdirSync(join(scratchPkg, 'node_modules', '@deepseek-ai'), { recursive: true });
 for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'schemastery']) {
-  symlinkSync(join(runtimeRoot, name), join(scratchPkg, 'node_modules', '@deepseek-ai', name));
+  const linkPath = join(scratchPkg, 'node_modules', '@deepseek-ai', name);
+  if (existsSync(linkPath)) continue; // idempotent: the shared copy may already be linked
+  symlinkSync(join(runtimeRoot, name), linkPath);
 }
 const pkgPath = join(scratchPkg, 'lib', 'index.js');
 // The repository has no node_modules, so the runtime helper is imported from the linked copy.
@@ -65,7 +72,8 @@ const model = arg('model', 'gemini-4-carbon-high');
 // A stub can stand in for the real CLI, so the wiring can be exercised without account quota.
 const agyCommand = arg('agy-command', 'agy');
 // The provider resolves `command` through the Host seam; the stub reports its own path verbatim.
-const providerConfig = { model, mode: 'accept-edits', skipPermissions: true, disposeGraceMs: 3000 };
+const transport = arg('transport', 'acp');
+const providerConfig = { model, mode: 'accept-edits', transport, skipPermissions: true, disposeGraceMs: 3000 };
 
 const prompt = arg('prompt', 'Create a file named e2e.txt containing exactly E2E_OK, then run `cat e2e.txt` and report its stdout.');
 

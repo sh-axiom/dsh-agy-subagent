@@ -55,7 +55,7 @@ npm 发布完成后，`dsh plugin --profile <name> add dsh-agy-subagent` 会有�
 1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
 2. 插件 → **发现** → **添加索引源**：
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.1.4）。
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.2.0）。
 
 索引中的版本都固定到发布提交，安装结果可复现：
 
@@ -68,6 +68,25 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 若包管理器仍尝试安装（0.1.2 及更早版本会），请升级到 0.1.3 或更新；那类失败会报
 `chmod ... EPERM`（指向 profile 里只读的运行时副本）。
 
+## 与 `agy` 的通信方式
+
+| | `transport: 'acp'`（默认） | `transport: 'print'` |
+|---|---|---|
+| 子进程命令 | `agy acp --stdio` | `agy -p <prompt> --output-format stream-json` |
+| 提示词传输 | JSON-RPC `session/prompt`（stdio） | 命令行参数 |
+| 握手 | `initialize` → `session/new` → `session/set_model` → `session/set_mode` → `session/prompt` | 无 |
+| 流式事件 | `session/update` 通知（`agent_message_chunk`、`agent_thought_chunk`、`tool_call`…） | `init` / `step_update` / `result` 行 |
+| 选模型 | 先按会话的 `availableModels` 校验，再 `session/set_model` | `--model` 参数 |
+| 授权 | 应答 `session/request_permission` | `--dangerously-skip-permissions` |
+| 取消 | `session/cancel` 通知 | 终止进程 |
+
+两个值得注意的后果：
+
+- **模型不存在会立即失败**：ACP 会话会公布可用模型目录，过期的 `model` 会被报成错误并列出可用 ID，而不是悄悄换成一个别的模型跑。
+- **额度上限是以普通文本返回的**：`agy` 把 `quota reached` 当作正常 agent 消息并给 `stopReason: end_turn`；本插件识别这种形态，报成 `stopReason: error`，不会伪装成一次成功的空委派。
+
+需要旧行为的话，固定 `transport: 'print'` 即可，print 路径保持不变。
+
 ## 配置
 
 可在 Profile 的 `cordis.patch.yml` 或插件配置界面中配置 `subagent-agy`。
@@ -77,7 +96,8 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 | `providerName` | `string` | `'agy'` | 注册到 `ctx.subagents` 上的提供方名称，每个挂载实例必须非空且唯一。 |
 | `command` | `string` | `'agy'` | 每次子进程运行调用的 CLI 可执行文件名称或路径。 |
 | `model` | `string` | `'gemini-4-carbon-high'` | 传给 `agy --model` 的模型 ID；请用 `agy models` 查看**你本地 CLI 版本**实际提供的 ID —— 目录会随版本变化（agy 1.5.25 已移除 `gemini-4-argon-*`）。 |
-| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | 传给 `agy --mode` 的代理执行模式。 |
+| `mode` | `'auto' \| 'accept-edits' \| 'plan'` | `'accept-edits'` | 执行模式：print 模式走 `--mode`，ACP 模式走 `session/set_mode`。 |
+| `transport` | `'acp' \| 'print'` | `'acp'` | 通信协议：`acp` 启动 `agy acp --stdio` 并讲 Agent Client Protocol；`print` 走旧的 `agy -p … --output-format stream-json`。 |
 | `skipPermissions` | `boolean` | `true` | 是否传入 `--dangerously-skip-permissions`，以便在无交互模式下自动放行工具调用。 |
 | `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
 | `addDirs` | `string[]` | `[]` | 附加工作区目录列表，将映射为重复的 `--add-dir` 参数。 |

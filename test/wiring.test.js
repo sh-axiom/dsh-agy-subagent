@@ -16,7 +16,7 @@ describe('provider wiring against a deterministic stub', { skip: available ? fal
   it('spawns, parses, settles as completed, and verifies the artifact', () => {
     const out = execFileSync(
       process.execPath,
-      ['scripts/provider-e2e.mjs', '--cwd', repo, '--agy-command', join(repo, 'scripts', 'fake-agy.mjs')],
+      ['scripts/provider-e2e.mjs', '--cwd', repo, '--agy-command', join(repo, 'scripts', 'fake-agy.mjs'), '--transport', 'print'],
       { cwd: repo, encoding: 'utf8', timeout: 60_000 },
     );
     assert.match(out, /registered provider: agy/);
@@ -31,7 +31,7 @@ describe('provider wiring against a deterministic stub', { skip: available ? fal
       execFileSync(
         process.execPath,
         ['scripts/provider-e2e.mjs', '--cwd', repo, '--agy-command', join(repo, 'scripts', 'fake-agy.mjs'),
-         '--prompt', 'write the file FAKE_QUOTA'],
+         '--transport', 'print', '--prompt', 'write the file FAKE_QUOTA'],
         { cwd: repo, encoding: 'utf8', timeout: 60_000 },
       );
     } catch (error) {

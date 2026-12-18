@@ -1,8 +1,11 @@
 import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';
 
-/** Supported execution modes for Google Antigravity CLI (`--mode`). */
+/** Supported execution modes for Google Antigravity CLI (`--mode` / ACP `session/set_mode`). */
 export type AgyMode = 'auto' | 'accept-edits' | 'plan';
+
+/** Wire protocol used to drive the CLI. */
+export type AgyTransport = 'acp' | 'print';
 
 export declare const name = 'subagent-agy';
 export declare const inject: string[];
@@ -15,8 +18,10 @@ export interface Config {
   command?: string;
   /** Model id passed via `--model` (default `gemini-4-carbon-high`). */
   model?: string;
-  /** Agent execution mode passed via `--mode` (default `accept-edits`). */
+  /** Agent execution mode passed via `--mode` or ACP `session/set_mode` (default `accept-edits`). */
   mode?: AgyMode;
+  /** Wire protocol: ACP over `agy acp --stdio`, or the legacy one-shot print mode (default `acp`). */
+  transport?: AgyTransport;
   /** Pass `--dangerously-skip-permissions` to auto-approve tool calls in headless runs (default `true`). */
   skipPermissions?: boolean;
   /** Pass `--sandbox` to run with terminal restrictions enabled (default `false`). */
