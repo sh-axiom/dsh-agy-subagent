@@ -1,0 +1,168 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-108",
+    "title": "Align the agy provider with the official subagent conventions (P0-P3)",
+    "request": "按与官方 codex/claude-code 插件的对比结论依次解决 P0-P3：默认权限与模型策略、启动发布语义与固定诊断分类、元数据/本地化/会话持久化披露、以及 thoughtLevel/agent/mcpServers/default 模式等能力",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R134": "P0: model is optional with no default (omitted inherits agy settings), skipPermissions defaults to false and ACP permission requests are denied unless explicitly enabled, and both READMEs no longer describe print-only defaults",
+      "R135": "P1: the ACP run is published only after the handshake/model/mode/thought-level steps succeed and a startup failure rejects start; diagnostics of both transports carry a fixed category plus stage while product-authored text goes only to the host log",
+      "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
+      "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-108.md",
+    "plan": "plans/INT-108.md",
+    "delivery": "delivery/INT-108.md",
+    "feedback": "feedback/INT-108.md"
+  },
+  "proofs": [
+    {
+      "name": "alignment-checks",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+      "subjects": [
+        "lib/index.js",
+        "lib/run.js",
+        "lib/acp.js",
+        "lib/types/index.d.ts",
+        "scripts/provider-e2e.mjs",
+        "scripts/fake-agy-acp.mjs",
+        "test/index.test.js",
+        "test/run.test.js",
+        "test/acp.test.js",
+        "test/wiring.test.js",
+        "test/events.test.js",
+        "test/manifest.test.js",
+        "README.md",
+        "README.zh.md",
+        "docs/design/plugin-contract.md",
+        "package.json",
+        "index.json",
+        "locale/de.json",
+        "locale/es.json",
+        "locale/fr.json",
+        "locale/ja.json",
+        "locale/pt.json",
+        "locale/ru.json",
+        "locale/en.json",
+        "locale/zh.json",
+        "scripts/verify-publish.mjs",
+        "scripts/scan-secrets.mjs",
+        "scripts/prepare-test-runtime.mjs",
+        "evidence/INT-108/behavior.txt",
+        "delivery/INT-108.md",
+        "feedback/INT-108.md",
+        "task108.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+        "agy": "1.6.0 (stub for tests)",
+        "network": "index pin reachability only"
+      },
+      "requirements": [
+        "R134",
+        "R135",
+        "R136",
+        "R137"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-108/",
+    "task108.json",
+    "lib/index.js",
+    "lib/run.js",
+    "lib/acp.js",
+    "lib/types/index.d.ts",
+    "scripts/provider-e2e.mjs",
+    "scripts/fake-agy-acp.mjs",
+    "test/index.test.js",
+    "test/run.test.js",
+    "test/acp.test.js",
+    "test/wiring.test.js",
+    "README.md",
+    "README.zh.md",
+    "docs/design/plugin-contract.md",
+    "package.json",
+    "index.json",
+    "locale/de.json",
+    "locale/es.json",
+    "locale/fr.json",
+    "locale/ja.json",
+    "locale/pt.json",
+    "locale/ru.json",
+    "spec/INT-108.md",
+    "plans/INT-108.md",
+    "delivery/INT-108.md",
+    "feedback/INT-108.md",
+    "intent/INT-108/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F134",
+      "text": "P0 defaults aligned with official providers",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-108/behavior.txt"
+    },
+    {
+      "id": "F135",
+      "text": "P1 startup publication and fixed diagnostics",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-108/behavior.txt"
+    },
+    {
+      "id": "F136",
+      "text": "P2 metadata, locales and persistence note",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "README.md"
+    },
+    {
+      "id": "F137",
+      "text": "P3 capability fields agent/thoughtLevel/mcpServers/default",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "test/acp.test.js"
+    },
+    {
+      "id": "F138",
+      "text": "hand-written ACP peer kept; shared transport refactor deferred",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "working and test-covered; dependency trade-offs"
+    },
+    {
+      "id": "F139",
+      "text": "no automatic deletion of agy conversations",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "deleting user data needs an explicit opt-in decision"
+    },
+    {
+      "id": "F140",
+      "text": "TS source/source maps/README.i18n not adopted",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "plain JS package; not required for behavior"
+    },
+    {
+      "id": "F141",
+      "text": "live delegation on new defaults not re-run",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "agy account quota"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

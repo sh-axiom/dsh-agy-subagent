@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 69,
+  "revision": 72,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -5111,12 +5111,16 @@
         "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
         "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
       },
-      "state": "captured",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
       "artifacts": {
-        "intent": "intent/INT-108/intent.md"
+        "intent": "intent/INT-108/intent.md",
+        "spec": "spec/INT-108.md",
+        "plan": "plans/INT-108.md",
+        "delivery": "delivery/INT-108.md",
+        "feedback": "feedback/INT-108.md"
       },
       "recommended_paths": {
         "spec": "spec/INT-108.md",
@@ -5126,12 +5130,746 @@
         "intent": "intent/INT-108/intent.md",
         "evidence": "evidence/INT-108/verification.json"
       },
-      "evidence": {},
-      "feedback": [],
+      "evidence": {
+        "R134": {
+          "path": "evidence/INT-108/alignment-checks-1-1.json",
+          "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T08:25:48.220361+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+            "started_at": "2026-12-18T08:25:48.149146+00:00",
+            "finished_at": "2026-12-18T08:25:48.207218+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R134",
+                "R135",
+                "R136",
+                "R137"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-108.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-108/behavior.txt",
+                "feedback/INT-108.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/de.json",
+                "locale/en.json",
+                "locale/es.json",
+                "locale/fr.json",
+                "locale/ja.json",
+                "locale/pt.json",
+                "locale/ru.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task108.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-108.md",
+              "declared_environment": {
+                "agy": "1.6.0 (stub for tests)",
+                "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R134": "P0: model is optional with no default (omitted inherits agy settings), skipPermissions defaults to false and ACP permission requests are denied unless explicitly enabled, and both READMEs no longer describe print-only defaults",
+                "R135": "P1: the ACP run is published only after the handshake/model/mode/thought-level steps succeed and a startup failure rejects start; diagnostics of both transports carry a fixed category plus stage while product-authored text goes only to the host log",
+                "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
+                "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
+              },
+              "acceptance_sha256": "ef7aff62e9157d2ae491561f9e77195bf4a271fd20025f2eb2eac51d3a74b4ad",
+              "spec": "spec/INT-108.md",
+              "spec_sha256": "a5e1e59a057897c17fbf9d34a9ee68fcf8c8a03621bc503a0d8b102797b0e47c",
+              "subjects": {
+                "README.md": "24cf3f0a4bf585688cacc6bc37c670938ee53388ddafc232ae0989a03f350c38",
+                "README.zh.md": "0630f7f8405c3375c4576fd3d485bcc176ecd35d1e436ff3c7dce85d9b849c4e",
+                "delivery/INT-108.md": "857a79a967297c0c9fbbcb9fc4e5e960c08d4422dafe0bd7fcfc8cc7ad79c57a",
+                "docs/design/plugin-contract.md": "e1fce60c8fed605dd4f388e180fe204d3480cb7eb6f84b263b6c996ab9482ebe",
+                "evidence/INT-108/behavior.txt": "713c70307bfbaa7ac0e9abdb74e82bb4014a43ae580b0cd87f6aec1bebd51b5c",
+                "feedback/INT-108.md": "e28ed332b6b30780ef6656f289b2bedf03d34643fe11867b505a01f5cdecc5fb",
+                "index.json": "e3ee61cf3f118408e359818c212fb0f7992df00853d38ccd3dbd8d3b8bb5ceeb",
+                "lib/acp.js": "6e58e4a9b131375590f1e29ede9d45d7700551d770607b430726ce563019695b",
+                "lib/index.js": "c54bd79272b8f182e518a56a877b4882ea70e1eda071654c7cfa4b84b1d6fe8a",
+                "lib/run.js": "beae258cfc43e0b471e60f96360fde6172b9d8448e620b61596125ee1b9e440f",
+                "lib/types/index.d.ts": "02e1731c1ef32bae8a6848c7226acc79d99bd595ddab628b18662db525d22fd7",
+                "locale/de.json": "70df03ab02ef4677ae486b4b6f666cdb5936b1cdab070e7fa6e0e6dff368ec51",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/es.json": "f55750f76d5bd699a3266afb8b6ee3a724194835a939afb7df1ae9a21e466c3e",
+                "locale/fr.json": "6ccec98f4497c9f66640fa49c48a891db95b628e02b31ab825115bb9e7caf200",
+                "locale/ja.json": "629e0e5dfc3ec7954646f1c841d4fe81a80babba4e406d29053ad019d5c71ca7",
+                "locale/pt.json": "5edfe4c0b5f6b797ec6da31b074f21348711c9175ed264951b016b53852964bd",
+                "locale/ru.json": "111255712db84ae6a8bd272a939021b4b30e26a342ae189926fa42db293832a5",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "6442ccd90e82deb46666c360f72580c4a304c185aa05fccc7a05f735e291c38e",
+                "scripts/fake-agy-acp.mjs": "d96b1d51736b4f3b4e361aabfd3f8168efd14e05d75662a45e20425a1ccb5d04",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/provider-e2e.mjs": "bf8df576c83a9b74ec3d5e61a7d808d39b4b15359861ee877fa94c0884c6c9bc",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "10a6b48d39c0c7be04df6bc2d45454d6258e4d2393ce441fcd8604c62dea9ebd",
+                "task108.json": "7a00c113835e783cffb158b40de89a6088bd99bb6b11bef0b30205854d238f53",
+                "test/acp.test.js": "4d43d19e5533531996ba7a4ee1d08efc751a14dc4ffd32705f032d2eedce49af",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "486218afeba4c168ea608e5b5e6fd22539052a895de96b9cc2a3c5ee3387aef2",
+                "test/manifest.test.js": "c627a816102dcc5a291afd7aeda57b8cb34736bce6c25a5f25527df22f426054",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.6.0 (stub for tests)",
+                "declared.dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T08:25:48.220366+00:00",
+            "revalidated_at": "2026-12-18T08:25:48.220367+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R135": {
+          "path": "evidence/INT-108/alignment-checks-1-1.json",
+          "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T08:25:48.220361+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+            "started_at": "2026-12-18T08:25:48.149146+00:00",
+            "finished_at": "2026-12-18T08:25:48.207218+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R134",
+                "R135",
+                "R136",
+                "R137"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-108.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-108/behavior.txt",
+                "feedback/INT-108.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/de.json",
+                "locale/en.json",
+                "locale/es.json",
+                "locale/fr.json",
+                "locale/ja.json",
+                "locale/pt.json",
+                "locale/ru.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task108.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-108.md",
+              "declared_environment": {
+                "agy": "1.6.0 (stub for tests)",
+                "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R134": "P0: model is optional with no default (omitted inherits agy settings), skipPermissions defaults to false and ACP permission requests are denied unless explicitly enabled, and both READMEs no longer describe print-only defaults",
+                "R135": "P1: the ACP run is published only after the handshake/model/mode/thought-level steps succeed and a startup failure rejects start; diagnostics of both transports carry a fixed category plus stage while product-authored text goes only to the host log",
+                "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
+                "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
+              },
+              "acceptance_sha256": "ef7aff62e9157d2ae491561f9e77195bf4a271fd20025f2eb2eac51d3a74b4ad",
+              "spec": "spec/INT-108.md",
+              "spec_sha256": "a5e1e59a057897c17fbf9d34a9ee68fcf8c8a03621bc503a0d8b102797b0e47c",
+              "subjects": {
+                "README.md": "24cf3f0a4bf585688cacc6bc37c670938ee53388ddafc232ae0989a03f350c38",
+                "README.zh.md": "0630f7f8405c3375c4576fd3d485bcc176ecd35d1e436ff3c7dce85d9b849c4e",
+                "delivery/INT-108.md": "857a79a967297c0c9fbbcb9fc4e5e960c08d4422dafe0bd7fcfc8cc7ad79c57a",
+                "docs/design/plugin-contract.md": "e1fce60c8fed605dd4f388e180fe204d3480cb7eb6f84b263b6c996ab9482ebe",
+                "evidence/INT-108/behavior.txt": "713c70307bfbaa7ac0e9abdb74e82bb4014a43ae580b0cd87f6aec1bebd51b5c",
+                "feedback/INT-108.md": "e28ed332b6b30780ef6656f289b2bedf03d34643fe11867b505a01f5cdecc5fb",
+                "index.json": "e3ee61cf3f118408e359818c212fb0f7992df00853d38ccd3dbd8d3b8bb5ceeb",
+                "lib/acp.js": "6e58e4a9b131375590f1e29ede9d45d7700551d770607b430726ce563019695b",
+                "lib/index.js": "c54bd79272b8f182e518a56a877b4882ea70e1eda071654c7cfa4b84b1d6fe8a",
+                "lib/run.js": "beae258cfc43e0b471e60f96360fde6172b9d8448e620b61596125ee1b9e440f",
+                "lib/types/index.d.ts": "02e1731c1ef32bae8a6848c7226acc79d99bd595ddab628b18662db525d22fd7",
+                "locale/de.json": "70df03ab02ef4677ae486b4b6f666cdb5936b1cdab070e7fa6e0e6dff368ec51",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/es.json": "f55750f76d5bd699a3266afb8b6ee3a724194835a939afb7df1ae9a21e466c3e",
+                "locale/fr.json": "6ccec98f4497c9f66640fa49c48a891db95b628e02b31ab825115bb9e7caf200",
+                "locale/ja.json": "629e0e5dfc3ec7954646f1c841d4fe81a80babba4e406d29053ad019d5c71ca7",
+                "locale/pt.json": "5edfe4c0b5f6b797ec6da31b074f21348711c9175ed264951b016b53852964bd",
+                "locale/ru.json": "111255712db84ae6a8bd272a939021b4b30e26a342ae189926fa42db293832a5",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "6442ccd90e82deb46666c360f72580c4a304c185aa05fccc7a05f735e291c38e",
+                "scripts/fake-agy-acp.mjs": "d96b1d51736b4f3b4e361aabfd3f8168efd14e05d75662a45e20425a1ccb5d04",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/provider-e2e.mjs": "bf8df576c83a9b74ec3d5e61a7d808d39b4b15359861ee877fa94c0884c6c9bc",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "10a6b48d39c0c7be04df6bc2d45454d6258e4d2393ce441fcd8604c62dea9ebd",
+                "task108.json": "7a00c113835e783cffb158b40de89a6088bd99bb6b11bef0b30205854d238f53",
+                "test/acp.test.js": "4d43d19e5533531996ba7a4ee1d08efc751a14dc4ffd32705f032d2eedce49af",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "486218afeba4c168ea608e5b5e6fd22539052a895de96b9cc2a3c5ee3387aef2",
+                "test/manifest.test.js": "c627a816102dcc5a291afd7aeda57b8cb34736bce6c25a5f25527df22f426054",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.6.0 (stub for tests)",
+                "declared.dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T08:25:48.220366+00:00",
+            "revalidated_at": "2026-12-18T08:25:48.220367+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R136": {
+          "path": "evidence/INT-108/alignment-checks-1-1.json",
+          "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T08:25:48.220361+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+            "started_at": "2026-12-18T08:25:48.149146+00:00",
+            "finished_at": "2026-12-18T08:25:48.207218+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R134",
+                "R135",
+                "R136",
+                "R137"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-108.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-108/behavior.txt",
+                "feedback/INT-108.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/de.json",
+                "locale/en.json",
+                "locale/es.json",
+                "locale/fr.json",
+                "locale/ja.json",
+                "locale/pt.json",
+                "locale/ru.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task108.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-108.md",
+              "declared_environment": {
+                "agy": "1.6.0 (stub for tests)",
+                "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R134": "P0: model is optional with no default (omitted inherits agy settings), skipPermissions defaults to false and ACP permission requests are denied unless explicitly enabled, and both READMEs no longer describe print-only defaults",
+                "R135": "P1: the ACP run is published only after the handshake/model/mode/thought-level steps succeed and a startup failure rejects start; diagnostics of both transports carry a fixed category plus stage while product-authored text goes only to the host log",
+                "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
+                "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
+              },
+              "acceptance_sha256": "ef7aff62e9157d2ae491561f9e77195bf4a271fd20025f2eb2eac51d3a74b4ad",
+              "spec": "spec/INT-108.md",
+              "spec_sha256": "a5e1e59a057897c17fbf9d34a9ee68fcf8c8a03621bc503a0d8b102797b0e47c",
+              "subjects": {
+                "README.md": "24cf3f0a4bf585688cacc6bc37c670938ee53388ddafc232ae0989a03f350c38",
+                "README.zh.md": "0630f7f8405c3375c4576fd3d485bcc176ecd35d1e436ff3c7dce85d9b849c4e",
+                "delivery/INT-108.md": "857a79a967297c0c9fbbcb9fc4e5e960c08d4422dafe0bd7fcfc8cc7ad79c57a",
+                "docs/design/plugin-contract.md": "e1fce60c8fed605dd4f388e180fe204d3480cb7eb6f84b263b6c996ab9482ebe",
+                "evidence/INT-108/behavior.txt": "713c70307bfbaa7ac0e9abdb74e82bb4014a43ae580b0cd87f6aec1bebd51b5c",
+                "feedback/INT-108.md": "e28ed332b6b30780ef6656f289b2bedf03d34643fe11867b505a01f5cdecc5fb",
+                "index.json": "e3ee61cf3f118408e359818c212fb0f7992df00853d38ccd3dbd8d3b8bb5ceeb",
+                "lib/acp.js": "6e58e4a9b131375590f1e29ede9d45d7700551d770607b430726ce563019695b",
+                "lib/index.js": "c54bd79272b8f182e518a56a877b4882ea70e1eda071654c7cfa4b84b1d6fe8a",
+                "lib/run.js": "beae258cfc43e0b471e60f96360fde6172b9d8448e620b61596125ee1b9e440f",
+                "lib/types/index.d.ts": "02e1731c1ef32bae8a6848c7226acc79d99bd595ddab628b18662db525d22fd7",
+                "locale/de.json": "70df03ab02ef4677ae486b4b6f666cdb5936b1cdab070e7fa6e0e6dff368ec51",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/es.json": "f55750f76d5bd699a3266afb8b6ee3a724194835a939afb7df1ae9a21e466c3e",
+                "locale/fr.json": "6ccec98f4497c9f66640fa49c48a891db95b628e02b31ab825115bb9e7caf200",
+                "locale/ja.json": "629e0e5dfc3ec7954646f1c841d4fe81a80babba4e406d29053ad019d5c71ca7",
+                "locale/pt.json": "5edfe4c0b5f6b797ec6da31b074f21348711c9175ed264951b016b53852964bd",
+                "locale/ru.json": "111255712db84ae6a8bd272a939021b4b30e26a342ae189926fa42db293832a5",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "6442ccd90e82deb46666c360f72580c4a304c185aa05fccc7a05f735e291c38e",
+                "scripts/fake-agy-acp.mjs": "d96b1d51736b4f3b4e361aabfd3f8168efd14e05d75662a45e20425a1ccb5d04",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/provider-e2e.mjs": "bf8df576c83a9b74ec3d5e61a7d808d39b4b15359861ee877fa94c0884c6c9bc",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "10a6b48d39c0c7be04df6bc2d45454d6258e4d2393ce441fcd8604c62dea9ebd",
+                "task108.json": "7a00c113835e783cffb158b40de89a6088bd99bb6b11bef0b30205854d238f53",
+                "test/acp.test.js": "4d43d19e5533531996ba7a4ee1d08efc751a14dc4ffd32705f032d2eedce49af",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "486218afeba4c168ea608e5b5e6fd22539052a895de96b9cc2a3c5ee3387aef2",
+                "test/manifest.test.js": "c627a816102dcc5a291afd7aeda57b8cb34736bce6c25a5f25527df22f426054",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.6.0 (stub for tests)",
+                "declared.dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T08:25:48.220366+00:00",
+            "revalidated_at": "2026-12-18T08:25:48.220367+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R137": {
+          "path": "evidence/INT-108/alignment-checks-1-1.json",
+          "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T08:25:48.220361+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+            "started_at": "2026-12-18T08:25:48.149146+00:00",
+            "finished_at": "2026-12-18T08:25:48.207218+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R134",
+                "R135",
+                "R136",
+                "R137"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-108.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-108/behavior.txt",
+                "feedback/INT-108.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "locale/de.json",
+                "locale/en.json",
+                "locale/es.json",
+                "locale/fr.json",
+                "locale/ja.json",
+                "locale/pt.json",
+                "locale/ru.json",
+                "locale/zh.json",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task108.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-108.md",
+              "declared_environment": {
+                "agy": "1.6.0 (stub for tests)",
+                "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R134": "P0: model is optional with no default (omitted inherits agy settings), skipPermissions defaults to false and ACP permission requests are denied unless explicitly enabled, and both READMEs no longer describe print-only defaults",
+                "R135": "P1: the ACP run is published only after the handshake/model/mode/thought-level steps succeed and a startup failure rejects start; diagnostics of both transports carry a fixed category plus stage while product-authored text goes only to the host log",
+                "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
+                "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
+              },
+              "acceptance_sha256": "ef7aff62e9157d2ae491561f9e77195bf4a271fd20025f2eb2eac51d3a74b4ad",
+              "spec": "spec/INT-108.md",
+              "spec_sha256": "a5e1e59a057897c17fbf9d34a9ee68fcf8c8a03621bc503a0d8b102797b0e47c",
+              "subjects": {
+                "README.md": "24cf3f0a4bf585688cacc6bc37c670938ee53388ddafc232ae0989a03f350c38",
+                "README.zh.md": "0630f7f8405c3375c4576fd3d485bcc176ecd35d1e436ff3c7dce85d9b849c4e",
+                "delivery/INT-108.md": "857a79a967297c0c9fbbcb9fc4e5e960c08d4422dafe0bd7fcfc8cc7ad79c57a",
+                "docs/design/plugin-contract.md": "e1fce60c8fed605dd4f388e180fe204d3480cb7eb6f84b263b6c996ab9482ebe",
+                "evidence/INT-108/behavior.txt": "713c70307bfbaa7ac0e9abdb74e82bb4014a43ae580b0cd87f6aec1bebd51b5c",
+                "feedback/INT-108.md": "e28ed332b6b30780ef6656f289b2bedf03d34643fe11867b505a01f5cdecc5fb",
+                "index.json": "e3ee61cf3f118408e359818c212fb0f7992df00853d38ccd3dbd8d3b8bb5ceeb",
+                "lib/acp.js": "6e58e4a9b131375590f1e29ede9d45d7700551d770607b430726ce563019695b",
+                "lib/index.js": "c54bd79272b8f182e518a56a877b4882ea70e1eda071654c7cfa4b84b1d6fe8a",
+                "lib/run.js": "beae258cfc43e0b471e60f96360fde6172b9d8448e620b61596125ee1b9e440f",
+                "lib/types/index.d.ts": "02e1731c1ef32bae8a6848c7226acc79d99bd595ddab628b18662db525d22fd7",
+                "locale/de.json": "70df03ab02ef4677ae486b4b6f666cdb5936b1cdab070e7fa6e0e6dff368ec51",
+                "locale/en.json": "b299583d6c2ff15e78332129077b98ab3a6aaa912f40f6a59eef910bbe3b4be7",
+                "locale/es.json": "f55750f76d5bd699a3266afb8b6ee3a724194835a939afb7df1ae9a21e466c3e",
+                "locale/fr.json": "6ccec98f4497c9f66640fa49c48a891db95b628e02b31ab825115bb9e7caf200",
+                "locale/ja.json": "629e0e5dfc3ec7954646f1c841d4fe81a80babba4e406d29053ad019d5c71ca7",
+                "locale/pt.json": "5edfe4c0b5f6b797ec6da31b074f21348711c9175ed264951b016b53852964bd",
+                "locale/ru.json": "111255712db84ae6a8bd272a939021b4b30e26a342ae189926fa42db293832a5",
+                "locale/zh.json": "f08b7786923cb88c9d756f102108306d807966ecad7bd574a6a11c429473b280",
+                "package.json": "6442ccd90e82deb46666c360f72580c4a304c185aa05fccc7a05f735e291c38e",
+                "scripts/fake-agy-acp.mjs": "d96b1d51736b4f3b4e361aabfd3f8168efd14e05d75662a45e20425a1ccb5d04",
+                "scripts/prepare-test-runtime.mjs": "962c5c3163170b22030351058264ccfbdf34038ad74216599c1a32184125f54c",
+                "scripts/provider-e2e.mjs": "bf8df576c83a9b74ec3d5e61a7d808d39b4b15359861ee877fa94c0884c6c9bc",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "10a6b48d39c0c7be04df6bc2d45454d6258e4d2393ce441fcd8604c62dea9ebd",
+                "task108.json": "7a00c113835e783cffb158b40de89a6088bd99bb6b11bef0b30205854d238f53",
+                "test/acp.test.js": "4d43d19e5533531996ba7a4ee1d08efc751a14dc4ffd32705f032d2eedce49af",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "486218afeba4c168ea608e5b5e6fd22539052a895de96b9cc2a3c5ee3387aef2",
+                "test/manifest.test.js": "c627a816102dcc5a291afd7aeda57b8cb34736bce6c25a5f25527df22f426054",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.6.0 (stub for tests)",
+                "declared.dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T08:25:48.220366+00:00",
+            "revalidated_at": "2026-12-18T08:25:48.220367+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F134",
+          "text": "P0 defaults aligned with official providers",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-108/behavior.txt",
+          "evidence_sha256": "713c70307bfbaa7ac0e9abdb74e82bb4014a43ae580b0cd87f6aec1bebd51b5c",
+          "recorded_at": "2026-12-18T08:25:48.220421+00:00"
+        },
+        {
+          "id": "F135",
+          "text": "P1 startup publication and fixed diagnostics",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-108/behavior.txt",
+          "evidence_sha256": "713c70307bfbaa7ac0e9abdb74e82bb4014a43ae580b0cd87f6aec1bebd51b5c",
+          "recorded_at": "2026-12-18T08:25:48.220457+00:00"
+        },
+        {
+          "id": "F136",
+          "text": "P2 metadata, locales and persistence note",
+          "disposition": "resolved",
+          "evidence": "README.md",
+          "evidence_sha256": "24cf3f0a4bf585688cacc6bc37c670938ee53388ddafc232ae0989a03f350c38",
+          "recorded_at": "2026-12-18T08:25:48.220487+00:00"
+        },
+        {
+          "id": "F137",
+          "text": "P3 capability fields agent/thoughtLevel/mcpServers/default",
+          "disposition": "resolved",
+          "evidence": "test/acp.test.js",
+          "evidence_sha256": "4d43d19e5533531996ba7a4ee1d08efc751a14dc4ffd32705f032d2eedce49af",
+          "recorded_at": "2026-12-18T08:25:48.220520+00:00"
+        },
+        {
+          "id": "F138",
+          "text": "hand-written ACP peer kept; shared transport refactor deferred",
+          "disposition": "deferred",
+          "reason": "working and test-covered; dependency trade-offs",
+          "owner": "lead",
+          "recorded_at": "2026-12-18T08:25:48.220522+00:00"
+        },
+        {
+          "id": "F139",
+          "text": "no automatic deletion of agy conversations",
+          "disposition": "deferred",
+          "reason": "deleting user data needs an explicit opt-in decision",
+          "owner": "user",
+          "recorded_at": "2026-12-18T08:25:48.220524+00:00"
+        },
+        {
+          "id": "F140",
+          "text": "TS source/source maps/README.i18n not adopted",
+          "disposition": "deferred",
+          "reason": "plain JS package; not required for behavior",
+          "owner": "lead",
+          "recorded_at": "2026-12-18T08:25:48.220525+00:00"
+        },
+        {
+          "id": "F141",
+          "text": "live delegation on new defaults not re-run",
+          "disposition": "deferred",
+          "reason": "agy account quota",
+          "owner": "user",
+          "recorded_at": "2026-12-18T08:25:48.220527+00:00"
+        }
+      ],
       "iterations": [],
-      "state_history": [],
-      "revision": 0,
-      "created_at": "2026-12-18T08:25:10.232095+00:00"
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-18T08:25:48.225416+00:00"
+        }
+      ],
+      "revision": 15,
+      "created_at": "2026-12-18T08:25:10.232095+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-108.md",
+            "sha256": "a5e1e59a057897c17fbf9d34a9ee68fcf8c8a03621bc503a0d8b102797b0e47c",
+            "attached_at": "2026-12-18T08:25:48.126156+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-108.md",
+            "sha256": "ba33ddfb7c2a0ac6364220d1f1e82fb57d354b0274a3edc97dc3a453ca92d2d1",
+            "attached_at": "2026-12-18T08:25:48.126319+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-108.md",
+            "sha256": "857a79a967297c0c9fbbcb9fc4e5e960c08d4422dafe0bd7fcfc8cc7ad79c57a",
+            "attached_at": "2026-12-18T08:25:48.126520+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-108.md",
+            "sha256": "e28ed332b6b30780ef6656f289b2bedf03d34643fe11867b505a01f5cdecc5fb",
+            "attached_at": "2026-12-18T08:25:48.126750+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "57c9579e36e044de9013487f326929f5",
+          "intent_id": "INT-108",
+          "proof_name": "alignment-checks",
+          "kind": "code",
+          "requirements": [
+            "R134",
+            "R135",
+            "R136",
+            "R137"
+          ],
+          "path": "evidence/INT-108/alignment-checks-1-1.json",
+          "proof_sha256": "4b207368b76341c7279f50f822c3ae128aad855b3e212008e0f0fbe300720174",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "contract_sha256": "745e9279fbfc4fb1afd774c678179f8ae0582f78fca4c15c3a01d49f820a558e",
+          "contract": {
+            "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+            "requirements": [
+              "R134",
+              "R135",
+              "R136",
+              "R137"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-108.md",
+              "docs/design/plugin-contract.md",
+              "evidence/INT-108/behavior.txt",
+              "feedback/INT-108.md",
+              "index.json",
+              "lib/acp.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "locale/de.json",
+              "locale/en.json",
+              "locale/es.json",
+              "locale/fr.json",
+              "locale/ja.json",
+              "locale/pt.json",
+              "locale/ru.json",
+              "locale/zh.json",
+              "package.json",
+              "scripts/fake-agy-acp.mjs",
+              "scripts/prepare-test-runtime.mjs",
+              "scripts/provider-e2e.mjs",
+              "scripts/scan-secrets.mjs",
+              "scripts/verify-publish.mjs",
+              "task108.json",
+              "test/acp.test.js",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-108.md",
+            "declared_environment": {
+              "agy": "1.6.0 (stub for tests)",
+              "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+              "network": "index pin reachability only",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T08:25:48.149146+00:00",
+          "finished_at": "2026-12-18T08:25:48.207218+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T08:25:48.212495+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-108/alignment-checks-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-18T08:25:48.220376+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-12-18T08:25:48.225419+00:00",
+      "claim_history": [
+        {
+          "claim_id": "bde1ed03a25d4533a76850f996731529",
+          "owner": "dsh-agent (lead)",
+          "pid": 483796,
+          "acquired_at": "2026-12-18T08:25:48.125974+00:00",
+          "expires_at": "2026-12-18T08:40:48.125974+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }
