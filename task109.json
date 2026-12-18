@@ -1,0 +1,134 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-109",
+    "title": "Use the shared DSH JSON-RPC transport and add opt-in conversation cleanup (0.5.0)",
+    "request": "尽量共用 DSH 基础设施/和官方代码一致：ACP 改用共享 JsonRpcLineTransport，补上可选会话清理，并做真机复验后发布 0.5.0",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R142": "ACP framing uses the shared @deepseek-ai/dsh-sdk-protocol JsonRpcLineTransport (same as the official Codex provider) behind a bounded line splitter that keeps the 8 MiB per-frame cap; the package declares it as an optional peer and tests cover normal and oversized frames",
+      "R143": "opt-in cleanupConversation (default false) deletes only this run's agy conversation after the run or a startup failure using agy conversations clean --yes <sessionId>; README, types and tests are updated, and live cleanup is measured"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-109.md",
+    "plan": "plans/INT-109.md",
+    "delivery": "delivery/INT-109.md",
+    "feedback": "feedback/INT-109.md"
+  },
+  "proofs": [
+    {
+      "name": "transport-and-cleanup-checks",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+      "subjects": [
+        "lib/acp.js",
+        "lib/index.js",
+        "lib/types/index.d.ts",
+        "scripts/prepare-test-runtime.mjs",
+        "scripts/provider-e2e.mjs",
+        "scripts/fake-agy-acp.mjs",
+        "test/acp.test.js",
+        "test/index.test.js",
+        "test/manifest.test.js",
+        "test/events.test.js",
+        "test/run.test.js",
+        "test/wiring.test.js",
+        "README.md",
+        "README.zh.md",
+        "docs/design/plugin-contract.md",
+        "package.json",
+        "index.json",
+        "cordis.patch.yml",
+        "scripts/verify-publish.mjs",
+        "scripts/scan-secrets.mjs",
+        "evidence/INT-109/behavior.txt",
+        "evidence/INT-109/live-summary.txt",
+        "evidence/INT-109/live-attempt-default.log",
+        "evidence/INT-109/live-attempt-carbon-thought.log",
+        "evidence/INT-109/live-attempt-cleanup.log",
+        "evidence/INT-109/cleanup-command-order.txt",
+        "delivery/INT-109.md",
+        "feedback/INT-109.md",
+        "task109.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+        "agy": "1.6.0 (stub for tests; live probe quota-limited)",
+        "network": "index pin reachability only"
+      },
+      "requirements": [
+        "R142",
+        "R143"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-109/",
+    "task109.json",
+    "lib/acp.js",
+    "lib/index.js",
+    "lib/types/index.d.ts",
+    "scripts/prepare-test-runtime.mjs",
+    "scripts/provider-e2e.mjs",
+    "scripts/fake-agy-acp.mjs",
+    "test/acp.test.js",
+    "test/index.test.js",
+    "test/manifest.test.js",
+    "README.md",
+    "README.zh.md",
+    "docs/design/plugin-contract.md",
+    "package.json",
+    "index.json",
+    "spec/INT-109.md",
+    "plans/INT-109.md",
+    "delivery/INT-109.md",
+    "feedback/INT-109.md",
+    "intent/INT-109/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F142",
+      "text": "ACP framing runs on the shared DSH JsonRpcLineTransport with a bounded 8 MiB input",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-109/behavior.txt"
+    },
+    {
+      "id": "F143",
+      "text": "cleanupConversation opt-in deletes only this run's agy conversation",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-109/cleanup-command-order.txt"
+    },
+    {
+      "id": "F144",
+      "text": "live successful delegation on 0.5.0",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "account quota exhausted; both attempts reached session/prompt and hit category limit. Retry after quota reset.",
+      "evidence": "evidence/INT-109/live-summary.txt"
+    },
+    {
+      "id": "F145",
+      "text": "TypeScript src / source maps / README.i18n.yaml",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "packaging-only alignment; no behavioural or runtime-sharing gain"
+    },
+    {
+      "id": "F146",
+      "text": "0.4.0 README manual cleanup order corrected to --yes <id>",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-109/cleanup-command-order.txt"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

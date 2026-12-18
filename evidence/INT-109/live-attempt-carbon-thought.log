@@ -1,0 +1,16 @@
+registered provider: agy | capabilities: {"agentOptions":false,"agentPreset":false,"outputSchema":false,"depthLimit":false} | inheritsParentContext: false
+run id: e99aca3d-f5c6-4580-9c00-df7046aca598
+[warn] subagent-agy "agy": child run failed (error): subagent-agy: Subagent failure (product: agy; transport: acp; stage: session/prompt; category: limit; reason: account limit reported as a message; stop: end_turn; mode: accept-edits; model: gemini-4-carbon-high)
+stopReason: error | elapsed: 4.9s
+output: [{"type":"text","text":"\n⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 3h20m43s.\n"}]
+diagnostic: Subagent failure (product: agy; transport: acp; stage: session/prompt; category: limit; reason: account limit reported as a message; stop: end_turn; mode: accept-edits; model: gemini-4-carbon-high)
+disposed
+file://<repo>/scripts/provider-e2e.mjs:188
+if (!existsSync(artifact)) throw new Error('child did not create e2e.txt');
+                                 ^
+
+Error: child did not create e2e.txt
+    at file://<repo>/scripts/provider-e2e.mjs:188:34
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.15.1
