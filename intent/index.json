@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 54,
+  "revision": 55,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -3745,7 +3745,7 @@
         "R121": "The tarball contains every lib module on disk, verify-publish fails when any is missing, and an install of the packed release loads the entry point",
         "R122": "index.json pins 0.2.0 to the packaging-fixed commit and verify-publish passes for it"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -4070,9 +4070,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-12-18T07:10:10.880000+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-12-18T07:10:19.674855+00:00"
         }
       ],
-      "revision": 17,
+      "revision": 18,
       "created_at": "2026-12-18T07:06:49.547185+00:00",
       "artifact_versions": {
         "spec": [
@@ -4104,7 +4110,7 @@
           }
         ]
       },
-      "transitioned_at": "2026-12-18T07:10:10.880005+00:00",
+      "transitioned_at": "2026-12-18T07:10:19.674863+00:00",
       "claim_history": [
         {
           "claim_id": "caeb07e033494fb8a3e4fc5a70ae4ddb",
@@ -4248,7 +4254,12 @@
           }
         }
       ],
-      "pending_executions": []
+      "pending_executions": [],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-105.md",
+        "document_sha256": "f736add93c218771af67b2d66c17941511bd4007b237c259ff24a6b856949cbd",
+        "dispositions_sha256": "8e9f849091b9b3b70566f2bf7cdd4fe57475ea1c992d80327f9c747fec977649"
+      }
     }
   }
 }
