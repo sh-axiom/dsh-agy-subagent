@@ -1,0 +1,10 @@
+== tarball modules ==
+lib/acp.js
+lib/events.js
+lib/index.js
+lib/run.js
+lib/types/index.d.ts
+
+== installed copies ==
+web: 0.2.0 | loads: subagent-agy
+desktop: 0.2.0 | loads: subagent-agy

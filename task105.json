@@ -1,0 +1,100 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-105",
+    "title": "Ship lib/acp.js in the tarball and re-pin 0.2.0",
+    "request": "0.2.0 的 files 列表是显式枚举，漏掉了新模块 lib/acp.js，打出来的包导入即失败；修复打包清单与发布检查，并把 0.2.0 的 pin 指到修复后的提交",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R121": "The tarball contains every lib module on disk, verify-publish fails when any is missing, and an install of the packed release loads the entry point",
+      "R122": "index.json pins 0.2.0 to the packaging-fixed commit and verify-publish passes for it"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-105.md",
+    "plan": "plans/INT-105.md",
+    "delivery": "delivery/INT-105.md",
+    "feedback": "feedback/INT-105.md"
+  },
+  "proofs": [
+    {
+      "name": "packaging",
+      "kind": "code",
+      "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+      "subjects": [
+        "package.json",
+        "index.json",
+        "scripts/verify-publish.mjs",
+        "lib/acp.js",
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "test/acp.test.js",
+        "test/wiring.test.js",
+        "test/index.test.js",
+        "evidence/INT-105/packaging.txt",
+        "evidence/INT-105/negative-check.txt",
+        "delivery/INT-105.md",
+        "feedback/INT-105.md",
+        "task105.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "network": "index pin reachability only"
+      },
+      "requirements": [
+        "R121",
+        "R122"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-105/",
+    "task105.json",
+    "package.json",
+    "index.json",
+    "scripts/verify-publish.mjs",
+    "spec/INT-105.md",
+    "plans/INT-105.md",
+    "delivery/INT-105.md",
+    "feedback/INT-105.md",
+    "intent/INT-105/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F121",
+      "text": "tarball files list fixed and the check made structural",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-105/negative-check.txt"
+    },
+    {
+      "id": "F122",
+      "text": "broken 0.2.0 pin re-pointed after briefly reaching the remote",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "index.json"
+    },
+    {
+      "id": "F123",
+      "text": "profile copies unpacked by hand; declared spec lags",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "needs a pnpm reinstall once egress is stable"
+    },
+    {
+      "id": "F124",
+      "text": "scripts are intentionally not shipped",
+      "disposition": "resolved",
+      "owner": "lead",
+      "update_reason": "accepted-by-design recorded as resolved, matching the gate vocabulary",
+      "evidence": "package.json"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

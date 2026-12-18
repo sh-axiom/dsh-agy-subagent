@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 46,
+  "revision": 54,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -3745,12 +3745,16 @@
         "R121": "The tarball contains every lib module on disk, verify-publish fails when any is missing, and an install of the packed release loads the entry point",
         "R122": "index.json pins 0.2.0 to the packaging-fixed commit and verify-publish passes for it"
       },
-      "state": "captured",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
       "artifacts": {
-        "intent": "intent/INT-105/intent.md"
+        "intent": "intent/INT-105/intent.md",
+        "spec": "spec/INT-105.md",
+        "plan": "plans/INT-105.md",
+        "delivery": "delivery/INT-105.md",
+        "feedback": "feedback/INT-105.md"
       },
       "recommended_paths": {
         "spec": "spec/INT-105.md",
@@ -3760,12 +3764,491 @@
         "intent": "intent/INT-105/intent.md",
         "evidence": "evidence/INT-105/verification.json"
       },
-      "evidence": {},
-      "feedback": [],
-      "iterations": [],
-      "state_history": [],
-      "revision": 0,
-      "created_at": "2026-12-18T07:06:49.547185+00:00"
+      "evidence": {
+        "R121": {
+          "path": "evidence/INT-105/packaging-1-2.json",
+          "proof_sha256": "08d86c83da9dded2dfce34b652360998f843b879c0f4ff352ebaa8a985cb12ae",
+          "result": "pass",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:10:10.877279+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "08d86c83da9dded2dfce34b652360998f843b879c0f4ff352ebaa8a985cb12ae",
+            "started_at": "2026-12-18T07:10:00.542387+00:00",
+            "finished_at": "2026-12-18T07:10:10.828495+00:00",
+            "executed_intent_revision": 11,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
+          },
+          "applicability": {
+            "contract": {
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R121",
+                "R122"
+              ],
+              "subjects": [
+                "delivery/INT-105.md",
+                "evidence/INT-105/negative-check.txt",
+                "evidence/INT-105/packaging.txt",
+                "feedback/INT-105.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/verify-publish.mjs",
+                "task105.json",
+                "test/acp.test.js",
+                "test/index.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-105.md",
+              "declared_environment": {
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R121": "The tarball contains every lib module on disk, verify-publish fails when any is missing, and an install of the packed release loads the entry point",
+                "R122": "index.json pins 0.2.0 to the packaging-fixed commit and verify-publish passes for it"
+              },
+              "acceptance_sha256": "73c9415b44b10571d7bce66e6690e4044f692d4f7a3e9b24e0e2cfd39c4250a6",
+              "spec": "spec/INT-105.md",
+              "spec_sha256": "b27673fff111a8500b97c4a7a010f2511726048ab6f2401c8f605b9dc4c2bd1a",
+              "subjects": {
+                "delivery/INT-105.md": "91587047a1f2060623380a272fcf3c23c412fefa595bcba7ce94a4df0a779f2e",
+                "evidence/INT-105/negative-check.txt": "df68d31c3dcbc3c2d2c44ac3f1854f0df3295ef0e4f3e3a15f3639dfaf7f1372",
+                "evidence/INT-105/packaging.txt": "e958ddfc521d568aaa2d9dc3771cd849fee512b85436987ac5c78274057a6bf4",
+                "feedback/INT-105.md": "f736add93c218771af67b2d66c17941511bd4007b237c259ff24a6b856949cbd",
+                "index.json": "7496f8e99b3f2c73bf5572ff1ec18d41f7b9beef27118360b99e3d11005e145c",
+                "lib/acp.js": "7dded4acd1cac61b366ed92d0c80759142087976469cec4ec38b80303b215474",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "b24dab23cf87f2808e98d6546d7e901129b00de6b880d35ecf5f16822ef181a6",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "package.json": "e60e2799d36396a59fb9a282caba8157cfc5673aa311ce250cbcd507b05c44f6",
+                "scripts/verify-publish.mjs": "10a6b48d39c0c7be04df6bc2d45454d6258e4d2393ce441fcd8604c62dea9ebd",
+                "task105.json": "aed1747e08c1e843e5c0e3776afb16ed195c7bd8748a6edff62ac1ef2f5d4fd1",
+                "test/acp.test.js": "8a6170f630ab11f0b40f1b147fe7823d1e15482c8ab4ed7bd6000127c381035b",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/wiring.test.js": "9afbb8cf6bc06e371aba42864c800713324530425b1fa676223affb189186b63"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T07:10:10.877286+00:00",
+            "revalidated_at": "2026-12-18T07:10:10.877288+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R122": {
+          "path": "evidence/INT-105/packaging-1-2.json",
+          "proof_sha256": "08d86c83da9dded2dfce34b652360998f843b879c0f4ff352ebaa8a985cb12ae",
+          "result": "pass",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:10:10.877279+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "08d86c83da9dded2dfce34b652360998f843b879c0f4ff352ebaa8a985cb12ae",
+            "started_at": "2026-12-18T07:10:00.542387+00:00",
+            "finished_at": "2026-12-18T07:10:10.828495+00:00",
+            "executed_intent_revision": 11,
+            "executed_iteration_id": "IT2",
+            "executed_state": "active"
+          },
+          "applicability": {
+            "contract": {
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": [
+                "R121",
+                "R122"
+              ],
+              "subjects": [
+                "delivery/INT-105.md",
+                "evidence/INT-105/negative-check.txt",
+                "evidence/INT-105/packaging.txt",
+                "feedback/INT-105.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "package.json",
+                "scripts/verify-publish.mjs",
+                "task105.json",
+                "test/acp.test.js",
+                "test/index.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-105.md",
+              "declared_environment": {
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+              "requirements": {
+                "R121": "The tarball contains every lib module on disk, verify-publish fails when any is missing, and an install of the packed release loads the entry point",
+                "R122": "index.json pins 0.2.0 to the packaging-fixed commit and verify-publish passes for it"
+              },
+              "acceptance_sha256": "73c9415b44b10571d7bce66e6690e4044f692d4f7a3e9b24e0e2cfd39c4250a6",
+              "spec": "spec/INT-105.md",
+              "spec_sha256": "b27673fff111a8500b97c4a7a010f2511726048ab6f2401c8f605b9dc4c2bd1a",
+              "subjects": {
+                "delivery/INT-105.md": "91587047a1f2060623380a272fcf3c23c412fefa595bcba7ce94a4df0a779f2e",
+                "evidence/INT-105/negative-check.txt": "df68d31c3dcbc3c2d2c44ac3f1854f0df3295ef0e4f3e3a15f3639dfaf7f1372",
+                "evidence/INT-105/packaging.txt": "e958ddfc521d568aaa2d9dc3771cd849fee512b85436987ac5c78274057a6bf4",
+                "feedback/INT-105.md": "f736add93c218771af67b2d66c17941511bd4007b237c259ff24a6b856949cbd",
+                "index.json": "7496f8e99b3f2c73bf5572ff1ec18d41f7b9beef27118360b99e3d11005e145c",
+                "lib/acp.js": "7dded4acd1cac61b366ed92d0c80759142087976469cec4ec38b80303b215474",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "b24dab23cf87f2808e98d6546d7e901129b00de6b880d35ecf5f16822ef181a6",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "package.json": "e60e2799d36396a59fb9a282caba8157cfc5673aa311ce250cbcd507b05c44f6",
+                "scripts/verify-publish.mjs": "10a6b48d39c0c7be04df6bc2d45454d6258e4d2393ce441fcd8604c62dea9ebd",
+                "task105.json": "aed1747e08c1e843e5c0e3776afb16ed195c7bd8748a6edff62ac1ef2f5d4fd1",
+                "test/acp.test.js": "8a6170f630ab11f0b40f1b147fe7823d1e15482c8ab4ed7bd6000127c381035b",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/wiring.test.js": "9afbb8cf6bc06e371aba42864c800713324530425b1fa676223affb189186b63"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T07:10:10.877286+00:00",
+            "revalidated_at": "2026-12-18T07:10:10.877288+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F121",
+          "text": "tarball files list fixed and the check made structural",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-105/negative-check.txt",
+          "evidence_sha256": "df68d31c3dcbc3c2d2c44ac3f1854f0df3295ef0e4f3e3a15f3639dfaf7f1372",
+          "recorded_at": "2026-12-18T07:10:10.877368+00:00"
+        },
+        {
+          "id": "F122",
+          "text": "broken 0.2.0 pin re-pointed after briefly reaching the remote",
+          "disposition": "resolved",
+          "evidence": "index.json",
+          "evidence_sha256": "7496f8e99b3f2c73bf5572ff1ec18d41f7b9beef27118360b99e3d11005e145c",
+          "recorded_at": "2026-12-18T07:10:10.877412+00:00"
+        },
+        {
+          "id": "F123",
+          "text": "profile copies unpacked by hand; declared spec lags",
+          "disposition": "deferred",
+          "reason": "needs a pnpm reinstall once egress is stable",
+          "owner": "lead",
+          "recorded_at": "2026-12-18T07:10:10.877417+00:00"
+        },
+        {
+          "id": "F124",
+          "text": "scripts are intentionally not shipped",
+          "disposition": "resolved",
+          "evidence": "package.json",
+          "evidence_sha256": "e60e2799d36396a59fb9a282caba8157cfc5673aa311ce250cbcd507b05c44f6",
+          "recorded_at": "2026-12-18T07:10:10.877456+00:00"
+        }
+      ],
+      "iterations": [
+        {
+          "id": "IT1",
+          "kind": "verification-failure",
+          "trigger": "flow verification failed",
+          "note": "flow stopped before all current-version proofs passed",
+          "sources": [],
+          "before_state": "captured",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-105/intent.md",
+              "sha256": "a4ac7302c2f42ad0aad4ea6daadc5bfc700c7ad2268f0a39037cfa7466207a44"
+            },
+            "spec": {
+              "path": "spec/INT-105.md",
+              "sha256": "b27673fff111a8500b97c4a7a010f2511726048ab6f2401c8f605b9dc4c2bd1a"
+            },
+            "plan": {
+              "path": "plans/INT-105.md",
+              "sha256": "acbc3f64f90061fccfabc3a11c8e74ca866a38b59ced053e883166bb53da9857"
+            },
+            "delivery": {
+              "path": "delivery/INT-105.md",
+              "sha256": "91587047a1f2060623380a272fcf3c23c412fefa595bcba7ce94a4df0a779f2e"
+            },
+            "feedback": {
+              "path": "feedback/INT-105.md",
+              "sha256": "f736add93c218771af67b2d66c17941511bd4007b237c259ff24a6b856949cbd"
+            }
+          },
+          "evidence_versions": {},
+          "closed_feedback_snapshot": null,
+          "recorded_at": "2026-12-18T07:08:06.621863+00:00"
+        },
+        {
+          "id": "IT2",
+          "kind": "verification-failure",
+          "trigger": "flow verification failed",
+          "note": "flow stopped before all current-version proofs passed",
+          "sources": [],
+          "before_state": "active",
+          "artifact_versions": {
+            "intent": {
+              "path": "intent/INT-105/intent.md",
+              "sha256": "a4ac7302c2f42ad0aad4ea6daadc5bfc700c7ad2268f0a39037cfa7466207a44"
+            },
+            "spec": {
+              "path": "spec/INT-105.md",
+              "sha256": "b27673fff111a8500b97c4a7a010f2511726048ab6f2401c8f605b9dc4c2bd1a"
+            },
+            "plan": {
+              "path": "plans/INT-105.md",
+              "sha256": "acbc3f64f90061fccfabc3a11c8e74ca866a38b59ced053e883166bb53da9857"
+            },
+            "delivery": {
+              "path": "delivery/INT-105.md",
+              "sha256": "91587047a1f2060623380a272fcf3c23c412fefa595bcba7ce94a4df0a779f2e"
+            },
+            "feedback": {
+              "path": "feedback/INT-105.md",
+              "sha256": "f736add93c218771af67b2d66c17941511bd4007b237c259ff24a6b856949cbd"
+            }
+          },
+          "evidence_versions": {},
+          "closed_feedback_snapshot": null,
+          "recorded_at": "2026-12-18T07:08:12.207288+00:00"
+        }
+      ],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "active",
+          "reason": "iteration verification-failure: flow verification failed",
+          "at": "2026-12-18T07:08:06.621868+00:00"
+        },
+        {
+          "from": "active",
+          "to": "active",
+          "reason": "iteration verification-failure: flow verification failed",
+          "at": "2026-12-18T07:08:12.207303+00:00"
+        },
+        {
+          "from": "active",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-18T07:10:10.880000+00:00"
+        }
+      ],
+      "revision": 17,
+      "created_at": "2026-12-18T07:06:49.547185+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-105.md",
+            "sha256": "b27673fff111a8500b97c4a7a010f2511726048ab6f2401c8f605b9dc4c2bd1a",
+            "attached_at": "2026-12-18T07:08:06.602369+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-105.md",
+            "sha256": "acbc3f64f90061fccfabc3a11c8e74ca866a38b59ced053e883166bb53da9857",
+            "attached_at": "2026-12-18T07:08:06.602528+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-105.md",
+            "sha256": "91587047a1f2060623380a272fcf3c23c412fefa595bcba7ce94a4df0a779f2e",
+            "attached_at": "2026-12-18T07:08:06.602721+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-105.md",
+            "sha256": "f736add93c218771af67b2d66c17941511bd4007b237c259ff24a6b856949cbd",
+            "attached_at": "2026-12-18T07:08:06.602941+00:00"
+          }
+        ]
+      },
+      "transitioned_at": "2026-12-18T07:10:10.880005+00:00",
+      "claim_history": [
+        {
+          "claim_id": "caeb07e033494fb8a3e4fc5a70ae4ddb",
+          "owner": "dsh-agent (lead)",
+          "pid": 117365,
+          "acquired_at": "2026-12-18T07:08:06.602197+00:00",
+          "expires_at": "2026-12-18T07:23:06.602197+00:00",
+          "outcome": "failed"
+        },
+        {
+          "claim_id": "17a505c8ab654f9a9fe8760ffba7532a",
+          "owner": "dsh-agent (lead)",
+          "pid": 117558,
+          "acquired_at": "2026-12-18T07:08:09.870388+00:00",
+          "expires_at": "2026-12-18T07:23:09.870388+00:00",
+          "outcome": "failed"
+        },
+        {
+          "claim_id": "230b895f886f4848936d5e0c25add0b9",
+          "owner": "dsh-agent (lead)",
+          "pid": 120350,
+          "acquired_at": "2026-12-18T07:10:00.525103+00:00",
+          "expires_at": "2026-12-18T07:25:00.525103+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "9da81cdbb815421fac533131a017aad4",
+          "intent_id": "INT-105",
+          "proof_name": "packaging",
+          "kind": "code",
+          "requirements": [
+            "R121",
+            "R122"
+          ],
+          "path": "evidence/INT-105/packaging-1-1.json",
+          "proof_sha256": "837fba053f003d8f34e48a9ebec1b0b2941996b54dd48ac48d444836160f8b08",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "contract_sha256": "965b4b83913abe737e9a87cc0b1c915975a459d0b36c2fd5833268bdab17f78e",
+          "contract": {
+            "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+            "requirements": [
+              "R121",
+              "R122"
+            ],
+            "subjects": [
+              "delivery/INT-105.md",
+              "evidence/INT-105/negative-check.txt",
+              "evidence/INT-105/packaging.txt",
+              "feedback/INT-105.md",
+              "index.json",
+              "lib/acp.js",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "package.json",
+              "scripts/verify-publish.mjs",
+              "task105.json",
+              "test/acp.test.js",
+              "test/index.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-105.md",
+            "declared_environment": {
+              "network": "index pin reachability only",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 1,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T07:08:09.890976+00:00",
+          "finished_at": "2026-12-18T07:08:12.160521+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T07:08:12.200945+00:00",
+          "status": "failed",
+          "resolution": {
+            "kind": "failed-execution",
+            "detail": "proof exit 1 with inputs_unchanged=True",
+            "at": "2026-12-18T07:08:12.200957+00:00"
+          }
+        },
+        {
+          "run_id": "f01e1de6b36a4d109e0d075a242eaf20",
+          "intent_id": "INT-105",
+          "proof_name": "packaging",
+          "kind": "code",
+          "requirements": [
+            "R121",
+            "R122"
+          ],
+          "path": "evidence/INT-105/packaging-1-2.json",
+          "proof_sha256": "08d86c83da9dded2dfce34b652360998f843b879c0f4ff352ebaa8a985cb12ae",
+          "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+          "contract_sha256": "965b4b83913abe737e9a87cc0b1c915975a459d0b36c2fd5833268bdab17f78e",
+          "contract": {
+            "command": "sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs' && node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/",
+            "requirements": [
+              "R121",
+              "R122"
+            ],
+            "subjects": [
+              "delivery/INT-105.md",
+              "evidence/INT-105/negative-check.txt",
+              "evidence/INT-105/packaging.txt",
+              "feedback/INT-105.md",
+              "index.json",
+              "lib/acp.js",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "package.json",
+              "scripts/verify-publish.mjs",
+              "task105.json",
+              "test/acp.test.js",
+              "test/index.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-105.md",
+            "declared_environment": {
+              "network": "index pin reachability only",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T07:10:00.542387+00:00",
+          "finished_at": "2026-12-18T07:10:10.828495+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T07:10:10.868879+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-105/packaging-1-2.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-18T07:10:10.877301+00:00"
+          }
+        }
+      ],
+      "pending_executions": []
     }
   }
 }

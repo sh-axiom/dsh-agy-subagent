@@ -1,0 +1,6 @@
+== negative check: omit a module from files ==
+  FAIL tarball ships the runtime files and nothing accidental: tarball omits lib module lib/acp.js
+verify-publish: 1 check(s) failed
+-- restored --
+
+verify-publish: all checks passed
