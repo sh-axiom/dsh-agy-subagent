@@ -23,7 +23,7 @@ function arg(name, fallback) {
 }
 
 const repo = resolve(arg('cwd', process.cwd()));
-// Prepare an isolated importable copy so the repository itself stays node_modules-free.
+// Prepare an isolated importable copy so the plugin's runtime imports resolve to one runtime root.
 // The copy is shared: concurrent runs (test files, a live probe) must not delete it under each
 // other, so it is created once and only rebuilt when missing or when --reprepare is passed.
 const { cpSync, symlinkSync, rmSync } = await import('node:fs');
@@ -40,6 +40,9 @@ function discoverRuntimeRoot(explicit) {
   if (explicit) return resolve(explicit);
   if (process.env.DSH_RUNTIME_ROOT) return resolve(process.env.DSH_RUNTIME_ROOT);
   const candidates = [];
+  // devDependencies installed by npm ci let CI and developer checkouts resolve the runtime.
+  const localRuntime = join(repo, 'node_modules', '@deepseek-ai');
+  if (existsSync(join(localRuntime, 'cordis'))) candidates.push(localRuntime);
   try {
     const globalRoot = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
     candidates.push(join(globalRoot, '@deepseek-ai', 'dsh', 'node_modules', '@deepseek-ai'));
