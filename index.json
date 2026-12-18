@@ -91,7 +91,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sh-axiom/dsh-agy-subagent",
-            "commit": "914d4a62d90f33c3353d8b2da9c34eb55fcd2183"
+            "commit": "c521c5d5ad9c1f61b455d74e77bbd8a5285f07cf"
           },
           "engines": {
             "dsh": "^0.2.2-rc.1"
