@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 45,
+  "revision": 46,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -3733,6 +3733,39 @@
         "dispositions_sha256": "483c852e21cf8fefde1d7219da75849c20c5eb5048cddd208d9e2139c0cbe6be"
       },
       "sealed_git_revision": "aa27a650f9f8f62e5ec10d303b7d55494049c113"
+    },
+    "INT-105": {
+      "id": "INT-105",
+      "title": "Ship lib/acp.js in the tarball and re-pin 0.2.0",
+      "request": "0.2.0 的 files 列表是显式枚举，漏掉了新模块 lib/acp.js，打出来的包导入即失败；修复打包清单与发布检查，并把 0.2.0 的 pin 指到修复后的提交",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R121": "The tarball contains every lib module on disk, verify-publish fails when any is missing, and an install of the packed release loads the entry point",
+        "R122": "index.json pins 0.2.0 to the packaging-fixed commit and verify-publish passes for it"
+      },
+      "state": "captured",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-105/intent.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-105.md",
+        "plan": "plans/INT-105.md",
+        "delivery": "delivery/INT-105.md",
+        "feedback": "feedback/INT-105.md",
+        "intent": "intent/INT-105/intent.md",
+        "evidence": "evidence/INT-105/verification.json"
+      },
+      "evidence": {},
+      "feedback": [],
+      "iterations": [],
+      "state_history": [],
+      "revision": 0,
+      "created_at": "2026-12-18T07:06:49.547185+00:00"
     }
   }
 }

@@ -7,7 +7,7 @@
  * Exit codes: 0 all checks pass, 1 a check failed, 2 usage/environment problem.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -102,7 +102,14 @@ check('tarball ships the runtime files and nothing accidental', () => {
   const parsed = JSON.parse(out.slice(out.indexOf('{')));
   const packed = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0];
   const names = packed.files.map((f) => f.path);
-  for (const required of ['package.json', 'cordis.patch.yml', 'lib/index.js', 'lib/run.js', 'lib/events.js', 'icon.svg']) {
+  // Every module the entry point can import must physically ship; a stale `files` list once
+  // produced a tarball whose index.js imported a module that was not in it.
+  const shippedModules = names.filter((name) => name.startsWith('lib/') && name.endsWith('.js'));
+  const onDisk = readdirSync(join(repo, 'lib')).filter((name) => name.endsWith('.js')).map((name) => `lib/${name}`);
+  for (const module of onDisk) {
+    if (!shippedModules.includes(module)) throw new Error(`tarball omits lib module ${module}`);
+  }
+  for (const required of ['package.json', 'cordis.patch.yml', 'lib/index.js', 'lib/run.js', 'lib/events.js', 'lib/acp.js', 'icon.svg']) {
     if (!names.includes(required)) throw new Error(`tarball misses ${required}`);
   }
   for (const forbidden of ['lib/types/index.d.ts']) {
