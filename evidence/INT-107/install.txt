@@ -1,0 +1,17 @@
+== runtime versions ==
+desktop app: 0.3.0-rc.2 (Runtime/getVersion)
+npm global dsh: 0.3.0-rc.4
+
+== installed copies ==
+web | declared: 420ef60c644e160975afb7fe593be045b1bb2d4e | installed: 0.3.0 | engines.dsh: ^0.2.2-rc.1 || ^0.3.0-rc.2
+desktop | declared: 420ef60c644e160975afb7fe593be045b1bb2d4e | installed: 0.3.0 | engines.dsh: ^0.2.2-rc.1 || ^0.3.0-rc.2
+
+== desktop host after install ==
+Config/listConfigs(name=dsh-agy-subagent): 1 entry, id include:subagent-agy, status schema
+Tool/listTools: subagent_agy present
+
+== web profile composition ==
+dsh --profile web --dump-config: rows subagent-agy + tool-subagent-agy present, no agy skip warning
+
+== release commit ==
+420ef60c644e160975afb7fe593be045b1bb2d4e

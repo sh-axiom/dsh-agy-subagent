@@ -1,0 +1,118 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-107",
+    "title": "Widen DSH compatibility to the 0.3 runtime line and release 0.3.0",
+    "request": "桌面应用升级到 DSH 0.3.0-rc.2 后插件因 engines.dsh ^0.2.2-rc.1 被判定 incompatible-version；经核对 0.3.0-rc.2 的 subagent 接口与升级指南无破坏性变化，需要放宽兼容声明、发 0.3.0 并在 desktop/web 两个 profile 验证可再次注册",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R129": "engines.dsh and all runtime peer ranges accept both the 0.2.x line and 0.3.x (>=0.3.0-rc.2 <0.4.0), and the manifest test asserts the widened range",
+      "R130": "Version 0.3.0 is pinned in index.json to a full 40-hex reachable commit, verify-publish passes, and both desktop (DSH 0.3.0-rc.2) and web (DSH 0.3.0-rc.4) profiles install it without an incompatibility error and register subagent_agy"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-107.md",
+    "plan": "plans/INT-107.md",
+    "delivery": "delivery/INT-107.md",
+    "feedback": "feedback/INT-107.md"
+  },
+  "proofs": [
+    {
+      "name": "compat-and-release",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+      "subjects": [
+        "package.json",
+        "index.json",
+        "test/manifest.test.js",
+        "test/index.test.js",
+        "test/run.test.js",
+        "test/events.test.js",
+        "test/wiring.test.js",
+        "test/acp.test.js",
+        "README.md",
+        "README.zh.md",
+        "docs/design/plugin-contract.md",
+        "scripts/verify-publish.mjs",
+        "scripts/scan-secrets.mjs",
+        "scripts/prepare-test-runtime.mjs",
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "lib/acp.js",
+        "evidence/INT-107/compatibility.txt",
+        "evidence/INT-107/install.txt",
+        "delivery/INT-107.md",
+        "feedback/INT-107.md",
+        "task107.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "dsh": "0.3.0-rc.2 desktop / 0.3.0-rc.4 npm",
+        "network": "index pin reachability only"
+      },
+      "requirements": [
+        "R129",
+        "R130"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-107/",
+    "task107.json",
+    "package.json",
+    "index.json",
+    "test/manifest.test.js",
+    "README.md",
+    "README.zh.md",
+    "docs/design/plugin-contract.md",
+    "spec/INT-107.md",
+    "plans/INT-107.md",
+    "delivery/INT-107.md",
+    "feedback/INT-107.md",
+    "intent/INT-107/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F129",
+      "text": "root cause was a stale engines.dsh range; surface verified unchanged",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-107/compatibility.txt"
+    },
+    {
+      "id": "F130",
+      "text": "0.3.0 installed on web and desktop and registered again",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-107/install.txt"
+    },
+    {
+      "id": "F131",
+      "text": "no version exemption used",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "package.json"
+    },
+    {
+      "id": "F132",
+      "text": "live delegation on 0.3.0-rc.2 not re-run here",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "agy account quota"
+    },
+    {
+      "id": "F133",
+      "text": "range is capped below 0.4.0 and must be re-verified on future upgrades",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "package.json"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}
