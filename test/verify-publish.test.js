@@ -11,6 +11,8 @@ describe('parseJsonPrefix', () => {
   it('ignores leading text and trailing npm notices', () => {
     const parsed = parseJsonPrefix('npm notice start\n{"pkg":[{"files":[]}]}\nnpm notice done {not json}');
     assert.deepEqual(parsed, { pkg: [{ files: [] }] });
+    assert.deepEqual(parseJsonPrefix('npm notice [notice] something\n[{"files":[]}]'), [{ files: [] }]);
+    assert.deepEqual(parseJsonPrefix('npm notice {noise}\n{"pkg":[{"files":[]}]}'), { pkg: [{ files: [] }] });
   });
 
   it('throws when there is no complete JSON value', () => {

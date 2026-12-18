@@ -1,3 +1,8 @@
+<!-- AMENDMENT 2026-12-18 (release 0.5.1, after independent review): an ACP frame over the 8 MiB
+content limit now fails the transport instead of being dropped and leaving requests pending;
+LF/CRLF are not counted. cleanupConversation validates the session id, logs rejected/non-zero
+cleanup children and bounds the cleanup wait (terminating the child on timeout). The transport is
+closed when the child's stdin errors/closes; parseJsonPrefix tolerates leading bracket noise. -->
 <!-- AMENDMENT 2026-12-18 (release 0.5.0): ACP framing now uses the shared
 `@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTransport` (the official Codex provider's transport)
 behind a bounded line splitter that preserves the 8 MiB frame cap; `@deepseek-ai/dsh-sdk-protocol`

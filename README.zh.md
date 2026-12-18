@@ -55,7 +55,7 @@ npm 发布完成后，`dsh plugin --profile <name> add dsh-agy-subagent` 会有�
 1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
 2. 插件 → **发现** → **添加索引源**：
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.3.0）。
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.5.1）。
 
 索引中的版本都固定到发布提交，安装结果可复现：
 
@@ -103,7 +103,7 @@ ACP 的帧层使用 DSH 共享的 `@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTr
 | `agent` | `string` | — | 可选的 agy agent，通过 `--agent` 指定。 |
 | `thoughtLevel` | `'low' \| 'medium' \| 'high' \| 'xhigh'` | — | 可选思考强度。ACP：`session/set_config_option`（`thought_level`）；print：`--effort`。 |
 | `mcpServers` | `object[]` | `[]` | 仅 ACP：传给 `session/new` 的会话级 MCP 服务器定义。 |
-| `cleanupConversation` | `boolean` | `false` | 仅 ACP：运行结束（或启动失败）后，用 `agy conversations clean --yes <sessionId>` 删除本次创建的 agy 会话。默认关闭，因为会删除 agy 历史。 |
+| `cleanupConversation` | `boolean` | `false` | 仅 ACP：运行结束（或启动失败）后，用 `agy conversations clean --yes <sessionId>` 删除本次创建的 agy 会话。默认关闭，因为会删除 agy 历史。清理等待有上限（默认 `disposeGraceMs`）；失败只记 host 日志。 |
 | `transport` | `'acp' \| 'print'` | `'acp'` | 通信协议：`acp` 启动 `agy acp --stdio` 并讲 Agent Client Protocol；`print` 走旧的 `agy -p … --output-format stream-json`。 |
 | `skipPermissions` | `boolean` | `false` | 为 true 时传入 `--dangerously-skip-permissions` 并自动批准 ACP 权限请求。默认关闭：无交互审批的权限请求一律拒绝。 |
 | `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
@@ -188,7 +188,7 @@ node scripts/probe-agy.mjs --model gemini-4-carbon-high
 - **固定事实诊断**：返回给父会话的失败诊断限制在 4096 UTF-8 字节，仅包含固定事实（`stage`、`category`、`reason`、status/stop/finished、mode/model、退出码/信号、计数器）。产品自撰文本（CLI 错误行、回答、工具标题）只写 host 日志，不进父会话可见诊断；提示词文本、文件内容与环境变量值绝不回显。
 - **凭证隔离**：子进程从已清理敏感变量的环境启动，仅注入显式配置的 `env`。
 - **不覆盖 `--log-file`**：provider 保留 CLI 默认日志位置；把日志写进调用方工作区会污染仓库，而宿主进程本身可以写 CLI 状态目录。需要隔离时通过 `env`/`HOME` 配置子进程。
-- **流有界**：print 模式单行上限 1088 KiB（超长行丢弃并计数），保留兜底文本上限 1 MiB；ACP 模式单帧上限 8 MiB。
+- **流有界**：print 模式单行上限 1088 KiB（超长行丢弃并计数），保留兜底文本上限 1 MiB；ACP 模式单帧内容上限 8 MiB（不计行结束符；超限会使本次 run 失败）。
 - **提示词传输**：print 模式把任务作为单个进程参数传给 `agy -p <prompt>`（同用户进程可见；上限 120 KiB）；ACP 模式把提示词放在子进程 stdio 的 JSON-RPC 里，不出现在命令行上。
 
 ## 已知限制

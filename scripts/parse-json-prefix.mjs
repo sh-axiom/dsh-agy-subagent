@@ -7,16 +7,22 @@
  */
 export function parseJsonPrefix(text) {
   const source = String(text);
-  const start = source.search(/[[{]/);
-  if (start < 0) throw new Error('no JSON value found in npm output');
-  for (let end = source.length - 1; end > start; end -= 1) {
-    const ch = source[end];
-    if (ch !== ']' && ch !== '}') continue;
-    try {
-      const parsed = JSON.parse(source.slice(start, end + 1));
-      if (parsed !== null && typeof parsed === 'object') return parsed;
-    } catch {
-      // Not the end of the first JSON value; keep looking for an earlier closing bracket.
+  const starts = [];
+  for (let i = 0; i < source.length; i += 1) {
+    if (source[i] === '[' || source[i] === '{') starts.push(i);
+  }
+  if (starts.length === 0) throw new Error('no JSON value found in npm output');
+  // Leading npm notices may themselves contain brackets, so try every candidate start.
+  for (const start of starts) {
+    for (let end = source.length - 1; end > start; end -= 1) {
+      const ch = source[end];
+      if (ch !== ']' && ch !== '}') continue;
+      try {
+        const parsed = JSON.parse(source.slice(start, end + 1));
+        if (parsed !== null && typeof parsed === 'object') return parsed;
+      } catch {
+        // Not the end of a JSON value for this start; keep looking.
+      }
     }
   }
   throw new Error('no complete JSON value found in npm output');

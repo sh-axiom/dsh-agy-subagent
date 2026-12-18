@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 87,
+  "revision": 88,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -6790,6 +6790,41 @@
         "dispositions_sha256": "37e8e8d4a5aa5625a33321170c4171f05349894a4cecdd30a50131d961ff0907"
       },
       "sealed_git_revision": "e50da8f4e41c044baa188507b96ed8171ccac79f"
+    },
+    "INT-112": {
+      "id": "INT-112",
+      "title": "Address the independent review of the 0.5.0 transport and cleanup changes",
+      "request": "修复独立评审发现的 Should-fix：cleanup 失败与超时、超大帧导致请求挂起、帧边界换行计数、stdin 写失败、parseJsonPrefix 前导括号、package.json 测试命令；并记录评审与验证",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R149": "cleanupConversation logs rejected/nonzero cleanup outcomes, has a finite timeout that terminates the cleanup child, validates the session id, and the helper is covered by success/failure/timeout/invalid-id tests",
+        "R150": "an oversized ACP frame fails the run instead of leaving pending requests hanging, and the 8 MiB limit counts content bytes excluding LF/CRLF; boundary tests pass",
+        "R151": "transport closes when child stdin errors/closes, the dead EOF tail path is removed, the cleanup stub enforces --yes-before-id and the marker records the argv, and parseJsonPrefix tolerates leading bracket noise with tests",
+        "R152": "package.json test script uses node --test test/*.test.js; CI coverage of the DSH-dependent ACP tests is recorded as follow-up for the TypeScript/tooling intent"
+      },
+      "state": "captured",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-112/intent.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-112.md",
+        "plan": "plans/INT-112.md",
+        "delivery": "delivery/INT-112.md",
+        "feedback": "feedback/INT-112.md",
+        "intent": "intent/INT-112/intent.md",
+        "evidence": "evidence/INT-112/verification.json"
+      },
+      "evidence": {},
+      "feedback": [],
+      "iterations": [],
+      "state_history": [],
+      "revision": 0,
+      "created_at": "2026-12-18T10:24:31.290201+00:00"
     }
   }
 }

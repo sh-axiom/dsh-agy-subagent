@@ -176,9 +176,15 @@ if (process.env.E2E_DEBUG === '1') console.log('child workdir:', workdir);
 await run.dispose();
 console.log('disposed');
 if (cleanupConversation && agyCommand.endsWith('fake-agy-acp.mjs')) {
-  // The stub records the cleanup command; a real agy deletes its conversation instead.
+  // The stub records the cleanup argv; a real agy deletes its conversation instead.
   const cleanupMarker = join(workdir, 'cleanup.txt');
   if (!existsSync(cleanupMarker)) throw new Error('cleanupConversation was enabled but no cleanup command ran');
+  const recorded = JSON.parse(readFileSync(cleanupMarker, 'utf8').trim());
+  const expected = ['conversations', 'clean', '--yes'];
+  const validId = typeof recorded?.[3] === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(recorded[3]);
+  if (!Array.isArray(recorded) || recorded.length !== 4 || !expected.every((value, index) => recorded[index] === value) || !validId) {
+    throw new Error('cleanup command was not `conversations clean --yes <id>`');
+  }
   console.log('conversation cleanup verified');
 }
 

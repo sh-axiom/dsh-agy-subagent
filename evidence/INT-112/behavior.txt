@@ -1,0 +1,12 @@
+== tests ==
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+
+== stub cleanup with strict argv check ==
+stopReason: completed | elapsed: 0.0s
+conversation cleanup verified
+artifact verified: <repo>/.scratch/e2e/run-0HxxaI/e2e.txt
+
+== package test script ==
+82:    "test": "node --test test/*.test.js",

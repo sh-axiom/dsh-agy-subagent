@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,6 +16,7 @@ const available = existsSync(prepared);
 const acpModule = available ? await import(pathToFileURL(join(preparedLib, 'acp.js')).href) : {};
 const {
   BoundedLineInput,
+  cleanupAgyConversation,
   buildAcpArgv,
   looksLikeQuotaNotice,
   ACP_TRANSPORT,
@@ -53,17 +55,127 @@ describe('acp helpers', { skip: available ? false : 'run scripts/prepare-test-ru
     assert.equal(ACP_PROTOCOL_VERSION, 1);
   });
 
-  it('drops oversized frames before the shared transport sees them', async () => {
-    const input = new BoundedLineInput(16);
-    const output = [];
-    input.on('data', (chunk) => output.push(chunk.toString()));
-    input.write('{"a":1}\n{"long":"0123456789"}\n{"b":2}\n');
-    input.write('{"partial":"0123456789');
-    input.write('0123456789"}\n');
-    input.end('{"tail":3}');
-    await new Promise((resolve) => input.on('end', resolve));
-    assert.equal(output.join(''), '{"a":1}\n{"b":2}\n{"tail":3}');
-    assert.equal(input.oversizedFrames, 2);
+  it('counts only frame content bytes, accepts the exact limit and fails above it', async () => {
+    const exact = new BoundedLineInput(16);
+    const exactOut = [];
+    exact.on('data', (chunk) => exactOut.push(chunk.toString()));
+    exact.write('0123456789abcdef\n');
+    await new Promise((resolve) => exact.end(resolve));
+    assert.equal(exactOut.join(''), '0123456789abcdef\n');
+    assert.equal(exact.oversizedFrames, 0);
+
+    const crlf = new BoundedLineInput(16);
+    const crlfOut = [];
+    crlf.on('data', (chunk) => crlfOut.push(chunk.toString()));
+    crlf.write('0123456789abcdef\r\n');
+    await new Promise((resolve) => crlf.end(resolve));
+    assert.equal(crlfOut.join(''), '0123456789abcdef\r\n');
+    assert.equal(crlf.oversizedFrames, 0);
+
+    const over = new BoundedLineInput(16);
+    const failure = new Promise((resolve) => over.once('error', resolve));
+    over.write('0123456789abcdefg\n');
+    const error = await failure;
+    assert.match(String(error.message), /exceeded 16 bytes/);
+    assert.equal(over.oversizedFrames, 1);
+
+    const partial = new BoundedLineInput(16);
+    const partialFailure = new Promise((resolve) => partial.once('error', resolve));
+    partial.write('x'.repeat(19));
+    const partialError = await partialFailure;
+    assert.match(String(partialError.message), /exceeded 16 bytes/);
+    assert.equal(partial.oversizedFrames, 1);
+  });
+});
+
+describe('conversation cleanup helper', { skip: available ? false : 'run scripts/prepare-test-runtime.mjs first' }, () => {
+  const handleWith = (done, onTerminate = () => {}) => ({
+    stdout: new EventEmitter(),
+    stderr: new EventEmitter(),
+    done,
+    terminate: onTerminate,
+  });
+  const collect = (messages) => (message) => messages.push(message);
+
+  it('runs `conversations clean --yes <id>` and stays quiet on success', async () => {
+    const calls = [];
+    const details = [];
+    await cleanupAgyConversation({
+      spawn: (spec) => {
+        calls.push(spec);
+        return handleWith(Promise.resolve({ exitCode: 0, signal: null }));
+      },
+      command: 'agy',
+      sessionId: 'abc-123',
+      cwd: '/w',
+      env: {},
+      timeoutMs: 200,
+      onDetail: collect(details),
+    });
+    assert.equal(calls.length, 1);
+    assert.deepEqual(calls[0].argv, ['agy', 'conversations', 'clean', '--yes', 'abc-123']);
+    assert.deepEqual(details, []);
+  });
+
+  it('reports non-zero exits and rejections through onDetail', async () => {
+    const details = [];
+    await cleanupAgyConversation({
+      spawn: () => handleWith(Promise.resolve({ exitCode: 1, signal: null })),
+      command: 'agy',
+      sessionId: 'abc-123',
+      cwd: '/w',
+      timeoutMs: 200,
+      onDetail: collect(details),
+    });
+    assert.match(details[0], /cleanup exited with code=1 signal=null/);
+
+    details.length = 0;
+    await cleanupAgyConversation({
+      spawn: () => handleWith(Promise.reject(new Error('boom'))),
+      command: 'agy',
+      sessionId: 'abc-123',
+      cwd: '/w',
+      timeoutMs: 200,
+      onDetail: collect(details),
+    });
+    assert.match(details[0], /cleanup failed: boom/);
+  });
+
+  it('times out, terminates the child and never rejects', async () => {
+    let terminated = false;
+    const details = [];
+    const started = Date.now();
+    await cleanupAgyConversation({
+      spawn: () => handleWith(new Promise(() => {}), () => {
+        terminated = true;
+      }),
+      command: 'agy',
+      sessionId: 'abc-123',
+      cwd: '/w',
+      timeoutMs: 20,
+      onDetail: collect(details),
+    });
+    assert.equal(terminated, true);
+    assert.match(details[0], /cleanup timed out after 20ms/);
+    assert.ok(Date.now() - started < 1000);
+  });
+
+  it('skips an unsafe session id without spawning', async () => {
+    let spawnCalls = 0;
+    const details = [];
+    await cleanupAgyConversation({
+      spawn: () => {
+        spawnCalls += 1;
+        return handleWith(Promise.resolve({ exitCode: 0, signal: null }));
+      },
+      command: 'agy',
+      sessionId: '--yes',
+      cwd: '/w',
+      timeoutMs: 20,
+      onDetail: collect(details),
+    });
+    assert.equal(spawnCalls, 0);
+    assert.match(details[0], /invalid session id/);
   });
 });
 

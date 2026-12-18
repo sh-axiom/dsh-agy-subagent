@@ -59,7 +59,7 @@ without knowing a commit hash:
 1. Turn on **Custom plugin indexes** (Plugins page → Experimental plugins → More).
 2. Plugins → **Discover** → **Add index source**:
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.3.0).
+3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.5.1).
 
 Versions are pinned to release commits, so an install is reproducible:
 
@@ -114,7 +114,7 @@ Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configu
 | `agent` | `string` | — | Optional agy agent selected via `--agent`. |
 | `thoughtLevel` | `'low' \| 'medium' \| 'high' \| 'xhigh'` | — | Optional reasoning level. ACP: `session/set_config_option` (`thought_level`); print: `--effort`. |
 | `mcpServers` | `object[]` | `[]` | ACP only: per-session MCP server definitions passed to `session/new`. |
-| `cleanupConversation` | `boolean` | `false` | ACP only: after the run (or a startup failure) delete the agy conversation created for it with `agy conversations clean --yes <sessionId>`. Off by default because it deletes agy history. |
+| `cleanupConversation` | `boolean` | `false` | ACP only: after the run (or a startup failure) delete the agy conversation created for it with `agy conversations clean --yes <sessionId>`. Off by default because it deletes agy history. The cleanup wait is bounded (default `disposeGraceMs`); failures are logged on the host only. |
 | `transport` | `'acp' \| 'print'` | `'acp'` | Wire protocol. `acp` runs `agy acp --stdio` and speaks the Agent Client Protocol; `print` runs the legacy one-shot `agy -p … --output-format stream-json`. |
 | `skipPermissions` | `boolean` | `false` | When true, passes `--dangerously-skip-permissions` and auto-approves ACP permission requests. Off by default: unattended permission requests are denied. |
 | `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
@@ -203,7 +203,7 @@ After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the 
   log file inside the caller's workspace would pollute the delegated repository, and the DSH host process (unlike
   a sandboxed shell) can write the CLI's own state directory. If your deployment needs isolated logs, set
   `env`/`HOME` for the child instead.
-- **Bounded streams**: print mode caps one stdout line at 1088 KiB (oversized lines are dropped and counted) and retained fallback text at 1 MiB; ACP mode caps one JSON-RPC frame at 8 MiB.
+- **Bounded streams**: print mode caps one stdout line at 1088 KiB (oversized lines are dropped and counted) and retained fallback text at 1 MiB; ACP mode caps one JSON-RPC frame's content bytes at 8 MiB (line terminators excluded; an oversized frame fails the run).
 - **Prompt transport**: print mode passes the task as one process argument (`agy -p <prompt>`, visible to same-user process inspection while the child runs; capped at 120 KiB). ACP mode carries the prompt in JSON-RPC over the child's stdio pipes, so it does not appear on the command line.
 
 ## Limitations

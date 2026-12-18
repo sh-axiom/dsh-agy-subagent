@@ -21,11 +21,17 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Conversation cleanup spawn: `agy conversations clean <id> --yes`.
+// Conversation cleanup spawn: `agy conversations clean --yes <id>` (flags before the id).
 if (process.argv.includes('conversations') && process.argv.includes('clean')) {
-  // `agy conversations clean --yes <id>`: the id is the last positional argument.
-  const conversationId = process.argv[process.argv.length - 1] ?? 'unknown';
-  writeFileSync(join(process.cwd(), 'cleanup.txt'), `${conversationId}\n`);
+  const cleanIndex = process.argv.indexOf('clean');
+  const yesIndex = process.argv.indexOf('--yes');
+  const cleanupArgs = process.argv.slice(2);
+  const conversationId = cleanupArgs[cleanupArgs.length - 1] ?? '';
+  if (yesIndex !== cleanIndex + 1 || yesIndex + 1 !== process.argv.length - 1 || conversationId.length === 0) {
+    process.stderr.write('fake-agy-acp: expected `conversations clean --yes <id>`\n');
+    process.exit(2);
+  }
+  writeFileSync(join(process.cwd(), 'cleanup.txt'), `${JSON.stringify(cleanupArgs)}\n`);
   process.stdout.write('cleaned\n');
   process.exit(0);
 }
