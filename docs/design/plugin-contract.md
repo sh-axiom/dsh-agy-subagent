@@ -1,3 +1,8 @@
+<!-- AMENDMENT 2026-12-18 (release 0.5.0): ACP framing now uses the shared
+`@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTransport` (the official Codex provider's transport)
+behind a bounded line splitter that preserves the 8 MiB frame cap; `@deepseek-ai/dsh-sdk-protocol`
+is declared as an optional peer. `cleanupConversation` (default false) optionally deletes the
+agy conversation created by the run. -->
 <!-- AMENDMENT 2026-12-18 (alignment with the official providers, release 0.4.0): `model` is
 optional again (omitted inherits agy settings), `skipPermissions` defaults to false and permission
 requests are denied unless explicitly enabled, the ACP run is published only after the handshake

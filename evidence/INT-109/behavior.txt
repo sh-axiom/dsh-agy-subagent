@@ -1,0 +1,17 @@
+== tests (node>=24) ==
+prepared .scratch/e2e-pkg
+ℹ tests 44
+ℹ pass 44
+ℹ fail 0
+
+== stub: shared-transport ACP run ==
+stopReason: completed | elapsed: 0.0s
+artifact verified: <repo>/.scratch/e2e/run-te05PZ/e2e.txt
+
+== stub: cleanupConversation ==
+stopReason: completed | elapsed: 0.0s
+conversation cleanup verified
+
+== stub: thought level + MCP still work through the shared transport ==
+stopReason: completed | elapsed: 0.0s
+output: [{"type":"text","text":"mcp servers: [{\"name\":\"demo\",\"command\":\"echo\"}]\nWriting e2e.txt…\nCreated e2e.txt and wrote E2E_OK.\n"}]

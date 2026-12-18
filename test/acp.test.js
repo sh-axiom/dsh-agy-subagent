@@ -3,14 +3,23 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-
-import { buildAcpArgv, looksLikeQuotaNotice, ACP_TRANSPORT, ACP_PROTOCOL_VERSION } from '../lib/acp.js';
+import { pathToFileURL } from 'node:url';
 
 // Deterministic ACP coverage: argv/framing helpers here, the full provider path through
-// scripts/fake-agy-acp.mjs below. Neither touches account quota.
+// scripts/fake-agy-acp.mjs below. Neither touches account quota. `lib/acp.js` imports the shared
+// DSH JSON-RPC transport, so helper tests import the prepared runtime copy (like index.test.js).
 const repo = join(import.meta.dirname, '..');
-const prepared = join(repo, '.scratch', 'e2e-pkg', 'lib', 'index.js');
+const preparedLib = join(repo, '.scratch', 'e2e-pkg', 'lib');
+const prepared = join(preparedLib, 'index.js');
 const available = existsSync(prepared);
+const acpModule = available ? await import(pathToFileURL(join(preparedLib, 'acp.js')).href) : {};
+const {
+  BoundedLineInput,
+  buildAcpArgv,
+  looksLikeQuotaNotice,
+  ACP_TRANSPORT,
+  ACP_PROTOCOL_VERSION,
+} = acpModule;
 
 function runE2e(args) {
   try {
@@ -25,7 +34,7 @@ function runE2e(args) {
   }
 }
 
-describe('acp helpers', () => {
+describe('acp helpers', { skip: available ? false : 'run scripts/prepare-test-runtime.mjs first' }, () => {
   it('builds `agy acp --stdio` argv without putting the prompt on the command line', () => {
     assert.deepEqual(buildAcpArgv({ command: 'agy' }), ['agy', 'acp', '--stdio']);
     const flagged = buildAcpArgv({ command: 'agy', agent: 'reviewer', skipPermissions: true, sandbox: true, addDirs: ['/w/a', ''] });
@@ -42,6 +51,19 @@ describe('acp helpers', () => {
   it('advertises the ACP transport id and protocol version', () => {
     assert.equal(ACP_TRANSPORT, 'acp');
     assert.equal(ACP_PROTOCOL_VERSION, 1);
+  });
+
+  it('drops oversized frames before the shared transport sees them', async () => {
+    const input = new BoundedLineInput(16);
+    const output = [];
+    input.on('data', (chunk) => output.push(chunk.toString()));
+    input.write('{"a":1}\n{"long":"0123456789"}\n{"b":2}\n');
+    input.write('{"partial":"0123456789');
+    input.write('0123456789"}\n');
+    input.end('{"tail":3}');
+    await new Promise((resolve) => input.on('end', resolve));
+    assert.equal(output.join(''), '{"a":1}\n{"b":2}\n{"tail":3}');
+    assert.equal(input.oversizedFrames, 2);
   });
 });
 
@@ -122,6 +144,15 @@ describe('acp provider path against a deterministic stub', { skip: available ? f
     ]);
     assert.equal(status, 0, output.slice(-400));
     assert.match(output, /mcp servers: .*demo.*echo/);
+  });
+
+  it('cleans up the agy conversation when cleanupConversation is enabled', () => {
+    const { status, output } = runE2e([
+      '--agy-command', stub, '--transport', 'acp', '--cleanup-conversation', 'true',
+    ]);
+    assert.equal(status, 0, output.slice(-400));
+    assert.match(output, /conversation cleanup verified/);
+    assert.match(output, /stopReason: completed/);
   });
 
   it('keeps the legacy print transport working', () => {

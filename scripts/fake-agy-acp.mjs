@@ -19,6 +19,16 @@
  * Usage (through the provider): `node scripts/provider-e2e.mjs --agy-command scripts/fake-agy-acp.mjs --transport acp`
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Conversation cleanup spawn: `agy conversations clean <id> --yes`.
+if (process.argv.includes('conversations') && process.argv.includes('clean')) {
+  // `agy conversations clean --yes <id>`: the id is the last positional argument.
+  const conversationId = process.argv[process.argv.length - 1] ?? 'unknown';
+  writeFileSync(join(process.cwd(), 'cleanup.txt'), `${conversationId}\n`);
+  process.stdout.write('cleaned\n');
+  process.exit(0);
+}
 
 if (!process.argv.includes('acp') || !process.argv.includes('--stdio')) {
   process.stderr.write('fake-agy-acp: expected `acp --stdio`\n');

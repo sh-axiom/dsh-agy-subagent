@@ -86,6 +86,8 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 - **模型不存在会立即失败**：ACP 会话会公布可用模型目录，过期的 `model` 会在启动阶段报错并列出可用 ID，而不是悄悄换成一个别的模型跑。
 - **额度上限是以普通文本返回的**：`agy` 把 `quota reached` 当作正常 agent 消息并给 `stopReason: end_turn`；本插件识别这种形态，报成 `stopReason: error` 且 `category: limit`，不会伪装成一次成功的空委派。
 
+ACP 的帧层使用 DSH 共享的 `@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTransport`（与官方 Codex provider 相同的行传输），外面套一个有界行拆分器，保留单帧 8 MiB 上限。
+
 需要旧行为的话，固定 `transport: 'print'` 即可。
 
 ## 配置
@@ -101,6 +103,7 @@ dsh plugin --profile <name> add git+https://github.com/sh-axiom/dsh-agy-subagent
 | `agent` | `string` | — | 可选的 agy agent，通过 `--agent` 指定。 |
 | `thoughtLevel` | `'low' \| 'medium' \| 'high' \| 'xhigh'` | — | 可选思考强度。ACP：`session/set_config_option`（`thought_level`）；print：`--effort`。 |
 | `mcpServers` | `object[]` | `[]` | 仅 ACP：传给 `session/new` 的会话级 MCP 服务器定义。 |
+| `cleanupConversation` | `boolean` | `false` | 仅 ACP：运行结束（或启动失败）后，用 `agy conversations clean --yes <sessionId>` 删除本次创建的 agy 会话。默认关闭，因为会删除 agy 历史。 |
 | `transport` | `'acp' \| 'print'` | `'acp'` | 通信协议：`acp` 启动 `agy acp --stdio` 并讲 Agent Client Protocol；`print` 走旧的 `agy -p … --output-format stream-json`。 |
 | `skipPermissions` | `boolean` | `false` | 为 true 时传入 `--dangerously-skip-permissions` 并自动批准 ACP 权限请求。默认关闭：无交互审批的权限请求一律拒绝。 |
 | `sandbox` | `boolean` | `false` | 是否传入 `--sandbox` 以启用终端沙箱限制。 |
@@ -191,7 +194,7 @@ node scripts/probe-agy.mjs --model gemini-4-carbon-high
 ## 已知限制
 
 - **仅支持一次性执行**：每次调用启动全新 `agy` 子进程（`inheritsParentContext = false`，`NO_START_CAPABILITIES`）；不支持追加消息（`send_message`）、会话恢复或续接。
-- **agy 会保留自己的会话历史**：在 agy 1.6.0 实测，`session/new` 会创建一条已保存会话（其 ID 等于 ACP 的 `sessionId`），且 `session/close` 不会删除它；ACP 协议与 `agy acp --help` 都没有禁用持久化的开关。provider 选择记录该事实而不擅自删除用户数据；可用 `agy conversations clean <sessionId> --yes` 手动清理。
+- **agy 会保留自己的会话历史**：在 agy 1.6.0 实测，`session/new` 会创建一条已保存会话（其 ID 等于 ACP 的 `sessionId`），且 `session/close` 不会删除它；ACP 协议与 `agy acp --help` 都没有禁用持久化的开关。配置 `cleanupConversation: true` 可在本次运行（或启动失败）后只删除本次会话；默认关闭，避免隐式删除用户历史；也可手动 `agy conversations clean --yes <sessionId>`。
 - **仅支持纯文本提示词**：空提示词或非文本内容块在启动前被拒绝；多段文本以空行（`\n\n`）拼接。
 - **两种传输**：默认 ACP（`agy acp --stdio`）；`transport: 'print'` 保留旧的一次性 `agy -p <prompt> --output-format stream-json` 路径。
 - **ACP 没有墙钟超时**（官方 provider 同样如此）；`printTimeoutMs` 只对 print 生效。长任务由调用方取消，取消前已发生的文件改动不会回滚。

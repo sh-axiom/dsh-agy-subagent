@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-subagent",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "One-shot Google Antigravity CLI (agy) subagent provider for DeepSeek Harness",
   "publishConfig": {
     "access": "public"
@@ -51,7 +51,8 @@
     "@deepseek-ai/dsh-subprocess": "^0.2.2-rc.1 || ^0.3.0-rc.2",
     "@deepseek-ai/dsh-timeout": "^0.2.2-rc.1 || ^0.3.0-rc.2",
     "@deepseek-ai/dsh-brand": "^0.2.2-rc.1 || ^0.3.0-rc.2",
-    "@deepseek-ai/schemastery": "~3.19.0 || ~3.20.0"
+    "@deepseek-ai/schemastery": "~3.19.0 || ~3.20.0",
+    "@deepseek-ai/dsh-sdk-protocol": "^0.2.2-rc.1 || ^0.3.0-rc.2"
   },
   "icon": "./icon.svg",
   "peerDependenciesMeta": {
@@ -71,6 +72,9 @@
       "optional": true
     },
     "@deepseek-ai/schemastery": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-sdk-protocol": {
       "optional": true
     }
   },

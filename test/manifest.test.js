@@ -39,6 +39,7 @@ describe('package manifest', () => {
       '@deepseek-ai/dsh-subprocess',
       '@deepseek-ai/dsh-timeout',
       '@deepseek-ai/dsh-brand',
+      '@deepseek-ai/dsh-sdk-protocol',
     ]) {
       assert.match(manifest.peerDependencies[name], /\^0\.3\.0-rc\.2/, `${name} peer range must cover 0.3.x`);
     }

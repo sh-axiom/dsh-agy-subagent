@@ -97,6 +97,8 @@ Two consequences worth knowing:
   message with `stopReason: end_turn`; this provider recognises that shape and reports it as
   `stopReason: error` with `category: limit` rather than a successful empty delegation.
 
+ACP framing uses DSH's shared `@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTransport` (the same line transport the official Codex provider uses), fed through a bounded line splitter that keeps the 8 MiB per-frame limit.
+
 Print mode is still supported for anyone who pins `transport: 'print'`.
 
 ## Configuration
@@ -112,6 +114,7 @@ Configure `subagent-agy` in your profile's `cordis.patch.yml` (or plugin configu
 | `agent` | `string` | — | Optional agy agent selected via `--agent`. |
 | `thoughtLevel` | `'low' \| 'medium' \| 'high' \| 'xhigh'` | — | Optional reasoning level. ACP: `session/set_config_option` (`thought_level`); print: `--effort`. |
 | `mcpServers` | `object[]` | `[]` | ACP only: per-session MCP server definitions passed to `session/new`. |
+| `cleanupConversation` | `boolean` | `false` | ACP only: after the run (or a startup failure) delete the agy conversation created for it with `agy conversations clean --yes <sessionId>`. Off by default because it deletes agy history. |
 | `transport` | `'acp' \| 'print'` | `'acp'` | Wire protocol. `acp` runs `agy acp --stdio` and speaks the Agent Client Protocol; `print` runs the legacy one-shot `agy -p … --output-format stream-json`. |
 | `skipPermissions` | `boolean` | `false` | When true, passes `--dangerously-skip-permissions` and auto-approves ACP permission requests. Off by default: unattended permission requests are denied. |
 | `sandbox` | `boolean` | `false` | Passes `--sandbox` to enable terminal restrictions. |
@@ -206,7 +209,7 @@ After adding the plugin to a DSH profile, confirm `subagent_agy` appears in the 
 ## Limitations
 
 - **One-shot execution**: Every call starts a fresh `agy` child (`inheritsParentContext = false`, `NO_START_CAPABILITIES`). Follow-up messages (`send_message`), conversation resume and session continuation are not supported.
-- **agy keeps its own conversation history**: measured on agy 1.6.0, `session/new` creates a saved conversation whose id equals the ACP `sessionId`, and `session/close` does not remove it; neither the ACP protocol nor `agy acp --help` offers an ephemeral switch. The provider documents this instead of deleting user data; clean it manually with `agy conversations clean <sessionId> --yes`.
+- **agy keeps its own conversation history**: measured on agy 1.6.0, `session/new` creates a saved conversation whose id equals the ACP `sessionId`, and `session/close` does not remove it; neither the ACP protocol nor `agy acp --help` offers an ephemeral switch. Set `cleanupConversation: true` to delete only this run's conversation after it ends (or clean manually with `agy conversations clean --yes <sessionId>`); the default is off so user history is never deleted implicitly.
 - **Text-only prompts**: Requests containing empty prompts or non-text content blocks are rejected before spawning. Multi-block text prompts are concatenated with blank lines (`\n\n`).
 - **Two transports**: ACP (`agy acp --stdio`) is the default; `transport: 'print'` keeps the legacy one-shot `agy -p <prompt> --output-format stream-json` path.
 - **No wall-clock timeout for ACP** (the official providers have the same limitation); `printTimeoutMs` applies to print mode only. The caller cancels long work, and files changed before cancellation are not rolled back.

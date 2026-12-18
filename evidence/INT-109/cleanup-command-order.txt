@@ -1,0 +1,4 @@
+session: 5b5f37ed-af58-45f7-adcc-17725e98450b
+counts before/new/after: 109 110 109
+wrong order (id --yes): exit 1 | Error: conversation "--yes" not found | still listed: True
+right order (--yes id): exit 0 | Deleted 1 conversation(s), reclaimed 416.0 KB.

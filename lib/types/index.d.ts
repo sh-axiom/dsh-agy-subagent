@@ -29,6 +29,8 @@ export interface Config {
   thoughtLevel?: AgyThoughtLevel;
   /** ACP-only per-session MCP server definitions passed to `session/new` (default `[]`). */
   mcpServers?: Array<Record<string, unknown>>;
+  /** ACP-only: delete the agy conversation created by this run with `agy conversations clean --yes <sessionId>` (default `false`). */
+  cleanupConversation?: boolean;
   /** Wire protocol: ACP over `agy acp --stdio`, or the legacy one-shot print mode (default `acp`). */
   transport?: AgyTransport;
   /** Pass `--dangerously-skip-permissions` and auto-approve ACP permission requests (default `false`; unattended approvals are denied). */

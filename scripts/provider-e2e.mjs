@@ -58,7 +58,7 @@ function discoverRuntimeRoot(explicit) {
 const runtimeRoot = discoverRuntimeRoot(arg('runtime-root', ''));
 if (!existsSync(join(runtimeRoot, 'cordis'))) throw new Error('the resolved runtime root has no cordis package; pass --runtime-root');
 mkdirSync(join(scratchPkg, 'node_modules', '@deepseek-ai'), { recursive: true });
-for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'schemastery']) {
+for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'dsh-sdk-protocol', 'schemastery']) {
   const linkPath = join(scratchPkg, 'node_modules', '@deepseek-ai', name);
   if (existsSync(linkPath)) continue; // idempotent: the shared copy may already be linked
   symlinkSync(join(runtimeRoot, name), linkPath);
@@ -75,6 +75,7 @@ const agyCommand = arg('agy-command', 'agy');
 // The provider resolves `command` through the Host seam; the stub reports its own path verbatim.
 const transport = arg('transport', 'acp');
 const skipPermissions = arg('skip-permissions', 'false') === 'true';
+const cleanupConversation = arg('cleanup-conversation', 'false') === 'true';
 const agent = arg('agent', undefined);
 const thoughtLevel = arg('thought-level', undefined);
 const mcpServers = [];
@@ -89,6 +90,7 @@ const providerConfig = {
   mode: 'accept-edits',
   transport,
   skipPermissions,
+  cleanupConversation,
   disposeGraceMs: 3000,
 };
 
@@ -173,6 +175,12 @@ if (result.diagnostic) console.log('diagnostic:', result.diagnostic);
 if (process.env.E2E_DEBUG === '1') console.log('child workdir:', workdir);
 await run.dispose();
 console.log('disposed');
+if (cleanupConversation && agyCommand.endsWith('fake-agy-acp.mjs')) {
+  // The stub records the cleanup command; a real agy deletes its conversation instead.
+  const cleanupMarker = join(workdir, 'cleanup.txt');
+  if (!existsSync(cleanupMarker)) throw new Error('cleanupConversation was enabled but no cleanup command ran');
+  console.log('conversation cleanup verified');
+}
 
 // Independent check of the side effect the child was asked to produce.
 import { readFileSync } from 'node:fs';

@@ -1,0 +1,21 @@
+== live agy attempts, 2026-12-18 ~16:35-16:40 (quota-limited) ==
+
+1) defaults (no model configured -> agy selected gemini-4-neon-high):
+run id: 339a1b7a-bd48-4b0b-b066-fa4197e4efb0
+stopReason: error | elapsed: 3.9s
+diagnostic: Subagent failure (product: agy; transport: acp; stage: session/prompt; category: limit; reason: account limit reported as a message; stop: end_turn; mode: accept-edits; model: gemini-4-neon-high)
+if (!existsSync(artifact)) throw new Error('child did not create e2e.txt');
+Error: child did not create e2e.txt
+
+2) explicit carbon + thoughtLevel high (handshake completed; prompt blocked by account quota):
+run id: e99aca3d-f5c6-4580-9c00-df7046aca598
+stopReason: error | elapsed: 4.9s
+diagnostic: Subagent failure (product: agy; transport: acp; stage: session/prompt; category: limit; reason: account limit reported as a message; stop: end_turn; mode: accept-edits; model: gemini-4-carbon-high)
+Error: child did not create e2e.txt
+
+3) cleanupConversation=true on a quota-failed run: conversation count was 109 before and 109 after (created session cleaned):
+run id: 675eb4e5-5bb3-4e6b-afbd-f1d98cf41072
+stopReason: error | elapsed: 3.1s
+diagnostic: Subagent failure (product: agy; transport: acp; stage: session/prompt; category: limit; reason: account limit reported as a message; stop: end_turn; mode: accept-edits; model: gemini-4-neon-high)
+
+Result: startup/initialize/session/new/set_model(optional)/set_mode/prompt ran against real agy. Account quota was reached in prompt (reset ~3h20m); artifact delegation success not verified on 0.5.0. Previous successful real run: INT-104.

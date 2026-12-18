@@ -51,6 +51,7 @@ describe('plugin module (apply/Config)', { skip: available ? false : 'run script
     assert.equal(resolved.agent, undefined);
     assert.equal(resolved.thoughtLevel, undefined);
     assert.deepEqual(resolved.mcpServers, []);
+    assert.equal(resolved.cleanupConversation, false);
   });
 
   it('accepts the optional P3 fields through the schema', async () => {
@@ -60,11 +61,13 @@ describe('plugin module (apply/Config)', { skip: available ? false : 'run script
       agent: 'reviewer',
       thoughtLevel: 'high',
       mcpServers: [{ name: 'demo', command: 'echo' }],
+      cleanupConversation: true,
     });
     assert.equal(resolved.mode, 'default');
     assert.equal(resolved.agent, 'reviewer');
     assert.equal(resolved.thoughtLevel, 'high');
     assert.deepEqual(resolved.mcpServers, [{ name: 'demo', command: 'echo' }]);
+    assert.equal(resolved.cleanupConversation, true);
   });
 
   it('rejects an invalid configuration instead of coercing it', async () => {

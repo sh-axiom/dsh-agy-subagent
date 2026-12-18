@@ -53,7 +53,7 @@ for (const part of ['lib', 'locale', 'package.json', 'cordis.patch.yml', 'icon.s
   cpSync(join(repo, part), join(target, part), { recursive: true });
 }
 mkdirSync(join(target, 'node_modules', '@deepseek-ai'), { recursive: true });
-for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'schemastery']) {
+for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', 'dsh-brand', 'dsh-sdk-protocol', 'schemastery']) {
   symlinkSync(join(runtimeRoot, name), join(target, 'node_modules', '@deepseek-ai', name));
 }
 console.log(`prepared ${target.replace(repo + '/', '')}`);
