@@ -7,6 +7,7 @@
  * Exit codes: 0 all checks pass, 1 a check failed, 2 usage/environment problem.
  */
 import { execFileSync } from 'node:child_process';
+import { parseJsonPrefix } from './parse-json-prefix.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -98,8 +99,9 @@ if (!offline) {
 
 check('tarball ships the runtime files and nothing accidental', () => {
   const out = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: repo, encoding: 'utf8' });
-  // npm 12 prints an object keyed by package name, older versions an array.
-  const parsed = JSON.parse(out.slice(out.indexOf('{')));
+  // npm 12 prints an object keyed by package name, older versions an array; some versions append
+  // notices after the JSON, so parse the first JSON value rather than the whole stdout.
+  const parsed = parseJsonPrefix(out);
   const packed = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0];
   const names = packed.files.map((f) => f.path);
   // Every module the entry point can import must physically ship; a stale `files` list once
