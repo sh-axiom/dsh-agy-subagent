@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 88,
+  "revision": 91,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -6804,12 +6804,16 @@
         "R151": "transport closes when child stdin errors/closes, the dead EOF tail path is removed, the cleanup stub enforces --yes-before-id and the marker records the argv, and parseJsonPrefix tolerates leading bracket noise with tests",
         "R152": "package.json test script uses node --test test/*.test.js; CI coverage of the DSH-dependent ACP tests is recorded as follow-up for the TypeScript/tooling intent"
       },
-      "state": "captured",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
       "artifacts": {
-        "intent": "intent/INT-112/intent.md"
+        "intent": "intent/INT-112/intent.md",
+        "spec": "spec/INT-112.md",
+        "plan": "plans/INT-112.md",
+        "delivery": "delivery/INT-112.md",
+        "feedback": "feedback/INT-112.md"
       },
       "recommended_paths": {
         "spec": "spec/INT-112.md",
@@ -6819,12 +6823,660 @@
         "intent": "intent/INT-112/intent.md",
         "evidence": "evidence/INT-112/verification.json"
       },
-      "evidence": {},
-      "feedback": [],
+      "evidence": {
+        "R149": {
+          "path": "evidence/INT-112/review-fix-checks-1-1.json",
+          "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T10:26:09.190345+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+            "started_at": "2026-12-18T10:26:09.108642+00:00",
+            "finished_at": "2026-12-18T10:26:09.173722+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R149",
+                "R150",
+                "R151",
+                "R152"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-112.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-112/behavior.txt",
+                "feedback/INT-112.md",
+                "index.json",
+                "lib/acp.js",
+                "package.json",
+                "reviews/INT-112.md",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/parse-json-prefix.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/probe-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task112.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/verify-publish.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-112.md",
+              "declared_environment": {
+                "agy": "stub only; no quota used",
+                "network": "index pin reachability",
+                "runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R149": "cleanupConversation logs rejected/nonzero cleanup outcomes, has a finite timeout that terminates the cleanup child, validates the session id, and the helper is covered by success/failure/timeout/invalid-id tests",
+                "R150": "an oversized ACP frame fails the run instead of leaving pending requests hanging, and the 8 MiB limit counts content bytes excluding LF/CRLF; boundary tests pass",
+                "R151": "transport closes when child stdin errors/closes, the dead EOF tail path is removed, the cleanup stub enforces --yes-before-id and the marker records the argv, and parseJsonPrefix tolerates leading bracket noise with tests",
+                "R152": "package.json test script uses node --test test/*.test.js; CI coverage of the DSH-dependent ACP tests is recorded as follow-up for the TypeScript/tooling intent"
+              },
+              "acceptance_sha256": "882934e78b84fa5dc1a3cc8249f82c2faa3ae9f08500fec1dce752c1a476d79e",
+              "spec": "spec/INT-112.md",
+              "spec_sha256": "0e6dadac439930860a8b8dd321f8bac427c1d3d68b832df3b1fcbbcfeb14021e",
+              "subjects": {
+                "README.md": "bb3c1e2509819a1d381b03f516ffc2f4b16e83bac865d4f29918509b55d4d354",
+                "README.zh.md": "e58c7f3b2bc51b2dac423c26ec11791deea964473b451713eaf94cdad763cb00",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-112.md": "4c40c2b46790c64a6a9980d0e4d467b00c57e99f06eb2639cee9290780522e53",
+                "docs/design/plugin-contract.md": "740924fb16108f43d003d3b8ccd05e850e473347ae9f01be6132c8c7ad0cd212",
+                "evidence/INT-112/behavior.txt": "939048fa5edfe318e5c492366f29c5531f1318142569b853ff708ea7ef9a349d",
+                "feedback/INT-112.md": "c2e758fab339ab134eb19e1e6b206def4e2f0627e22b74e623e17f1cc26edeb4",
+                "index.json": "1c5e8b2a5b925b8ec39306c6e07d2ab435e3bbc56f6f8069489e8648e08584e1",
+                "lib/acp.js": "d0f5cfeada29481f193f41a5f171bd373ff24c2d806860f9033daafb7d4f0214",
+                "package.json": "ca2b92c7e98a8585cf969c94dea91248e7f3559a406f466b69c61bb49b6fbb5e",
+                "reviews/INT-112.md": "6288ea0d2d7c8bbc67d4ae4576e80537b1543fa2abb7bf8e993aef648befd568",
+                "scripts/fake-agy-acp.mjs": "9d3563c32804e3dbac40c8d2503137fa5fa88fce44e94cf47a9d08097c2be6cc",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/parse-json-prefix.mjs": "9de056fd5cd78b8ddc4ddc23c00b4d54abf60bc81c27529f2c0572b25199b631",
+                "scripts/prepare-test-runtime.mjs": "e0c5adb7aed52b8d91e07eaa873ace377ac112175b96145c3931c9165df0ad2d",
+                "scripts/probe-agy.mjs": "8bb4f7e0dc200c41dd47c34e6cb9825ee1d99efd91a83086a9bb369a4179a76b",
+                "scripts/provider-e2e.mjs": "0eda0dbfb165a6479c1273bb1b71af21ecee1635d9cedb50f0201c326a53dde0",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0ca4860b88fecebf16313207ec135156099bb7e0951524f8d28adb9aa37737f5",
+                "task112.json": "235411fdc7e2b82a94528eeb997b8dcf7cb5622f53cc162d877e19e285aee605",
+                "test/acp.test.js": "56adbddc3ab5ce880d42d77ae8f6942a2331712aabcf41fa2848253591c431f3",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "f3a71a26cdf5c263f5315d452027ac600f98a227d8e72e601215954d64f00e8e",
+                "test/manifest.test.js": "1b0fce2eabc76ddba22f54eceb60a41c13ba1aad8e527ae2d07ed446c40414ce",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/verify-publish.test.js": "e781985492b883297560f0a003cc894a6b0e1ef52308d38c0f44f6c58b216050",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "stub only; no quota used",
+                "declared.network": "index pin reachability",
+                "declared.runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "checked_at": "2026-12-18T10:26:09.190360+00:00",
+            "revalidated_at": "2026-12-18T10:26:09.190364+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R150": {
+          "path": "evidence/INT-112/review-fix-checks-1-1.json",
+          "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T10:26:09.190345+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+            "started_at": "2026-12-18T10:26:09.108642+00:00",
+            "finished_at": "2026-12-18T10:26:09.173722+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R149",
+                "R150",
+                "R151",
+                "R152"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-112.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-112/behavior.txt",
+                "feedback/INT-112.md",
+                "index.json",
+                "lib/acp.js",
+                "package.json",
+                "reviews/INT-112.md",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/parse-json-prefix.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/probe-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task112.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/verify-publish.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-112.md",
+              "declared_environment": {
+                "agy": "stub only; no quota used",
+                "network": "index pin reachability",
+                "runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R149": "cleanupConversation logs rejected/nonzero cleanup outcomes, has a finite timeout that terminates the cleanup child, validates the session id, and the helper is covered by success/failure/timeout/invalid-id tests",
+                "R150": "an oversized ACP frame fails the run instead of leaving pending requests hanging, and the 8 MiB limit counts content bytes excluding LF/CRLF; boundary tests pass",
+                "R151": "transport closes when child stdin errors/closes, the dead EOF tail path is removed, the cleanup stub enforces --yes-before-id and the marker records the argv, and parseJsonPrefix tolerates leading bracket noise with tests",
+                "R152": "package.json test script uses node --test test/*.test.js; CI coverage of the DSH-dependent ACP tests is recorded as follow-up for the TypeScript/tooling intent"
+              },
+              "acceptance_sha256": "882934e78b84fa5dc1a3cc8249f82c2faa3ae9f08500fec1dce752c1a476d79e",
+              "spec": "spec/INT-112.md",
+              "spec_sha256": "0e6dadac439930860a8b8dd321f8bac427c1d3d68b832df3b1fcbbcfeb14021e",
+              "subjects": {
+                "README.md": "bb3c1e2509819a1d381b03f516ffc2f4b16e83bac865d4f29918509b55d4d354",
+                "README.zh.md": "e58c7f3b2bc51b2dac423c26ec11791deea964473b451713eaf94cdad763cb00",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-112.md": "4c40c2b46790c64a6a9980d0e4d467b00c57e99f06eb2639cee9290780522e53",
+                "docs/design/plugin-contract.md": "740924fb16108f43d003d3b8ccd05e850e473347ae9f01be6132c8c7ad0cd212",
+                "evidence/INT-112/behavior.txt": "939048fa5edfe318e5c492366f29c5531f1318142569b853ff708ea7ef9a349d",
+                "feedback/INT-112.md": "c2e758fab339ab134eb19e1e6b206def4e2f0627e22b74e623e17f1cc26edeb4",
+                "index.json": "1c5e8b2a5b925b8ec39306c6e07d2ab435e3bbc56f6f8069489e8648e08584e1",
+                "lib/acp.js": "d0f5cfeada29481f193f41a5f171bd373ff24c2d806860f9033daafb7d4f0214",
+                "package.json": "ca2b92c7e98a8585cf969c94dea91248e7f3559a406f466b69c61bb49b6fbb5e",
+                "reviews/INT-112.md": "6288ea0d2d7c8bbc67d4ae4576e80537b1543fa2abb7bf8e993aef648befd568",
+                "scripts/fake-agy-acp.mjs": "9d3563c32804e3dbac40c8d2503137fa5fa88fce44e94cf47a9d08097c2be6cc",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/parse-json-prefix.mjs": "9de056fd5cd78b8ddc4ddc23c00b4d54abf60bc81c27529f2c0572b25199b631",
+                "scripts/prepare-test-runtime.mjs": "e0c5adb7aed52b8d91e07eaa873ace377ac112175b96145c3931c9165df0ad2d",
+                "scripts/probe-agy.mjs": "8bb4f7e0dc200c41dd47c34e6cb9825ee1d99efd91a83086a9bb369a4179a76b",
+                "scripts/provider-e2e.mjs": "0eda0dbfb165a6479c1273bb1b71af21ecee1635d9cedb50f0201c326a53dde0",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0ca4860b88fecebf16313207ec135156099bb7e0951524f8d28adb9aa37737f5",
+                "task112.json": "235411fdc7e2b82a94528eeb997b8dcf7cb5622f53cc162d877e19e285aee605",
+                "test/acp.test.js": "56adbddc3ab5ce880d42d77ae8f6942a2331712aabcf41fa2848253591c431f3",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "f3a71a26cdf5c263f5315d452027ac600f98a227d8e72e601215954d64f00e8e",
+                "test/manifest.test.js": "1b0fce2eabc76ddba22f54eceb60a41c13ba1aad8e527ae2d07ed446c40414ce",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/verify-publish.test.js": "e781985492b883297560f0a003cc894a6b0e1ef52308d38c0f44f6c58b216050",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "stub only; no quota used",
+                "declared.network": "index pin reachability",
+                "declared.runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "checked_at": "2026-12-18T10:26:09.190360+00:00",
+            "revalidated_at": "2026-12-18T10:26:09.190364+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R151": {
+          "path": "evidence/INT-112/review-fix-checks-1-1.json",
+          "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T10:26:09.190345+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+            "started_at": "2026-12-18T10:26:09.108642+00:00",
+            "finished_at": "2026-12-18T10:26:09.173722+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R149",
+                "R150",
+                "R151",
+                "R152"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-112.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-112/behavior.txt",
+                "feedback/INT-112.md",
+                "index.json",
+                "lib/acp.js",
+                "package.json",
+                "reviews/INT-112.md",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/parse-json-prefix.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/probe-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task112.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/verify-publish.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-112.md",
+              "declared_environment": {
+                "agy": "stub only; no quota used",
+                "network": "index pin reachability",
+                "runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R149": "cleanupConversation logs rejected/nonzero cleanup outcomes, has a finite timeout that terminates the cleanup child, validates the session id, and the helper is covered by success/failure/timeout/invalid-id tests",
+                "R150": "an oversized ACP frame fails the run instead of leaving pending requests hanging, and the 8 MiB limit counts content bytes excluding LF/CRLF; boundary tests pass",
+                "R151": "transport closes when child stdin errors/closes, the dead EOF tail path is removed, the cleanup stub enforces --yes-before-id and the marker records the argv, and parseJsonPrefix tolerates leading bracket noise with tests",
+                "R152": "package.json test script uses node --test test/*.test.js; CI coverage of the DSH-dependent ACP tests is recorded as follow-up for the TypeScript/tooling intent"
+              },
+              "acceptance_sha256": "882934e78b84fa5dc1a3cc8249f82c2faa3ae9f08500fec1dce752c1a476d79e",
+              "spec": "spec/INT-112.md",
+              "spec_sha256": "0e6dadac439930860a8b8dd321f8bac427c1d3d68b832df3b1fcbbcfeb14021e",
+              "subjects": {
+                "README.md": "bb3c1e2509819a1d381b03f516ffc2f4b16e83bac865d4f29918509b55d4d354",
+                "README.zh.md": "e58c7f3b2bc51b2dac423c26ec11791deea964473b451713eaf94cdad763cb00",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-112.md": "4c40c2b46790c64a6a9980d0e4d467b00c57e99f06eb2639cee9290780522e53",
+                "docs/design/plugin-contract.md": "740924fb16108f43d003d3b8ccd05e850e473347ae9f01be6132c8c7ad0cd212",
+                "evidence/INT-112/behavior.txt": "939048fa5edfe318e5c492366f29c5531f1318142569b853ff708ea7ef9a349d",
+                "feedback/INT-112.md": "c2e758fab339ab134eb19e1e6b206def4e2f0627e22b74e623e17f1cc26edeb4",
+                "index.json": "1c5e8b2a5b925b8ec39306c6e07d2ab435e3bbc56f6f8069489e8648e08584e1",
+                "lib/acp.js": "d0f5cfeada29481f193f41a5f171bd373ff24c2d806860f9033daafb7d4f0214",
+                "package.json": "ca2b92c7e98a8585cf969c94dea91248e7f3559a406f466b69c61bb49b6fbb5e",
+                "reviews/INT-112.md": "6288ea0d2d7c8bbc67d4ae4576e80537b1543fa2abb7bf8e993aef648befd568",
+                "scripts/fake-agy-acp.mjs": "9d3563c32804e3dbac40c8d2503137fa5fa88fce44e94cf47a9d08097c2be6cc",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/parse-json-prefix.mjs": "9de056fd5cd78b8ddc4ddc23c00b4d54abf60bc81c27529f2c0572b25199b631",
+                "scripts/prepare-test-runtime.mjs": "e0c5adb7aed52b8d91e07eaa873ace377ac112175b96145c3931c9165df0ad2d",
+                "scripts/probe-agy.mjs": "8bb4f7e0dc200c41dd47c34e6cb9825ee1d99efd91a83086a9bb369a4179a76b",
+                "scripts/provider-e2e.mjs": "0eda0dbfb165a6479c1273bb1b71af21ecee1635d9cedb50f0201c326a53dde0",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0ca4860b88fecebf16313207ec135156099bb7e0951524f8d28adb9aa37737f5",
+                "task112.json": "235411fdc7e2b82a94528eeb997b8dcf7cb5622f53cc162d877e19e285aee605",
+                "test/acp.test.js": "56adbddc3ab5ce880d42d77ae8f6942a2331712aabcf41fa2848253591c431f3",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "f3a71a26cdf5c263f5315d452027ac600f98a227d8e72e601215954d64f00e8e",
+                "test/manifest.test.js": "1b0fce2eabc76ddba22f54eceb60a41c13ba1aad8e527ae2d07ed446c40414ce",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/verify-publish.test.js": "e781985492b883297560f0a003cc894a6b0e1ef52308d38c0f44f6c58b216050",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "stub only; no quota used",
+                "declared.network": "index pin reachability",
+                "declared.runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "checked_at": "2026-12-18T10:26:09.190360+00:00",
+            "revalidated_at": "2026-12-18T10:26:09.190364+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R152": {
+          "path": "evidence/INT-112/review-fix-checks-1-1.json",
+          "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T10:26:09.190345+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+            "started_at": "2026-12-18T10:26:09.108642+00:00",
+            "finished_at": "2026-12-18T10:26:09.173722+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R149",
+                "R150",
+                "R151",
+                "R152"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-112.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-112/behavior.txt",
+                "feedback/INT-112.md",
+                "index.json",
+                "lib/acp.js",
+                "package.json",
+                "reviews/INT-112.md",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/parse-json-prefix.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/probe-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task112.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/verify-publish.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-112.md",
+              "declared_environment": {
+                "agy": "stub only; no quota used",
+                "network": "index pin reachability",
+                "runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R149": "cleanupConversation logs rejected/nonzero cleanup outcomes, has a finite timeout that terminates the cleanup child, validates the session id, and the helper is covered by success/failure/timeout/invalid-id tests",
+                "R150": "an oversized ACP frame fails the run instead of leaving pending requests hanging, and the 8 MiB limit counts content bytes excluding LF/CRLF; boundary tests pass",
+                "R151": "transport closes when child stdin errors/closes, the dead EOF tail path is removed, the cleanup stub enforces --yes-before-id and the marker records the argv, and parseJsonPrefix tolerates leading bracket noise with tests",
+                "R152": "package.json test script uses node --test test/*.test.js; CI coverage of the DSH-dependent ACP tests is recorded as follow-up for the TypeScript/tooling intent"
+              },
+              "acceptance_sha256": "882934e78b84fa5dc1a3cc8249f82c2faa3ae9f08500fec1dce752c1a476d79e",
+              "spec": "spec/INT-112.md",
+              "spec_sha256": "0e6dadac439930860a8b8dd321f8bac427c1d3d68b832df3b1fcbbcfeb14021e",
+              "subjects": {
+                "README.md": "bb3c1e2509819a1d381b03f516ffc2f4b16e83bac865d4f29918509b55d4d354",
+                "README.zh.md": "e58c7f3b2bc51b2dac423c26ec11791deea964473b451713eaf94cdad763cb00",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-112.md": "4c40c2b46790c64a6a9980d0e4d467b00c57e99f06eb2639cee9290780522e53",
+                "docs/design/plugin-contract.md": "740924fb16108f43d003d3b8ccd05e850e473347ae9f01be6132c8c7ad0cd212",
+                "evidence/INT-112/behavior.txt": "939048fa5edfe318e5c492366f29c5531f1318142569b853ff708ea7ef9a349d",
+                "feedback/INT-112.md": "c2e758fab339ab134eb19e1e6b206def4e2f0627e22b74e623e17f1cc26edeb4",
+                "index.json": "1c5e8b2a5b925b8ec39306c6e07d2ab435e3bbc56f6f8069489e8648e08584e1",
+                "lib/acp.js": "d0f5cfeada29481f193f41a5f171bd373ff24c2d806860f9033daafb7d4f0214",
+                "package.json": "ca2b92c7e98a8585cf969c94dea91248e7f3559a406f466b69c61bb49b6fbb5e",
+                "reviews/INT-112.md": "6288ea0d2d7c8bbc67d4ae4576e80537b1543fa2abb7bf8e993aef648befd568",
+                "scripts/fake-agy-acp.mjs": "9d3563c32804e3dbac40c8d2503137fa5fa88fce44e94cf47a9d08097c2be6cc",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/parse-json-prefix.mjs": "9de056fd5cd78b8ddc4ddc23c00b4d54abf60bc81c27529f2c0572b25199b631",
+                "scripts/prepare-test-runtime.mjs": "e0c5adb7aed52b8d91e07eaa873ace377ac112175b96145c3931c9165df0ad2d",
+                "scripts/probe-agy.mjs": "8bb4f7e0dc200c41dd47c34e6cb9825ee1d99efd91a83086a9bb369a4179a76b",
+                "scripts/provider-e2e.mjs": "0eda0dbfb165a6479c1273bb1b71af21ecee1635d9cedb50f0201c326a53dde0",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0ca4860b88fecebf16313207ec135156099bb7e0951524f8d28adb9aa37737f5",
+                "task112.json": "235411fdc7e2b82a94528eeb997b8dcf7cb5622f53cc162d877e19e285aee605",
+                "test/acp.test.js": "56adbddc3ab5ce880d42d77ae8f6942a2331712aabcf41fa2848253591c431f3",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "f3a71a26cdf5c263f5315d452027ac600f98a227d8e72e601215954d64f00e8e",
+                "test/manifest.test.js": "1b0fce2eabc76ddba22f54eceb60a41c13ba1aad8e527ae2d07ed446c40414ce",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/verify-publish.test.js": "e781985492b883297560f0a003cc894a6b0e1ef52308d38c0f44f6c58b216050",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "stub only; no quota used",
+                "declared.network": "index pin reachability",
+                "declared.runtime": "node>=24.9.0 (local 26.15.1)"
+              }
+            },
+            "checked_at": "2026-12-18T10:26:09.190360+00:00",
+            "revalidated_at": "2026-12-18T10:26:09.190364+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F151",
+          "text": "cleanup failure logging, timeout and id validation",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-112/behavior.txt",
+          "evidence_sha256": "939048fa5edfe318e5c492366f29c5531f1318142569b853ff708ea7ef9a349d",
+          "recorded_at": "2026-12-18T10:26:09.190525+00:00"
+        },
+        {
+          "id": "F152",
+          "text": "oversized ACP frames fail instead of hanging pending requests",
+          "disposition": "resolved",
+          "evidence": "test/acp.test.js",
+          "evidence_sha256": "56adbddc3ab5ce880d42d77ae8f6942a2331712aabcf41fa2848253591c431f3",
+          "recorded_at": "2026-12-18T10:26:09.190616+00:00"
+        },
+        {
+          "id": "F153",
+          "text": "CI runs the DSH-dependent ACP/cleanup tests",
+          "disposition": "deferred",
+          "reason": "needs devDependencies and a build/prepare step; linked to the TypeScript/tooling intent",
+          "owner": "lead",
+          "recorded_at": "2026-12-18T10:26:09.190624+00:00"
+        },
+        {
+          "id": "F154",
+          "text": "parser/stub/package cleanup items",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-112/behavior.txt",
+          "evidence_sha256": "939048fa5edfe318e5c492366f29c5531f1318142569b853ff708ea7ef9a349d",
+          "recorded_at": "2026-12-18T10:26:09.190708+00:00"
+        }
+      ],
       "iterations": [],
-      "state_history": [],
-      "revision": 0,
-      "created_at": "2026-12-18T10:24:31.290201+00:00"
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-18T10:26:09.195202+00:00"
+        }
+      ],
+      "revision": 11,
+      "created_at": "2026-12-18T10:24:31.290201+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-112.md",
+            "sha256": "0e6dadac439930860a8b8dd321f8bac427c1d3d68b832df3b1fcbbcfeb14021e",
+            "attached_at": "2026-12-18T10:26:09.081304+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-112.md",
+            "sha256": "1a281d918f325519cef496138294e284219fe53d1827189ae48a58d4e68e492b",
+            "attached_at": "2026-12-18T10:26:09.081471+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-112.md",
+            "sha256": "4c40c2b46790c64a6a9980d0e4d467b00c57e99f06eb2639cee9290780522e53",
+            "attached_at": "2026-12-18T10:26:09.081684+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-112.md",
+            "sha256": "c2e758fab339ab134eb19e1e6b206def4e2f0627e22b74e623e17f1cc26edeb4",
+            "attached_at": "2026-12-18T10:26:09.081895+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "4989b68a695b4650b9f599f0d257747c",
+          "intent_id": "INT-112",
+          "proof_name": "review-fix-checks",
+          "kind": "code",
+          "requirements": [
+            "R149",
+            "R150",
+            "R151",
+            "R152"
+          ],
+          "path": "evidence/INT-112/review-fix-checks-1-1.json",
+          "proof_sha256": "51cd709ca13a4c553ea2d631b077f9ac4a8320eda6f53f31f06c14f79ad84418",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "contract_sha256": "10cab4429ebc2a562214da54c9f71c3f6caa1075e21bee9622cc0a0b7fb32ce3",
+          "contract": {
+            "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+            "requirements": [
+              "R149",
+              "R150",
+              "R151",
+              "R152"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "cordis.patch.yml",
+              "delivery/INT-112.md",
+              "docs/design/plugin-contract.md",
+              "evidence/INT-112/behavior.txt",
+              "feedback/INT-112.md",
+              "index.json",
+              "lib/acp.js",
+              "package.json",
+              "reviews/INT-112.md",
+              "scripts/fake-agy-acp.mjs",
+              "scripts/fake-agy.mjs",
+              "scripts/parse-json-prefix.mjs",
+              "scripts/prepare-test-runtime.mjs",
+              "scripts/probe-agy.mjs",
+              "scripts/provider-e2e.mjs",
+              "scripts/scan-secrets.mjs",
+              "scripts/verify-publish.mjs",
+              "task112.json",
+              "test/acp.test.js",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/verify-publish.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-112.md",
+            "declared_environment": {
+              "agy": "stub only; no quota used",
+              "network": "index pin reachability",
+              "runtime": "node>=24.9.0 (local 26.15.1)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T10:26:09.108642+00:00",
+          "finished_at": "2026-12-18T10:26:09.173722+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T10:26:09.179893+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-112/review-fix-checks-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-18T10:26:09.190398+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-12-18T10:26:09.195208+00:00",
+      "claim_history": [
+        {
+          "claim_id": "5dcb537befb24828a7a9994e7d23105b",
+          "owner": "dsh-agent (lead)",
+          "pid": 611254,
+          "acquired_at": "2026-12-18T10:26:09.081093+00:00",
+          "expires_at": "2026-12-18T10:41:09.081093+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }
