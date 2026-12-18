@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 98,
+  "revision": 99,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -7502,7 +7502,7 @@
         "R156": "CI installs devDependencies, builds, verifies lib is current, prepares the DSH runtime from devDependencies and runs all tests including ACP/cleanup (no skips); the final main workflow run is green",
         "R157": "package version 0.6.0 is pinned in index.json, web/desktop profiles install it and register subagent_agy; READMEs and design notes document the build and test workflow"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -8142,9 +8142,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-12-18T10:36:13.254256+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-12-18T10:36:20.323229+00:00"
         }
       ],
-      "revision": 14,
+      "revision": 15,
       "created_at": "2026-12-18T10:27:47.897109+00:00",
       "artifact_versions": {
         "spec": [
@@ -8305,7 +8311,12 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-12-18T10:36:13.254260+00:00"
+      "transitioned_at": "2026-12-18T10:36:20.323238+00:00",
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-113.md",
+        "document_sha256": "55ea658ac4df9cc76c769513c7fcf01f288914efe7be40cec81e693651223c06",
+        "dispositions_sha256": "0e3f0cb9064ce01f79489afc1ffeb1277c8d95b6d7f1ce9e861d87aee0791b9d"
+      }
     }
   }
 }
