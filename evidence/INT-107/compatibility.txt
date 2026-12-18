@@ -1,0 +1,35 @@
+== DSH runtime versions observed (2026-12-18) ==
+desktop app (running): 0.3.0-rc.2   (previously 0.2.3-alpha.2 when 0.2.0 was verified)
+npm global dsh:         0.3.0-rc.4
+
+== plugin state before the fix ==
+plugin_manager list_bundles: dsh-agy-subagent 0.2.0
+  error.code = incompatible-version
+  requirements = {"engines.dsh":"^0.2.2-rc.1"}
+  runtimeVersion = 0.3.0-rc.2
+Config/listConfigs(name=dsh-agy-subagent): 0 entries
+web profile startup: "dsh: skipping profile bundle \"dsh-agy-subagent\": Plugin dsh-agy-subagent@0.2.0
+  is incompatible with dsh 0.3.0-rc.4: requirements {\"engines.dsh\":\"^0.2.2-rc.1\"}"
+
+== surface verification on 0.3.0-rc.2 (desktop app asar) ==
+dsh-subagent 0.3.0-rc.2 exports: NO_START_CAPABILITIES OK, assertPositiveFinite OK,
+  assertUsableCwd OK, settleRunResult OK, subprocessRunHandle OK
+  NO_START_CAPABILITIES = {"agentOptions":false,"agentPreset":false,"outputSchema":false,"depthLimit":false}
+dsh-subprocess 0.3.0-rc.2 exports include scrubbedParentEnv; dsh-subprocess-local has graceMs, resolveExecutable
+dsh-timeout 0.3.0-rc.2 exports MAX_TIMER_DELAY_MS
+dsh-brand 0.3.0-rc.2 exports brandString
+dsh-tool-subagent 0.3.0-rc.2 Config accepts maxDepth: 'provider-managed' (line 277)
+official dsh-subagent-codex 0.3.0-rc.2 cordis.patch.yml: same insert shape as ours
+installed 0.2.0 plugin copy loads with 0.3.0-rc.2 profile deps: subagent-agy | apply: function
+desktop profile schemastery: 3.20.0; cordis (shared runtime): 4.2.0
+
+== upgrade guides checked ==
+v0.2.3-alpha.2 ... v0.3.0-rc.1 (src: installed dsh docs/upgrade-guide/README.md)
+only subagent-related item: v0.2.3-alpha.4/subagent-continuable-provider (prepareContinuable),
+which this plugin does not use (it implements start()).
+
+== semver range check (node semver, includePrerelease: true) ==
+'^0.2.2-rc.1 || ^0.3.0-rc.2'
+  0.2.2-rc.1 true | 0.2.2-rc.5 true | 0.2.3-alpha.2 true
+  0.3.0-alpha.1 false | 0.3.0-rc.2 true | 0.3.0-rc.4 true | 0.3.0 true | 0.3.5 true
+  0.4.0-rc.1 false | 0.4.0 false | 0.2.1 false

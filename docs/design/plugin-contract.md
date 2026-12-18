@@ -1,3 +1,9 @@
+<!-- AMENDMENT 2026-12-18 (compatibility): the manifest described below targets DSH 0.2.2-rc.1.
+Release 0.3.0 widens `engines.dsh` to `^0.2.2-rc.1 || ^0.3.0-rc.2` and the peer ranges to the
+same two runtime lines after checking the 0.3.0-rc.2 runtime exports and the upgrade guides from
+v0.2.3-alpha.2 through v0.3.0-rc.1: the subagent seam (`NO_START_CAPABILITIES`, assert helpers,
+`settleRunResult`, `subprocessRunHandle`), dsh-subprocess, dsh-timeout, dsh-brand and the
+tool-subagent `maxDepth: provider-managed` config are unchanged for this plugin's use. -->
 <!-- AMENDMENT 2026-12-18: the transport section below describes the original one-shot print
 mode (`agy -p … --output-format stream-json`). Release 0.2.0 adds an Agent Client Protocol
 transport (`agy acp --stdio`, JSON-RPC over stdio) and makes it the default; print mode remains

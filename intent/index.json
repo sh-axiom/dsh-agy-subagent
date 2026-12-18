@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 62,
+  "revision": 63,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -4668,6 +4668,39 @@
         "dispositions_sha256": "94ca151de25554e7df9bf8bf18526112c3e61a8d96126350e45e0560bf5d69d9"
       },
       "sealed_git_revision": "58452e5b5cb40c2650db98206e7b9a636e70914a"
+    },
+    "INT-107": {
+      "id": "INT-107",
+      "title": "Widen DSH compatibility to the 0.3 runtime line and release 0.3.0",
+      "request": "桌面应用升级到 DSH 0.3.0-rc.2 后插件因 engines.dsh ^0.2.2-rc.1 被判定 incompatible-version；经核对 0.3.0-rc.2 的 subagent 接口与升级指南无破坏性变化，需要放宽兼容声明、发 0.3.0 并在 desktop/web 两个 profile 验证可再次注册",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R129": "engines.dsh and all runtime peer ranges accept both the 0.2.x line and 0.3.x (>=0.3.0-rc.2 <0.4.0), and the manifest test asserts the widened range",
+        "R130": "Version 0.3.0 is pinned in index.json to a full 40-hex reachable commit, verify-publish passes, and both desktop (DSH 0.3.0-rc.2) and web (DSH 0.3.0-rc.4) profiles install it without an incompatibility error and register subagent_agy"
+      },
+      "state": "captured",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-107/intent.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-107.md",
+        "plan": "plans/INT-107.md",
+        "delivery": "delivery/INT-107.md",
+        "feedback": "feedback/INT-107.md",
+        "intent": "intent/INT-107/intent.md",
+        "evidence": "evidence/INT-107/verification.json"
+      },
+      "evidence": {},
+      "feedback": [],
+      "iterations": [],
+      "state_history": [],
+      "revision": 0,
+      "created_at": "2026-12-18T07:49:40.700142+00:00"
     }
   }
 }

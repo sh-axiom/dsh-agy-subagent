@@ -12,8 +12,8 @@ commit, so installs are unaffected. See `docs/security/public-repo-audit.md`.
 
 ## Prerequisites
 
-- **Node.js**: `>=24.9.0` (the installed DSH 0.2.2-rc.1 requirement)
-- **DeepSeek Harness**: `^0.2.2-rc.1` (declared as `engines.dsh`; it decides compatibility)
+- **Node.js**: `>=24.9.0`
+- **DeepSeek Harness**: `^0.2.2-rc.1 || ^0.3.0-rc.2` (declared as `engines.dsh`; it decides compatibility — the 0.2.x and 0.3.x runtime lines both expose the subagent seams this plugin imports)
 - **Google Antigravity CLI (`agy`)**: installed on `PATH` (or configured via `command`) and authenticated natively.
 - **Model IDs**: check available models with your authenticated CLI account:
 
@@ -59,7 +59,7 @@ without knowing a commit hash:
 1. Turn on **Custom plugin indexes** (Plugins page → Experimental plugins → More).
 2. Plugins → **Discover** → **Add index source**:
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.2.0).
+3. Pick `dsh-agy-subagent` and install the version you want (0.1.0 through 0.3.0).
 
 Versions are pinned to release commits, so an install is reproducible:
 

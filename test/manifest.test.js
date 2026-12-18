@@ -24,9 +24,25 @@ describe('package manifest', () => {
   });
 
   it('gates compatibility through engines.dsh and ships the expected files', () => {
-    assert.match(manifest.engines.dsh, /^\^0\.2\.2-rc/);
+    // engines.dsh is the single compatibility gate: it must keep the 0.2.x line the plugin was
+    // written for and the 0.3.x line whose subagent surface was verified unchanged.
+    assert.match(manifest.engines.dsh, /\^0\.2\.2-rc\.1/);
+    assert.match(manifest.engines.dsh, /\^0\.3\.0-rc\.2/);
     for (const required of ['lib/index.js', 'lib/run.js', 'lib/events.js', 'cordis.patch.yml', 'icon.svg']) {
       assert.ok(manifest.files.includes(required), `files must ship ${required}`);
     }
+  });
+
+  it('declares peer ranges that cover the DSH 0.3 runtime line too', () => {
+    for (const name of [
+      '@deepseek-ai/dsh-subagent',
+      '@deepseek-ai/dsh-subprocess',
+      '@deepseek-ai/dsh-timeout',
+      '@deepseek-ai/dsh-brand',
+    ]) {
+      assert.match(manifest.peerDependencies[name], /\^0\.3\.0-rc\.2/, `${name} peer range must cover 0.3.x`);
+    }
+    assert.match(manifest.peerDependencies['@deepseek-ai/cordis'], /~4\.2\.0/);
+    assert.match(manifest.peerDependencies['@deepseek-ai/schemastery'], /~3\.20\.0/);
   });
 });

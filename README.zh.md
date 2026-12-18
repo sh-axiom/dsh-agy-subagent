@@ -11,8 +11,8 @@
 
 ## 前置条件
 
-- **Node.js**：`>=24.9.0`（当前安装的 DSH 0.2.2-rc.1 要求）
-- **DeepSeek Harness**：`^0.2.2-rc.1`（通过 `engines.dsh` 声明，由它决定兼容性）
+- **Node.js**：`>=24.9.0`
+- **DeepSeek Harness**：`^0.2.2-rc.1 || ^0.3.0-rc.2`（通过 `engines.dsh` 声明，由它决定兼容性；0.2.x 与 0.3.x 两条运行时线都提供本插件使用的 subagent 接口）
 - **Google Antigravity CLI（`agy`）**：已安装并在 `PATH` 中可用（或通过 `command` 指定路径），且已完成原生登录认证。
 - **模型 ID**：可使用以下命令查看当前账号可用的模型 ID：
 
@@ -55,7 +55,7 @@ npm 发布完成后，`dsh plugin --profile <name> add dsh-agy-subagent` 会有�
 1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
 2. 插件 → **发现** → **添加索引源**：
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.2.0）。
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.3.0）。
 
 索引中的版本都固定到发布提交，安装结果可复现：
 

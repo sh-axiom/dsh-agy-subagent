@@ -1,6 +1,6 @@
 {
   "name": "dsh-agy-subagent",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "One-shot Google Antigravity CLI (agy) subagent provider for DeepSeek Harness",
   "publishConfig": {
     "access": "public"
@@ -39,15 +39,15 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": "^0.2.2-rc.1"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-rc.2"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-subagent": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-subprocess": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-timeout": "^0.2.2-rc.1",
-    "@deepseek-ai/dsh-brand": "^0.2.2-rc.1",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/cordis": "~4.1.0 || ~4.2.0",
+    "@deepseek-ai/dsh-subagent": "^0.2.2-rc.1 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-subprocess": "^0.2.2-rc.1 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-timeout": "^0.2.2-rc.1 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-brand": "^0.2.2-rc.1 || ^0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.19.0 || ~3.20.0"
   },
   "icon": "./icon.svg",
   "peerDependenciesMeta": {
