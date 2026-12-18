@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 104,
+  "revision": 105,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -8329,7 +8329,7 @@
       "requirements": {
         "R158": "real agy ACP delegation on 0.6.0 with cleanupConversation=true completes (stopReason completed, E2E_OK artifact, artifact verified) and leaves the saved-conversation count unchanged (109 -> 109); evidence/INT-110/live-success.txt records the run"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -8441,9 +8441,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-12-18T12:10:56.073695+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-12-18T12:11:07.463725+00:00"
         }
       ],
-      "revision": 8,
+      "revision": 9,
       "created_at": "2026-12-18T12:10:50.018490+00:00",
       "artifact_versions": {
         "spec": [
@@ -8526,7 +8532,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-12-18T12:10:56.073699+00:00",
+      "transitioned_at": "2026-12-18T12:11:07.463733+00:00",
       "claim_history": [
         {
           "claim_id": "5b32195a47be4722b547babf44897171",
@@ -8536,7 +8542,12 @@
           "expires_at": "2026-12-18T12:25:56.009464+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-110.md",
+        "document_sha256": "6d98c4fd5cf3842957dc85a1c9b4f8fb664ee9ee39bc5ace0af823e593f5b6ad",
+        "dispositions_sha256": "1681422e1e37925f2ec5bd4ed673a64919ab01b4634b7ea5231818d395011d93"
+      }
     }
   }
 }
