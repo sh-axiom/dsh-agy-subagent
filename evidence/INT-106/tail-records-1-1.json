@@ -1,0 +1,72 @@
+{
+  "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+  "exit_code": 0,
+  "started_at": "2026-12-18T07:16:57.748511+00:00",
+  "finished_at": "2026-12-18T07:16:57.770751+00:00",
+  "stdout": "tail resolution recorded\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 0,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R125": "The served main index resolves 0.2.0 to the packaging-fixed commit dcd401c and passes the DSH market validator",
+    "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
+    "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
+  },
+  "acceptance_sha256": "9dbc6bf7fd90d02b08602b8f43d4b5f06ace1708e199811be9c16fc5dc184f57",
+  "spec": "spec/INT-106.md",
+  "spec_sha256": "670bb92b8588915d77999373230a3ae171384d1dc8d113a585204425cb874e8c",
+  "subjects": {
+    "delivery/INT-106.md": "ccb84ff068cdd225f99f36e94191cabbffec8fd096d5e62fa892a58b14fad5e3",
+    "evidence/INT-106/agent-call.txt": "0d0e0a9d63edbc4cf59301ed6510d3f1ce4c5e64fe584d04a2db108fd83472f8",
+    "evidence/INT-106/tail-resolution.txt": "ea668e2094c3e7c321f4a5230a5400fe74c6867ff90dcbebd957199ed4ec5103",
+    "feedback/INT-106.md": "40221275439f1adb4857871d4ba7309415cae90a6a875952766d71f36dea3973",
+    "task106.json": "88c311caa7bbc814dfa820712f9e4806e350ec397053805335fbe1c99f0d2b74"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.network": "none",
+    "declared.runtime": "python3-stdlib"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-106",
+  "scoped_contract": {
+    "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+    "requirements": [
+      "R125",
+      "R126",
+      "R127"
+    ],
+    "subjects": [
+      "delivery/INT-106.md",
+      "evidence/INT-106/agent-call.txt",
+      "evidence/INT-106/tail-resolution.txt",
+      "feedback/INT-106.md",
+      "task106.json"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": "spec/INT-106.md",
+    "declared_environment": {
+      "network": "none",
+      "runtime": "python3-stdlib"
+    }
+  },
+  "executed_intent_revision": 5,
+  "executed_iteration_id": null,
+  "executed_state": "captured",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}

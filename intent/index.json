@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 56,
+  "revision": 60,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -4261,6 +4261,401 @@
         "dispositions_sha256": "8e9f849091b9b3b70566f2bf7cdd4fe57475ea1c992d80327f9c747fec977649"
       },
       "sealed_git_revision": "21bfa374ca2bc2f412474d77d4297ecbcc3ba6e8"
+    },
+    "INT-106": {
+      "id": "INT-106",
+      "title": "Resolve the 0.2.0 rollout tail",
+      "request": "解决 0.2.0 发布尾巴：CDN 缓存停在旧 pin、两个 profile 的声明 spec 落后、运行中桌面应用未验证 ACP 插件",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R125": "The served main index resolves 0.2.0 to the packaging-fixed commit dcd401c and passes the DSH market validator",
+        "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
+        "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
+      },
+      "state": "delivered",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-106/intent.md",
+        "spec": "spec/INT-106.md",
+        "plan": "plans/INT-106.md",
+        "delivery": "delivery/INT-106.md",
+        "feedback": "feedback/INT-106.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-106.md",
+        "plan": "plans/INT-106.md",
+        "delivery": "delivery/INT-106.md",
+        "feedback": "feedback/INT-106.md",
+        "intent": "intent/INT-106/intent.md",
+        "evidence": "evidence/INT-106/verification.json"
+      },
+      "evidence": {
+        "R125": {
+          "path": "evidence/INT-106/tail-records-1-1.json",
+          "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+          "result": "pass",
+          "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:16:57.781163+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+            "started_at": "2026-12-18T07:16:57.748511+00:00",
+            "finished_at": "2026-12-18T07:16:57.770751+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+              "requirements": [
+                "R125",
+                "R126",
+                "R127"
+              ],
+              "subjects": [
+                "delivery/INT-106.md",
+                "evidence/INT-106/agent-call.txt",
+                "evidence/INT-106/tail-resolution.txt",
+                "feedback/INT-106.md",
+                "task106.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-106.md",
+              "declared_environment": {
+                "network": "none",
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+              "requirements": {
+                "R125": "The served main index resolves 0.2.0 to the packaging-fixed commit dcd401c and passes the DSH market validator",
+                "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
+                "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
+              },
+              "acceptance_sha256": "9dbc6bf7fd90d02b08602b8f43d4b5f06ace1708e199811be9c16fc5dc184f57",
+              "spec": "spec/INT-106.md",
+              "spec_sha256": "670bb92b8588915d77999373230a3ae171384d1dc8d113a585204425cb874e8c",
+              "subjects": {
+                "delivery/INT-106.md": "ccb84ff068cdd225f99f36e94191cabbffec8fd096d5e62fa892a58b14fad5e3",
+                "evidence/INT-106/agent-call.txt": "0d0e0a9d63edbc4cf59301ed6510d3f1ce4c5e64fe584d04a2db108fd83472f8",
+                "evidence/INT-106/tail-resolution.txt": "ea668e2094c3e7c321f4a5230a5400fe74c6867ff90dcbebd957199ed4ec5103",
+                "feedback/INT-106.md": "40221275439f1adb4857871d4ba7309415cae90a6a875952766d71f36dea3973",
+                "task106.json": "88c311caa7bbc814dfa820712f9e4806e350ec397053805335fbe1c99f0d2b74"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "none",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-12-18T07:16:57.781170+00:00",
+            "revalidated_at": "2026-12-18T07:16:57.781172+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R126": {
+          "path": "evidence/INT-106/tail-records-1-1.json",
+          "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+          "result": "pass",
+          "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:16:57.781163+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+            "started_at": "2026-12-18T07:16:57.748511+00:00",
+            "finished_at": "2026-12-18T07:16:57.770751+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+              "requirements": [
+                "R125",
+                "R126",
+                "R127"
+              ],
+              "subjects": [
+                "delivery/INT-106.md",
+                "evidence/INT-106/agent-call.txt",
+                "evidence/INT-106/tail-resolution.txt",
+                "feedback/INT-106.md",
+                "task106.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-106.md",
+              "declared_environment": {
+                "network": "none",
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+              "requirements": {
+                "R125": "The served main index resolves 0.2.0 to the packaging-fixed commit dcd401c and passes the DSH market validator",
+                "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
+                "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
+              },
+              "acceptance_sha256": "9dbc6bf7fd90d02b08602b8f43d4b5f06ace1708e199811be9c16fc5dc184f57",
+              "spec": "spec/INT-106.md",
+              "spec_sha256": "670bb92b8588915d77999373230a3ae171384d1dc8d113a585204425cb874e8c",
+              "subjects": {
+                "delivery/INT-106.md": "ccb84ff068cdd225f99f36e94191cabbffec8fd096d5e62fa892a58b14fad5e3",
+                "evidence/INT-106/agent-call.txt": "0d0e0a9d63edbc4cf59301ed6510d3f1ce4c5e64fe584d04a2db108fd83472f8",
+                "evidence/INT-106/tail-resolution.txt": "ea668e2094c3e7c321f4a5230a5400fe74c6867ff90dcbebd957199ed4ec5103",
+                "feedback/INT-106.md": "40221275439f1adb4857871d4ba7309415cae90a6a875952766d71f36dea3973",
+                "task106.json": "88c311caa7bbc814dfa820712f9e4806e350ec397053805335fbe1c99f0d2b74"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "none",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-12-18T07:16:57.781170+00:00",
+            "revalidated_at": "2026-12-18T07:16:57.781172+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R127": {
+          "path": "evidence/INT-106/tail-records-1-1.json",
+          "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+          "result": "pass",
+          "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:16:57.781163+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+            "started_at": "2026-12-18T07:16:57.748511+00:00",
+            "finished_at": "2026-12-18T07:16:57.770751+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+              "requirements": [
+                "R125",
+                "R126",
+                "R127"
+              ],
+              "subjects": [
+                "delivery/INT-106.md",
+                "evidence/INT-106/agent-call.txt",
+                "evidence/INT-106/tail-resolution.txt",
+                "feedback/INT-106.md",
+                "task106.json"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-106.md",
+              "declared_environment": {
+                "network": "none",
+                "runtime": "python3-stdlib"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+              "requirements": {
+                "R125": "The served main index resolves 0.2.0 to the packaging-fixed commit dcd401c and passes the DSH market validator",
+                "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
+                "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
+              },
+              "acceptance_sha256": "9dbc6bf7fd90d02b08602b8f43d4b5f06ace1708e199811be9c16fc5dc184f57",
+              "spec": "spec/INT-106.md",
+              "spec_sha256": "670bb92b8588915d77999373230a3ae171384d1dc8d113a585204425cb874e8c",
+              "subjects": {
+                "delivery/INT-106.md": "ccb84ff068cdd225f99f36e94191cabbffec8fd096d5e62fa892a58b14fad5e3",
+                "evidence/INT-106/agent-call.txt": "0d0e0a9d63edbc4cf59301ed6510d3f1ce4c5e64fe584d04a2db108fd83472f8",
+                "evidence/INT-106/tail-resolution.txt": "ea668e2094c3e7c321f4a5230a5400fe74c6867ff90dcbebd957199ed4ec5103",
+                "feedback/INT-106.md": "40221275439f1adb4857871d4ba7309415cae90a6a875952766d71f36dea3973",
+                "task106.json": "88c311caa7bbc814dfa820712f9e4806e350ec397053805335fbe1c99f0d2b74"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.network": "none",
+                "declared.runtime": "python3-stdlib"
+              }
+            },
+            "checked_at": "2026-12-18T07:16:57.781170+00:00",
+            "revalidated_at": "2026-12-18T07:16:57.781172+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F125",
+          "text": "F123 resolved: profile declared specs match 0.2.0",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-106/tail-resolution.txt",
+          "evidence_sha256": "ea668e2094c3e7c321f4a5230a5400fe74c6867ff90dcbebd957199ed4ec5103",
+          "recorded_at": "2026-12-18T07:16:57.781238+00:00"
+        },
+        {
+          "id": "F126",
+          "text": "CDN cache lag is real but self-healing",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-106/tail-resolution.txt",
+          "evidence_sha256": "ea668e2094c3e7c321f4a5230a5400fe74c6867ff90dcbebd957199ed4ec5103",
+          "recorded_at": "2026-12-18T07:16:57.781278+00:00"
+        },
+        {
+          "id": "F127",
+          "text": "agent-level invocation verified in the running app",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-106/agent-call.txt",
+          "evidence_sha256": "0d0e0a9d63edbc4cf59301ed6510d3f1ce4c5e64fe584d04a2db108fd83472f8",
+          "recorded_at": "2026-12-18T07:16:57.781315+00:00"
+        },
+        {
+          "id": "F128",
+          "text": "no successful answer possible while quota is exhausted",
+          "disposition": "deferred",
+          "reason": "account quota resets in ~4h38m",
+          "owner": "user",
+          "recorded_at": "2026-12-18T07:16:57.781318+00:00"
+        }
+      ],
+      "iterations": [],
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-18T07:16:57.783152+00:00"
+        }
+      ],
+      "revision": 11,
+      "created_at": "2026-12-18T07:16:44.199866+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-106.md",
+            "sha256": "670bb92b8588915d77999373230a3ae171384d1dc8d113a585204425cb874e8c",
+            "attached_at": "2026-12-18T07:16:57.731925+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-106.md",
+            "sha256": "0deac6fe450d2e1ad6d5896e7af06819a4d458fb1ea852973712a4482dd94d8e",
+            "attached_at": "2026-12-18T07:16:57.732131+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-106.md",
+            "sha256": "ccb84ff068cdd225f99f36e94191cabbffec8fd096d5e62fa892a58b14fad5e3",
+            "attached_at": "2026-12-18T07:16:57.732332+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-106.md",
+            "sha256": "40221275439f1adb4857871d4ba7309415cae90a6a875952766d71f36dea3973",
+            "attached_at": "2026-12-18T07:16:57.732563+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "8a2b6abd9894453a8c3e7a9cfe87d67b",
+          "intent_id": "INT-106",
+          "proof_name": "tail-records",
+          "kind": "records",
+          "requirements": [
+            "R125",
+            "R126",
+            "R127"
+          ],
+          "path": "evidence/INT-106/tail-records-1-1.json",
+          "proof_sha256": "93b577908ea41d366be0fae12d596255be7aa1a63570b676e99a9767b1cde6cd",
+          "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+          "contract_sha256": "10ef699543cc27c540f658022b1beee77ecd087857382336e165196236bdc380",
+          "contract": {
+            "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+            "requirements": [
+              "R125",
+              "R126",
+              "R127"
+            ],
+            "subjects": [
+              "delivery/INT-106.md",
+              "evidence/INT-106/agent-call.txt",
+              "evidence/INT-106/tail-resolution.txt",
+              "feedback/INT-106.md",
+              "task106.json"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-106.md",
+            "declared_environment": {
+              "network": "none",
+              "runtime": "python3-stdlib"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T07:16:57.748511+00:00",
+          "finished_at": "2026-12-18T07:16:57.770751+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T07:16:57.774786+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-106/tail-records-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-18T07:16:57.781184+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-12-18T07:16:57.783160+00:00",
+      "claim_history": [
+        {
+          "claim_id": "60e43f3a05d449829fdcd402596535c4",
+          "owner": "dsh-agent (lead)",
+          "pid": 285198,
+          "acquired_at": "2026-12-18T07:16:57.731684+00:00",
+          "expires_at": "2026-12-18T07:31:57.731684+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }

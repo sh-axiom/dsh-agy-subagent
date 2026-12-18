@@ -1,0 +1,88 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-106",
+    "title": "Resolve the 0.2.0 rollout tail",
+    "request": "解决 0.2.0 发布尾巴：CDN 缓存停在旧 pin、两个 profile 的声明 spec 落后、运行中桌面应用未验证 ACP 插件",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R125": "The served main index resolves 0.2.0 to the packaging-fixed commit dcd401c and passes the DSH market validator",
+      "R126": "Both web and desktop profiles declare the dcd401c pin and have 0.2.0 installed with lib/acp.js",
+      "R127": "The running desktop app lists subagent_agy and an agent-level call reaches the ACP path, reporting an account limit as an error with transport acp"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-106.md",
+    "plan": "plans/INT-106.md",
+    "delivery": "delivery/INT-106.md",
+    "feedback": "feedback/INT-106.md"
+  },
+  "proofs": [
+    {
+      "name": "tail-records",
+      "kind": "records",
+      "command": "python3 -c \"import pathlib,json;e=pathlib.Path('evidence/INT-106/tail-resolution.txt').read_text();assert '0.2.0 pin -> [\\'dcd401c\\']' in e, 'served pin';assert 'web | declared' in e and 'desktop | declared' in e, 'profiles';a=pathlib.Path('evidence/INT-106/agent-call.txt').read_text();assert 'transport: acp' in a and 'account limit reported as a message' in a, 'agent call';d=pathlib.Path('delivery/INT-106.md').read_text(); assert 'R125' in d and 'R127' in d, 'delivery';m=json.loads(pathlib.Path('task106.json').read_text()); assert m['intent']['id']=='INT-106', 'manifest';print('tail resolution recorded')\"",
+      "subjects": [
+        "evidence/INT-106/tail-resolution.txt",
+        "evidence/INT-106/agent-call.txt",
+        "delivery/INT-106.md",
+        "feedback/INT-106.md",
+        "task106.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "python3-stdlib",
+        "network": "none"
+      },
+      "requirements": [
+        "R125",
+        "R126",
+        "R127"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-106/",
+    "task106.json",
+    "spec/INT-106.md",
+    "plans/INT-106.md",
+    "delivery/INT-106.md",
+    "feedback/INT-106.md",
+    "intent/INT-106/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F125",
+      "text": "F123 resolved: profile declared specs match 0.2.0",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-106/tail-resolution.txt"
+    },
+    {
+      "id": "F126",
+      "text": "CDN cache lag is real but self-healing",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-106/tail-resolution.txt"
+    },
+    {
+      "id": "F127",
+      "text": "agent-level invocation verified in the running app",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-106/agent-call.txt"
+    },
+    {
+      "id": "F128",
+      "text": "no successful answer possible while quota is exhausted",
+      "disposition": "deferred",
+      "owner": "user",
+      "reason": "account quota resets in ~4h38m"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

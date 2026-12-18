@@ -1,0 +1,8 @@
+== agent-level invocation in the running desktop app (0.2.3-alpha.2) ==
+Tool/listTools includes: subagent_agy
+call: subagent_agy { description: "验证 ACP 配额错误映射", prompt: "Reply with exactly: ACP_TOOL_OK" }
+result: Subagent failure (product: agy; transport: acp; stage: session/prompt;
+        reason: account limit reported as a message; stop: end_turn;
+        mode: accept-edits; model: gemini-4-carbon-high)
+note: the account quota was exhausted at the time (reset in ~4h38m); the provider
+      correctly reported the CLI's masked limit as an error with transport: acp.

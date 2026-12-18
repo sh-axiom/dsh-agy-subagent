@@ -1,0 +1,10 @@
+== served index (raw main) ==
+0.2.0 pin -> ['dcd401c']
+all pins: [('0.2.0', 'dcd401c'), ('0.1.4', '1076003'), ('0.1.3', 'b93bb8e'), ('0.1.2', '7f9d5b1'), ('0.1.1', '8a2f701'), ('0.1.0', 'a965b55')]
+
+== DSH market validator ==
+valid, latest: 0.2.0 | spec: git+https://github.com/sh-axiom/dsh-agy-subagent.git#dcd401c4166a8a793ba3cb3e65b0662f459d36e9
+
+== profiles ==
+web | declared: github:sh-axiom/dsh-agy-subagent#dcd401c4166a8a793ba3cb3e65b0662f459d36e9 | installed: 0.2.0
+desktop | declared: github:sh-axiom/dsh-agy-subagent#dcd401c4166a8a793ba3cb3e65b0662f459d36e9 | installed: 0.2.0
