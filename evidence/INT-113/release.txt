@@ -1,0 +1,14 @@
+== published index ==
+[('0.6.0', 'c521c5d'), ('0.5.1', 'fb953b8')]
+
+== web/desktop installed package ==
+web version: 0.6.0 | lib: True | types: True | src ts: 4
+desktop version: 0.6.0 | lib: True | types: True | src ts: 4
+
+== web dump-config ==
+- id: subagent-agy
+- id: tool-subagent-agy
+
+== host Config/Tool checks (from the session host inspector) ==
+Config entries: include:subagent-agy, status=schema
+Tool/listTools: subagent_agy present

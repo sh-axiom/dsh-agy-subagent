@@ -1,0 +1,32 @@
+Final pin commit (main HEAD): eb063ae (eb063ae9f68ad46c854e01be17b36215fd07253d)
+
+== green CI run for the pinned release commit c521c5d ==
+{
+ "conclusion": "success",
+ "displayTitle": "test: let provider-e2e resolve DSH from installed devDependencies",
+ "headSha": "c521c5d5ad9c1f61b455d74e77bbd8a5285f07cf",
+ "url": "https://github.com/sh-axiom/dsh-agy-subagent/actions/runs/50277099560"
+}
+
+== green CI run for the final pin commit ==
+{
+ "conclusion": "success",
+ "displayTitle": "release: re-pin 0.6.0 to the CI-green commit",
+ "headSha": "eb063ae9f68ad46c854e01be17b36215fd07253d",
+ "url": "https://github.com/sh-axiom/dsh-agy-subagent/actions/runs/50277217452"
+}
+
+
+✓ main ci · 50277217452
+Triggered via push about 1 minute ago
+
+JOBS
+✓ test in 16s (ID 155074081773)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+test: .github#2
+
+
+For more information about the job, try: gh run view --job=155074081773
+View this run on GitHub: https://github.com/sh-axiom/dsh-agy-subagent/actions/runs/50277217452

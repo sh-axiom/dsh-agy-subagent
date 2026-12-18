@@ -1,0 +1,13 @@
+== post-pin local verification ==
+  ok   index pins this version with a full commit — 0.6.0 @ c521c5d
+  skip format-1 validation — the DSH validator package is not available here
+  ok   pinned commit is reachable — https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/… → 0.6.0
+  ok   tarball ships the runtime files and nothing accidental — 34 files, 63.5 KiB
+
+verify-publish: all checks passed
+
+== test summary ==
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ skipped 0
