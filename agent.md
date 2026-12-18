@@ -10,8 +10,10 @@ Those records are archived outside this repository; their recorded commit ids no
 Work here starts a fresh chain.
 
 ## Commands
-- Unit tests: `node --test test/` (the DSH-dependent suites need `node scripts/prepare-test-runtime.mjs`
-  first and skip themselves otherwise)
+- Build: `npm ci --ignore-scripts && npm run build` (TypeScript `src/` -> committed `lib/` + `lib/types/`)
+- Unit tests: `node scripts/prepare-test-runtime.mjs` then `node --test test/*.test.js`
+  (the prepare script uses devDependencies when installed, otherwise the host DSH runtime)
+- Do not hand-edit `lib/`; edit `src/` and run `npm run build`.
 - Deterministic wiring test: `node scripts/provider-e2e.mjs --cwd . --agy-command scripts/fake-agy.mjs`
 - Release checks: `node scripts/verify-publish.mjs` (`--offline` skips the network probe)
 - Secret/PII gate: `node scripts/scan-secrets.mjs` (must stay at zero findings)

@@ -5,7 +5,7 @@ version: 1
 profile: lite
 tier_default: auto
 modules: [project_chain, plan, verify, self_review, report, intent, spec]
-verify: ["node --test test/"]
+verify: ["node --test test/*.test.js"]
 plan_dir: plans
 instructions_file: agent.md
 release:

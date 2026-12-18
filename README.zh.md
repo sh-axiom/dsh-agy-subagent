@@ -55,7 +55,7 @@ npm 发布完成后，`dsh plugin --profile <name> add dsh-agy-subagent` 会有�
 1. 打开 **自定义插件索引**（插件页 → 实验性插件 → 更多）。
 2. 插件 → **发现** → **添加索引源**：
    `https://raw.githubusercontent.com/sh-axiom/dsh-agy-subagent/main/index.json`
-3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.5.1）。
+3. 选择 `dsh-agy-subagent` 并安装所需版本（0.1.0 至 0.6.0）。
 
 索引中的版本都固定到发布提交，安装结果可复现：
 
@@ -149,20 +149,27 @@ ACP 的帧层使用 DSH 共享的 `@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTr
       HTTPS_PROXY: http://127.0.0.1:8080
 ```
 
-## 验证步骤
+## 开发构建与验证
 
-先准备一份可导入的副本（会把 DSH 运行时链接到 `.scratch/e2e-pkg`，未准备时相关测试自动跳过）：
+运行时源码是 `src/` 下的 TypeScript；`lib/` 由 `tsc`（`npm run build`）生成：编译后的 JS、source map
+与 `lib/types/` 下的声明文件会提交并随包发布。运行时只需要预构建的 `lib/`；devDependencies 只用于构建
+和运行依赖 DSH 的测试。
 
 ```bash
-node scripts/prepare-test-runtime.mjs
+npm ci --ignore-scripts
+npm run build        # src -> lib（以及 lib/types、source map）
+npm run typecheck
+node scripts/prepare-test-runtime.mjs   # 已安装 node_modules/@deepseek-ai 时优先使用它
 node --test test/*.test.js
 ```
 
-运行语法检查与单元测试（不调用真实 `agy`，不依赖外部 DSH 安装包）：
+没有安装 devDependencies 时，`prepare-test-runtime.mjs` 会回退到宿主 DSH 安装；未准备测试运行时副本时，
+依赖 DSH 的测试套件会自动跳过。CI 执行同样的构建，并用 `git diff --exit-code -- lib` 校验已提交的 `lib/`
+与新构建一致，再从 devDependencies 准备运行时并跑全部测试（包括 ACP 与 cleanup 套件）。行为测试不需要
+真实 `agy`；只有下面可选的真机探测会消耗配额。
 
 ```bash
-node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/probe-agy.mjs
-node --test test/*.test.js
+node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/fake-agy-acp.mjs scripts/probe-agy.mjs
 ```
 
 确定性的接线测试不消耗配额：`scripts/fake-agy.mjs` 替代真实 CLI，`test/wiring.test.js` 跑通

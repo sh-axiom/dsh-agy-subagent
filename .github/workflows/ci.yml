@@ -16,9 +16,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Install devDependencies (TypeScript toolchain and DSH types)
+        run: npm ci --ignore-scripts
+      - name: Build TypeScript sources
+        run: npm run build
+      - name: Check committed lib matches src
+        run: git diff --exit-code -- lib
       - name: Syntax checks
-        run: node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/fake-agy.mjs scripts/fake-agy-acp.mjs scripts/probe-agy.mjs scripts/provider-e2e.mjs scripts/prepare-test-runtime.mjs scripts/verify-publish.mjs scripts/scan-secrets.mjs
-      - name: Unit tests (the DSH-dependent suites skip themselves)
+        run: node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/fake-agy.mjs scripts/fake-agy-acp.mjs scripts/probe-agy.mjs scripts/provider-e2e.mjs scripts/prepare-test-runtime.mjs scripts/parse-json-prefix.mjs scripts/verify-publish.mjs scripts/scan-secrets.mjs
+      - name: Prepare test runtime from devDependencies
+        run: node scripts/prepare-test-runtime.mjs
+      - name: Unit tests (all suites, including ACP/cleanup)
         run: node --test test/*.test.js
       - name: Publish checks (offline)
         run: node scripts/verify-publish.mjs --offline

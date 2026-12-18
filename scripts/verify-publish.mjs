@@ -111,7 +111,7 @@ check('tarball ships the runtime files and nothing accidental', () => {
   for (const module of onDisk) {
     if (!shippedModules.includes(module)) throw new Error(`tarball omits lib module ${module}`);
   }
-  for (const required of ['package.json', 'cordis.patch.yml', 'lib/index.js', 'lib/run.js', 'lib/events.js', 'lib/acp.js', 'icon.svg']) {
+  for (const required of ['package.json', 'cordis.patch.yml', 'src/index.ts', 'src/run.ts', 'src/acp.ts', 'src/events.ts', 'lib/index.js', 'lib/run.js', 'lib/events.js', 'lib/acp.js', 'lib/index.js.map', 'lib/run.js.map', 'lib/acp.js.map', 'lib/events.js.map', 'lib/types/index.d.ts', 'lib/types/index.d.ts.map', 'lib/types/run.d.ts', 'lib/types/acp.d.ts', 'lib/types/events.d.ts', 'icon.svg']) {
     if (!names.includes(required)) throw new Error(`tarball misses ${required}`);
   }
   for (const forbidden of ['lib/types/index.d.ts']) {

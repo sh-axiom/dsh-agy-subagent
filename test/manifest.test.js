@@ -28,9 +28,12 @@ describe('package manifest', () => {
     // written for and the 0.3.x line whose subagent surface was verified unchanged.
     assert.match(manifest.engines.dsh, /\^0\.2\.2-rc\.1/);
     assert.match(manifest.engines.dsh, /\^0\.3\.0-rc\.2/);
-    for (const required of ['lib/index.js', 'lib/run.js', 'lib/events.js', 'cordis.patch.yml', 'icon.svg']) {
+    for (const required of ['src', 'lib/index.js', 'lib/run.js', 'lib/events.js', 'lib/acp.js', 'cordis.patch.yml', 'icon.svg']) {
       assert.ok(manifest.files.includes(required), `files must ship ${required}`);
     }
+    assert.equal(manifest.scripts.build, 'tsc -p tsconfig.json');
+    assert.equal(manifest.scripts.test, 'node --test test/*.test.js');
+    assert.ok(manifest.devDependencies?.typescript, 'TypeScript is a devDependency for the build');
   });
 
   it('declares peer ranges that cover the DSH 0.3 runtime line too', () => {
@@ -40,6 +43,7 @@ describe('package manifest', () => {
       '@deepseek-ai/dsh-timeout',
       '@deepseek-ai/dsh-brand',
       '@deepseek-ai/dsh-sdk-protocol',
+      '@deepseek-ai/dsh-llm',
     ]) {
       assert.match(manifest.peerDependencies[name], /\^0\.3\.0-rc\.2/, `${name} peer range must cover 0.3.x`);
     }

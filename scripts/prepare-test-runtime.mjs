@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Prepare an importable copy of this package for tests that must load the real plugin module
- * (`lib/index.js` imports the DSH runtime packages, which this repository deliberately does not
- * install). Creates `.scratch/e2e-pkg/` with symlinks to the running DSH installation.
+ * (`lib/index.js` imports the DSH runtime packages). Prefers the devDependencies installed in
+ * `node_modules/@deepseek-ai` and falls back to the host DSH installation. Creates
+ * `.scratch/e2e-pkg/` with symlinks to the chosen runtime packages.
  *
  * Usage: node scripts/prepare-test-runtime.mjs [--runtime-root <dir>]
  * The generated directory is git-ignored; tests skip themselves when it is absent.
@@ -24,6 +25,9 @@ function discoverRuntimeRoot(explicit) {
   if (explicit) return resolve(explicit);
   if (process.env.DSH_RUNTIME_ROOT) return resolve(process.env.DSH_RUNTIME_ROOT);
   const candidates = [];
+  // Local devDependencies (npm install) let CI and developers prepare without a host DSH install.
+  const localRuntime = join(repo, 'node_modules', '@deepseek-ai');
+  if (existsSync(join(localRuntime, 'cordis'))) candidates.push(localRuntime);
   try {
     const globalRoot = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
     candidates.push(join(globalRoot, '@deepseek-ai', 'dsh', 'node_modules', '@deepseek-ai'));

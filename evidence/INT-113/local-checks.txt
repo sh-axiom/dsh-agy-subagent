@@ -1,0 +1,32 @@
+== node/npm ==
+v26.15.1
+12.2.3
+
+== typecheck ==
+typecheck exit: 0
+
+== build determinism ==
+two consecutive builds are byte-identical
+
+== generated artifacts ==
+16
+acp.d.ts
+acp.d.ts.map
+events.d.ts
+events.d.ts.map
+index.d.ts
+index.d.ts.map
+run.d.ts
+run.d.ts.map
+
+== tests (prepared from devDependencies) ==
+prepared .scratch/e2e-pkg
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ skipped 0
+
+== tarball (offline check; pin fails until the release commit is pinned) ==
+  FAIL index pins this version with a full commit: index does not list 0.6.0
+  ok   tarball ships the runtime files and nothing accidental — 34 files, 63.5 KiB
+verify-publish: 1 check(s) failed

@@ -64,7 +64,7 @@ for (const name of ['cordis', 'dsh-subagent', 'dsh-subprocess', 'dsh-timeout', '
   symlinkSync(join(runtimeRoot, name), linkPath);
 }
 const pkgPath = join(scratchPkg, 'lib', 'index.js');
-// The repository has no node_modules, so the runtime helper is imported from the linked copy.
+// The runtime helper is imported from the linked copy, so this works with devDependencies or a host DSH install.
 const { scrubbedParentEnv } = await import(
   pathToFileURL(join(scratchPkg, 'node_modules', '@deepseek-ai', 'dsh-subprocess', 'lib', 'index.js')).href
 );

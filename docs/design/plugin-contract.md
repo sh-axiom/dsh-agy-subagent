@@ -1,3 +1,10 @@
+<!-- AMENDMENT 2026-12-18 (release 0.6.0, TypeScript): runtime source lives in src/ (index, run, acp,
+events) and npm run build emits lib/*.js with source maps plus lib/types/*.d.ts declaration files.
+The package ships src, lib JS/maps and lib/types; strict TypeScript checking is enabled.
+devDependencies carry the compiler and DSH type packages; CI installs them, builds, verifies that
+committed lib is current, prepares the test runtime from those devDependencies and runs all suites
+(no skips). @deepseek-ai/dsh-llm is an optional peer because generated declarations reference
+ContentBlock. -->
 <!-- AMENDMENT 2026-12-18 (release 0.5.1, after independent review): an ACP frame over the 8 MiB
 content limit now fails the transport instead of being dropped and leaving requests pending;
 LF/CRLF are not counted. cleanupConversation validates the session id, logs rejected/non-zero

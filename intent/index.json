@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 93,
+  "revision": 94,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -7489,6 +7489,40 @@
         "dispositions_sha256": "9ee066cd8cd499d377402d1cb13ffe6f35187b058f53f6918bda4ffd7f02b85e"
       },
       "sealed_git_revision": "b6d36a04a5e4e677671dcd6bee3b552f89def5d9"
+    },
+    "INT-113": {
+      "id": "INT-113",
+      "title": "Migrate to TypeScript sources with a build step and full CI test coverage (0.6.0)",
+      "request": "继续：把插件迁移为与官方插件一致的 TypeScript 源码 + 构建产物/source map，生成类型入口，补齐 CI 运行 DSH 依赖测试与构建校验，并发布 0.6.0",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R155": "src/*.ts compiles via npm run build to lib/*.js with source maps and lib/types/*.d.ts; public Config/name/inject/apply and AgyMode/AgyThoughtLevel/AgyTransport types are preserved; package files/exports ship src, maps and types; committed lib matches a fresh build",
+        "R156": "CI installs devDependencies, builds, verifies lib is current, prepares the DSH runtime from devDependencies and runs all tests including ACP/cleanup (no skips); the final main workflow run is green",
+        "R157": "package version 0.6.0 is pinned in index.json, web/desktop profiles install it and register subagent_agy; READMEs and design notes document the build and test workflow"
+      },
+      "state": "captured",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-113/intent.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-113.md",
+        "plan": "plans/INT-113.md",
+        "delivery": "delivery/INT-113.md",
+        "feedback": "feedback/INT-113.md",
+        "intent": "intent/INT-113/intent.md",
+        "evidence": "evidence/INT-113/verification.json"
+      },
+      "evidence": {},
+      "feedback": [],
+      "iterations": [],
+      "state_history": [],
+      "revision": 0,
+      "created_at": "2026-12-18T10:27:47.897109+00:00"
     }
   }
 }
