@@ -1,0 +1,23 @@
+== live real-agy ACP delegation on 0.6.0 ==
+time: 2026-12-18 20:10 Asia/Shanghai (scheduled probe)
+repo HEAD: 57e4d06326bc74d734501b53b97d3414df205ccb
+package version: 0.6.0
+
+command:
+  node scripts/prepare-test-runtime.mjs
+  node scripts/provider-e2e.mjs --cwd "$PWD" --transport acp --cleanup-conversation true --prompt "Create a file named e2e.txt in the current directory containing exactly E2E_OK, then stop."
+
+conversations before: 109
+conversations after:  109
+cleanupConversation: true (the run's conversation was removed automatically)
+artifact: .scratch/e2e/run-cxM2mK/e2e.txt -> E2E_OK
+
+== full provider-e2e output (host paths sanitized; nothing else changed) ==
+registered provider: agy | capabilities: {"agentOptions":false,"agentPreset":false,"outputSchema":false,"depthLimit":false} | inheritsParentContext: false
+run id: c340ff57-6c8a-4d2b-8214-b667fb3cf843
+[info] subagent-agy "agy" usage (model=session-default): {"inputTokens":24311,"outputTokens":269,"cachedReadTokens":19673,"cachedWriteTokens":0,"thoughtTokens":150,"totalTokens":44253}
+stopReason: completed | elapsed: 15.6s
+output: [{"type":"text","text":"Created [e2e.txt](file://<repo>/.scratch/e2e/run-cxM2mK/e2e.txt) containing `E2E_OK`."}]
+disposed
+artifact verified: <repo>/.scratch/e2e/run-cxM2mK/e2e.txt
+E2E OK

@@ -1,0 +1,72 @@
+{
+  "command": "python3 -c \"from pathlib import Path; e=Path('evidence/INT-110/live-success.txt').read_text(); assert 'E2E OK' in e and 'artifact verified' in e and 'stopReason: completed' in e and 'conversations before: 109' in e and 'conversations after:  109' in e and 'cleanupConversation: true' in e and 'model=session-default' in e; d=Path('delivery/INT-110.md').read_text(); assert 'R158' in d; f=Path('feedback/INT-110.md').read_text(); assert 'F144' in f; print('live verification recorded')\"",
+  "exit_code": 0,
+  "started_at": "2026-12-18T12:10:56.039690+00:00",
+  "finished_at": "2026-12-18T12:10:56.057458+00:00",
+  "stdout": "live verification recorded\n",
+  "stderr": "",
+  "runner": "project_chain.flow",
+  "observation": {
+    "mode": "local-stat-poll",
+    "interval_ms": 50,
+    "samples": 0,
+    "changed": false,
+    "changed_paths": [],
+    "limitations": "Local poll of file identity/size/mtime/ctime during the command. A mutation fully contained between samples, or on a filesystem without reliable local timestamp visibility, may be missed; this is not continuous immutability or remote attestation."
+  },
+  "protocol": "scoped-v1",
+  "requirements": {
+    "R158": "real agy ACP delegation on 0.6.0 with cleanupConversation=true completes (stopReason completed, E2E_OK artifact, artifact verified) and leaves the saved-conversation count unchanged (109 -> 109); evidence/INT-110/live-success.txt records the run"
+  },
+  "acceptance_sha256": "1cae771e9a1ed0cdb5a60ba5131d478ce86bff030f5fee494d51bbccf8d2d3a2",
+  "spec": null,
+  "spec_sha256": null,
+  "subjects": {
+    "delivery/INT-110.md": "60289cec698093451661981d7f031e4975f512c847a874e37504236b8d137236",
+    "evidence/INT-110/live-success.txt": "410e042675ad6520c0c12255c514d129c32fe1e601dd5e373fcb13118e70c31e",
+    "feedback/INT-110.md": "6d98c4fd5cf3842957dc85a1c9b4f8fb664ee9ee39bc5ace0af823e593f5b6ad",
+    "plans/INT-110.md": "c32261a260160dea6d1b6e5fe71913e31fd728acc9f9a81f74ca8981b11707e3",
+    "spec/INT-110.md": "a3dccb1fe4dab4be271f420a5af5ea2c933efb5b176110dc53ff6fbf5f55a0b5",
+    "task110.json": "1df24df05907ddb54d296c25baef041128dd3fa3d7c763940af3cf65949e221e"
+  },
+  "absent_subjects": [],
+  "merge_parents": [],
+  "environment": {
+    "runtime.python": "3.14.10",
+    "runtime.implementation": "CPython",
+    "runtime.system": "Linux",
+    "runtime.machine": "x86_64",
+    "declared.agy": "not rerun; evidence check only",
+    "declared.network": "none",
+    "declared.runtime": "python3-stdlib"
+  },
+  "snapshot_version": 3,
+  "intent_id": "INT-110",
+  "scoped_contract": {
+    "command": "python3 -c \"from pathlib import Path; e=Path('evidence/INT-110/live-success.txt').read_text(); assert 'E2E OK' in e and 'artifact verified' in e and 'stopReason: completed' in e and 'conversations before: 109' in e and 'conversations after:  109' in e and 'cleanupConversation: true' in e and 'model=session-default' in e; d=Path('delivery/INT-110.md').read_text(); assert 'R158' in d; f=Path('feedback/INT-110.md').read_text(); assert 'F144' in f; print('live verification recorded')\"",
+    "requirements": [
+      "R158"
+    ],
+    "subjects": [
+      "delivery/INT-110.md",
+      "evidence/INT-110/live-success.txt",
+      "feedback/INT-110.md",
+      "plans/INT-110.md",
+      "spec/INT-110.md",
+      "task110.json"
+    ],
+    "absent_subjects": [],
+    "merge_parents": [],
+    "spec": null,
+    "declared_environment": {
+      "agy": "not rerun; evidence check only",
+      "network": "none",
+      "runtime": "python3-stdlib"
+    }
+  },
+  "executed_intent_revision": 5,
+  "executed_iteration_id": null,
+  "executed_state": "captured",
+  "inputs_unchanged": true,
+  "flow_attempt": 1
+}
