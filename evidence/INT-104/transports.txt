@@ -1,0 +1,7 @@
+== stub transports ==
+-- --transport acp
+stopReason: completed | elapsed: 0.1s
+artifact verified: <repo>/.scratch/e2e/run-BVsV56/e2e.txt
+-- --transport print
+stopReason: completed | elapsed: 0.1s
+artifact verified: <repo>/.scratch/e2e/run-C995VY/e2e.txt

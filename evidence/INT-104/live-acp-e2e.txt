@@ -1,0 +1,8 @@
+registered provider: agy | capabilities: {"agentOptions":false,"agentPreset":false,"outputSchema":false,"depthLimit":false} | inheritsParentContext: false
+run id: f3df1392-a502-4b44-b336-b044bac6e518
+[info] subagent-agy "agy" usage (model=gemini-4-carbon-high): {"inputTokens":26753,"outputTokens":654,"cachedReadTokens":39986,"cachedWriteTokens":0,"thoughtTokens":470,"totalTokens":67393}
+stopReason: completed | elapsed: 24.1s
+output: [{"type":"text","text":"Created [e2e.txt](file://<home>/Tools/agy/agy-plugins/.scratch/e2e/run-2yABuN/e2e.txt) and ran `cat e2e.txt`.\n\nStdout:\n```text\nE2E_OK\n```"}]
+disposed
+artifact verified: <repo>/.scratch/e2e/run-2yABuN/e2e.txt
+E2E OK

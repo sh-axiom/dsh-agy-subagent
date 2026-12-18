@@ -1,0 +1,127 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-104",
+    "title": "Switch the provider default to the ACP transport",
+    "request": "把 agy 子智能体与 DSH 的交互从一次性 print 模式改为 ACP（Agent Client Protocol）并作为默认，print 保留为可选项",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R116": "transport config selects acp (default) or print; the acp path performs initialize, session/new, model validation plus session/set_model, session/set_mode, session/prompt, consumes session/update chunks, answers session/request_permission, and cancels through session/cancel",
+      "R117": "An account-limit message, a refusal, an empty answer and an unoffered model each settle as stopReason error with a bounded diagnostic naming the stage and reason; a successful run returns the assembled text and verifies the artifact",
+      "R118": "Both transports are covered by deterministic tests with a stub server, and a live ACP delegation completes end to end"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-104.md",
+    "plan": "plans/INT-104.md",
+    "delivery": "delivery/INT-104.md",
+    "feedback": "feedback/INT-104.md"
+  },
+  "proofs": [
+    {
+      "name": "acp-and-tests",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+      "subjects": [
+        "lib/acp.js",
+        "lib/index.js",
+        "lib/run.js",
+        "lib/events.js",
+        "lib/types/index.d.ts",
+        "scripts/fake-agy-acp.mjs",
+        "scripts/fake-agy.mjs",
+        "scripts/provider-e2e.mjs",
+        "test/acp.test.js",
+        "test/wiring.test.js",
+        "test/index.test.js",
+        "test/run.test.js",
+        "test/events.test.js",
+        "test/manifest.test.js",
+        "package.json",
+        "index.json",
+        "README.md",
+        "README.zh.md",
+        "docs/design/plugin-contract.md",
+        "evidence/INT-104/live-acp-e2e.txt",
+        "evidence/INT-104/transports.txt",
+        "delivery/INT-104.md",
+        "feedback/INT-104.md",
+        "task104.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0",
+        "agy": "1.5.25 (stub for tests; one live run recorded)",
+        "network": "index pin reachability only"
+      },
+      "requirements": [
+        "R116",
+        "R117",
+        "R118"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-104/",
+    "task104.json",
+    "lib/acp.js",
+    "lib/index.js",
+    "lib/types/index.d.ts",
+    "scripts/fake-agy-acp.mjs",
+    "scripts/provider-e2e.mjs",
+    "test/acp.test.js",
+    "test/wiring.test.js",
+    "package.json",
+    "index.json",
+    "README.md",
+    "README.zh.md",
+    "docs/design/plugin-contract.md",
+    "spec/INT-104.md",
+    "plans/INT-104.md",
+    "delivery/INT-104.md",
+    "feedback/INT-104.md",
+    "intent/INT-104/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F116",
+      "text": "model validated against the session catalogue before prompting",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "lib/acp.js"
+    },
+    {
+      "id": "F117",
+      "text": "account limits mapped to error instead of success",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-104/live-acp-e2e.txt"
+    },
+    {
+      "id": "F118",
+      "text": "shared test package race fixed",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "scripts/provider-e2e.mjs"
+    },
+    {
+      "id": "F119",
+      "text": "session load/resume/fork unused",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "separate feature with its own session model"
+    },
+    {
+      "id": "F120",
+      "text": "release commit is a bootstrap; gate runs on the follow-up commit",
+      "disposition": "deferred",
+      "owner": "lead",
+      "reason": "an index cannot name a commit that does not exist yet"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

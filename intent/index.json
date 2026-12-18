@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 40,
+  "revision": 43,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -3191,12 +3191,16 @@
         "R117": "An account-limit message, a refusal, an empty answer and an unoffered model each settle as stopReason error with a bounded diagnostic naming the stage and reason; a successful run returns the assembled text and verifies the artifact",
         "R118": "Both transports are covered by deterministic tests with a stub server, and a live ACP delegation completes end to end"
       },
-      "state": "captured",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
       "artifacts": {
-        "intent": "intent/INT-104/intent.md"
+        "intent": "intent/INT-104/intent.md",
+        "spec": "spec/INT-104.md",
+        "plan": "plans/INT-104.md",
+        "delivery": "delivery/INT-104.md",
+        "feedback": "feedback/INT-104.md"
       },
       "recommended_paths": {
         "spec": "spec/INT-104.md",
@@ -3206,12 +3210,517 @@
         "intent": "intent/INT-104/intent.md",
         "evidence": "evidence/INT-104/verification.json"
       },
-      "evidence": {},
-      "feedback": [],
+      "evidence": {
+        "R116": {
+          "path": "evidence/INT-104/acp-and-tests-1-1.json",
+          "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:01:54.563157+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+            "started_at": "2026-12-18T07:01:54.492030+00:00",
+            "finished_at": "2026-12-18T07:01:54.545249+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R116",
+                "R117",
+                "R118"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-104.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-104/live-acp-e2e.txt",
+                "evidence/INT-104/transports.txt",
+                "feedback/INT-104.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "task104.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-104.md",
+              "declared_environment": {
+                "agy": "1.5.25 (stub for tests; one live run recorded)",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R116": "transport config selects acp (default) or print; the acp path performs initialize, session/new, model validation plus session/set_model, session/set_mode, session/prompt, consumes session/update chunks, answers session/request_permission, and cancels through session/cancel",
+                "R117": "An account-limit message, a refusal, an empty answer and an unoffered model each settle as stopReason error with a bounded diagnostic naming the stage and reason; a successful run returns the assembled text and verifies the artifact",
+                "R118": "Both transports are covered by deterministic tests with a stub server, and a live ACP delegation completes end to end"
+              },
+              "acceptance_sha256": "1e0b6d63a3842400d02bd7a9973d8aaed0431a7dfe11906668a0fb35aec9aabf",
+              "spec": "spec/INT-104.md",
+              "spec_sha256": "873292aa9c7975af75349f565a5e823a6dc3db3d761ae506e69d6cc3b80f074e",
+              "subjects": {
+                "README.md": "81d2a2251adc50a29464302a816c3b813fdcd3c0e0470697faa8c712e6d85812",
+                "README.zh.md": "2d12119ec025099f7845050830a318f6328e48689384e0b4f6f0536ea9c228d3",
+                "delivery/INT-104.md": "e26606eb43da65dd69584e368bb61b3da58bf8df367f9becda9f1ea541ef1f0b",
+                "docs/design/plugin-contract.md": "a376627574041db29e26bd4d1e1f3dfeceb22d313e6e9d111ec7a5702b98edf9",
+                "evidence/INT-104/live-acp-e2e.txt": "8c2f8f0b65bc8f0f7d0b722dda5a196f1b30325d6b9ba12d04b9deee0567ab2a",
+                "evidence/INT-104/transports.txt": "a8bd17906ca3a2fac4e991f757d1296d0d8ce6ffe5073e464535a9508ed755a8",
+                "feedback/INT-104.md": "91eb25ac9c05732edf2a4ea778f31f36a87b237cde0b5ceee63cdf99e996a05c",
+                "index.json": "570977e65c0cbf81a19dbac00202ab97dd26e98327dbe2f8e860202ad7189576",
+                "lib/acp.js": "7dded4acd1cac61b366ed92d0c80759142087976469cec4ec38b80303b215474",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "b24dab23cf87f2808e98d6546d7e901129b00de6b880d35ecf5f16822ef181a6",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "lib/types/index.d.ts": "9b3e24c6fa8be5f4f8b2246c25ecff0ff64c723c48046f67c83ebc87b532791e",
+                "package.json": "ba7f1f3b8b0c1074fa85d0aa17e1979ba0ff84f7580e61f0595971636976cac5",
+                "scripts/fake-agy-acp.mjs": "c9e71fef2152abeab0eb7998e1ba7b9ff7d1665e29cddc226f1cb4210aca1cba",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/provider-e2e.mjs": "bea988003f13032cf6b9fa8eb00a36256d520460efa0996d27767e55bb4ba924",
+                "task104.json": "cd9fb942faceb37e72093b18083a01abad2de9ab61e3f97ce17b2d116c965dc1",
+                "test/acp.test.js": "8a6170f630ab11f0b40f1b147fe7823d1e15482c8ab4ed7bd6000127c381035b",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "9afbb8cf6bc06e371aba42864c800713324530425b1fa676223affb189186b63"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.25 (stub for tests; one live run recorded)",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T07:01:54.563165+00:00",
+            "revalidated_at": "2026-12-18T07:01:54.563166+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R117": {
+          "path": "evidence/INT-104/acp-and-tests-1-1.json",
+          "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:01:54.563157+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+            "started_at": "2026-12-18T07:01:54.492030+00:00",
+            "finished_at": "2026-12-18T07:01:54.545249+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R116",
+                "R117",
+                "R118"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-104.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-104/live-acp-e2e.txt",
+                "evidence/INT-104/transports.txt",
+                "feedback/INT-104.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "task104.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-104.md",
+              "declared_environment": {
+                "agy": "1.5.25 (stub for tests; one live run recorded)",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R116": "transport config selects acp (default) or print; the acp path performs initialize, session/new, model validation plus session/set_model, session/set_mode, session/prompt, consumes session/update chunks, answers session/request_permission, and cancels through session/cancel",
+                "R117": "An account-limit message, a refusal, an empty answer and an unoffered model each settle as stopReason error with a bounded diagnostic naming the stage and reason; a successful run returns the assembled text and verifies the artifact",
+                "R118": "Both transports are covered by deterministic tests with a stub server, and a live ACP delegation completes end to end"
+              },
+              "acceptance_sha256": "1e0b6d63a3842400d02bd7a9973d8aaed0431a7dfe11906668a0fb35aec9aabf",
+              "spec": "spec/INT-104.md",
+              "spec_sha256": "873292aa9c7975af75349f565a5e823a6dc3db3d761ae506e69d6cc3b80f074e",
+              "subjects": {
+                "README.md": "81d2a2251adc50a29464302a816c3b813fdcd3c0e0470697faa8c712e6d85812",
+                "README.zh.md": "2d12119ec025099f7845050830a318f6328e48689384e0b4f6f0536ea9c228d3",
+                "delivery/INT-104.md": "e26606eb43da65dd69584e368bb61b3da58bf8df367f9becda9f1ea541ef1f0b",
+                "docs/design/plugin-contract.md": "a376627574041db29e26bd4d1e1f3dfeceb22d313e6e9d111ec7a5702b98edf9",
+                "evidence/INT-104/live-acp-e2e.txt": "8c2f8f0b65bc8f0f7d0b722dda5a196f1b30325d6b9ba12d04b9deee0567ab2a",
+                "evidence/INT-104/transports.txt": "a8bd17906ca3a2fac4e991f757d1296d0d8ce6ffe5073e464535a9508ed755a8",
+                "feedback/INT-104.md": "91eb25ac9c05732edf2a4ea778f31f36a87b237cde0b5ceee63cdf99e996a05c",
+                "index.json": "570977e65c0cbf81a19dbac00202ab97dd26e98327dbe2f8e860202ad7189576",
+                "lib/acp.js": "7dded4acd1cac61b366ed92d0c80759142087976469cec4ec38b80303b215474",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "b24dab23cf87f2808e98d6546d7e901129b00de6b880d35ecf5f16822ef181a6",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "lib/types/index.d.ts": "9b3e24c6fa8be5f4f8b2246c25ecff0ff64c723c48046f67c83ebc87b532791e",
+                "package.json": "ba7f1f3b8b0c1074fa85d0aa17e1979ba0ff84f7580e61f0595971636976cac5",
+                "scripts/fake-agy-acp.mjs": "c9e71fef2152abeab0eb7998e1ba7b9ff7d1665e29cddc226f1cb4210aca1cba",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/provider-e2e.mjs": "bea988003f13032cf6b9fa8eb00a36256d520460efa0996d27767e55bb4ba924",
+                "task104.json": "cd9fb942faceb37e72093b18083a01abad2de9ab61e3f97ce17b2d116c965dc1",
+                "test/acp.test.js": "8a6170f630ab11f0b40f1b147fe7823d1e15482c8ab4ed7bd6000127c381035b",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "9afbb8cf6bc06e371aba42864c800713324530425b1fa676223affb189186b63"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.25 (stub for tests; one live run recorded)",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T07:01:54.563165+00:00",
+            "revalidated_at": "2026-12-18T07:01:54.563166+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R118": {
+          "path": "evidence/INT-104/acp-and-tests-1-1.json",
+          "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T07:01:54.563157+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+            "started_at": "2026-12-18T07:01:54.492030+00:00",
+            "finished_at": "2026-12-18T07:01:54.545249+00:00",
+            "executed_intent_revision": 5,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": [
+                "R116",
+                "R117",
+                "R118"
+              ],
+              "subjects": [
+                "README.md",
+                "README.zh.md",
+                "delivery/INT-104.md",
+                "docs/design/plugin-contract.md",
+                "evidence/INT-104/live-acp-e2e.txt",
+                "evidence/INT-104/transports.txt",
+                "feedback/INT-104.md",
+                "index.json",
+                "lib/acp.js",
+                "lib/events.js",
+                "lib/index.js",
+                "lib/run.js",
+                "lib/types/index.d.ts",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/provider-e2e.mjs",
+                "task104.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-104.md",
+              "declared_environment": {
+                "agy": "1.5.25 (stub for tests; one live run recorded)",
+                "network": "index pin reachability only",
+                "runtime": "node>=24.9.0"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+              "requirements": {
+                "R116": "transport config selects acp (default) or print; the acp path performs initialize, session/new, model validation plus session/set_model, session/set_mode, session/prompt, consumes session/update chunks, answers session/request_permission, and cancels through session/cancel",
+                "R117": "An account-limit message, a refusal, an empty answer and an unoffered model each settle as stopReason error with a bounded diagnostic naming the stage and reason; a successful run returns the assembled text and verifies the artifact",
+                "R118": "Both transports are covered by deterministic tests with a stub server, and a live ACP delegation completes end to end"
+              },
+              "acceptance_sha256": "1e0b6d63a3842400d02bd7a9973d8aaed0431a7dfe11906668a0fb35aec9aabf",
+              "spec": "spec/INT-104.md",
+              "spec_sha256": "873292aa9c7975af75349f565a5e823a6dc3db3d761ae506e69d6cc3b80f074e",
+              "subjects": {
+                "README.md": "81d2a2251adc50a29464302a816c3b813fdcd3c0e0470697faa8c712e6d85812",
+                "README.zh.md": "2d12119ec025099f7845050830a318f6328e48689384e0b4f6f0536ea9c228d3",
+                "delivery/INT-104.md": "e26606eb43da65dd69584e368bb61b3da58bf8df367f9becda9f1ea541ef1f0b",
+                "docs/design/plugin-contract.md": "a376627574041db29e26bd4d1e1f3dfeceb22d313e6e9d111ec7a5702b98edf9",
+                "evidence/INT-104/live-acp-e2e.txt": "8c2f8f0b65bc8f0f7d0b722dda5a196f1b30325d6b9ba12d04b9deee0567ab2a",
+                "evidence/INT-104/transports.txt": "a8bd17906ca3a2fac4e991f757d1296d0d8ce6ffe5073e464535a9508ed755a8",
+                "feedback/INT-104.md": "91eb25ac9c05732edf2a4ea778f31f36a87b237cde0b5ceee63cdf99e996a05c",
+                "index.json": "570977e65c0cbf81a19dbac00202ab97dd26e98327dbe2f8e860202ad7189576",
+                "lib/acp.js": "7dded4acd1cac61b366ed92d0c80759142087976469cec4ec38b80303b215474",
+                "lib/events.js": "6ad47ed2249e57bcbc438d2859031e471d462d2a76292ecf7643cf440edf1fe7",
+                "lib/index.js": "b24dab23cf87f2808e98d6546d7e901129b00de6b880d35ecf5f16822ef181a6",
+                "lib/run.js": "055c94eba2bb4f6d16cec3695bf3d77bbb7abbb00bb6e53e7160cad611f20011",
+                "lib/types/index.d.ts": "9b3e24c6fa8be5f4f8b2246c25ecff0ff64c723c48046f67c83ebc87b532791e",
+                "package.json": "ba7f1f3b8b0c1074fa85d0aa17e1979ba0ff84f7580e61f0595971636976cac5",
+                "scripts/fake-agy-acp.mjs": "c9e71fef2152abeab0eb7998e1ba7b9ff7d1665e29cddc226f1cb4210aca1cba",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/provider-e2e.mjs": "bea988003f13032cf6b9fa8eb00a36256d520460efa0996d27767e55bb4ba924",
+                "task104.json": "cd9fb942faceb37e72093b18083a01abad2de9ab61e3f97ce17b2d116c965dc1",
+                "test/acp.test.js": "8a6170f630ab11f0b40f1b147fe7823d1e15482c8ab4ed7bd6000127c381035b",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "256033c9fd2c5d02c34df390657804857928e3a6cd8c29f5658488d6607f971c",
+                "test/manifest.test.js": "b15299020c3dc436afe2b1948481d5955d60b96200837815781c1e0980e6bad5",
+                "test/run.test.js": "8d1883f289f32a94cc9cd807b81430d2c6a3ccfbba7bb970d0db6116b8b580a8",
+                "test/wiring.test.js": "9afbb8cf6bc06e371aba42864c800713324530425b1fa676223affb189186b63"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "1.5.25 (stub for tests; one live run recorded)",
+                "declared.network": "index pin reachability only",
+                "declared.runtime": "node>=24.9.0"
+              }
+            },
+            "checked_at": "2026-12-18T07:01:54.563165+00:00",
+            "revalidated_at": "2026-12-18T07:01:54.563166+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F116",
+          "text": "model validated against the session catalogue before prompting",
+          "disposition": "resolved",
+          "evidence": "lib/acp.js",
+          "evidence_sha256": "7dded4acd1cac61b366ed92d0c80759142087976469cec4ec38b80303b215474",
+          "recorded_at": "2026-12-18T07:01:54.563233+00:00"
+        },
+        {
+          "id": "F117",
+          "text": "account limits mapped to error instead of success",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-104/live-acp-e2e.txt",
+          "evidence_sha256": "8c2f8f0b65bc8f0f7d0b722dda5a196f1b30325d6b9ba12d04b9deee0567ab2a",
+          "recorded_at": "2026-12-18T07:01:54.563278+00:00"
+        },
+        {
+          "id": "F118",
+          "text": "shared test package race fixed",
+          "disposition": "resolved",
+          "evidence": "scripts/provider-e2e.mjs",
+          "evidence_sha256": "bea988003f13032cf6b9fa8eb00a36256d520460efa0996d27767e55bb4ba924",
+          "recorded_at": "2026-12-18T07:01:54.563314+00:00"
+        },
+        {
+          "id": "F119",
+          "text": "session load/resume/fork unused",
+          "disposition": "deferred",
+          "reason": "separate feature with its own session model",
+          "owner": "lead",
+          "recorded_at": "2026-12-18T07:01:54.563317+00:00"
+        },
+        {
+          "id": "F120",
+          "text": "release commit is a bootstrap; gate runs on the follow-up commit",
+          "disposition": "deferred",
+          "reason": "an index cannot name a commit that does not exist yet",
+          "owner": "lead",
+          "recorded_at": "2026-12-18T07:01:54.563318+00:00"
+        }
+      ],
       "iterations": [],
-      "state_history": [],
-      "revision": 0,
-      "created_at": "2026-12-18T07:01:06.682985+00:00"
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-18T07:01:54.566714+00:00"
+        }
+      ],
+      "revision": 12,
+      "created_at": "2026-12-18T07:01:06.682985+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-104.md",
+            "sha256": "873292aa9c7975af75349f565a5e823a6dc3db3d761ae506e69d6cc3b80f074e",
+            "attached_at": "2026-12-18T07:01:54.469065+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-104.md",
+            "sha256": "b1006ed196e1a5b9bdb2a635b620cde270d1887e1d999145fdfbe0c75cf2c53b",
+            "attached_at": "2026-12-18T07:01:54.469246+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-104.md",
+            "sha256": "e26606eb43da65dd69584e368bb61b3da58bf8df367f9becda9f1ea541ef1f0b",
+            "attached_at": "2026-12-18T07:01:54.469457+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-104.md",
+            "sha256": "91eb25ac9c05732edf2a4ea778f31f36a87b237cde0b5ceee63cdf99e996a05c",
+            "attached_at": "2026-12-18T07:01:54.469693+00:00"
+          }
+        ]
+      },
+      "execution_history": [
+        {
+          "run_id": "c48bb3fee4b34abba293d9075ecf9845",
+          "intent_id": "INT-104",
+          "proof_name": "acp-and-tests",
+          "kind": "code",
+          "requirements": [
+            "R116",
+            "R117",
+            "R118"
+          ],
+          "path": "evidence/INT-104/acp-and-tests-1-1.json",
+          "proof_sha256": "b52a349565687a8693f04487697bab884d36bf6d0397f0cff3beaa7918c7f971",
+          "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+          "contract_sha256": "386c386c7c0c04507b6f99951d35a69edc813f3cf4a60d6c7abb6726745b7cab",
+          "contract": {
+            "command": "node scripts/scan-secrets.mjs && node scripts/prepare-test-runtime.mjs && node --test test/ && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs'",
+            "requirements": [
+              "R116",
+              "R117",
+              "R118"
+            ],
+            "subjects": [
+              "README.md",
+              "README.zh.md",
+              "delivery/INT-104.md",
+              "docs/design/plugin-contract.md",
+              "evidence/INT-104/live-acp-e2e.txt",
+              "evidence/INT-104/transports.txt",
+              "feedback/INT-104.md",
+              "index.json",
+              "lib/acp.js",
+              "lib/events.js",
+              "lib/index.js",
+              "lib/run.js",
+              "lib/types/index.d.ts",
+              "package.json",
+              "scripts/fake-agy-acp.mjs",
+              "scripts/fake-agy.mjs",
+              "scripts/provider-e2e.mjs",
+              "task104.json",
+              "test/acp.test.js",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-104.md",
+            "declared_environment": {
+              "agy": "1.5.25 (stub for tests; one live run recorded)",
+              "network": "index pin reachability only",
+              "runtime": "node>=24.9.0"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T07:01:54.492030+00:00",
+          "finished_at": "2026-12-18T07:01:54.545249+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T07:01:54.555748+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-104/acp-and-tests-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-18T07:01:54.563178+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-12-18T07:01:54.566719+00:00",
+      "claim_history": [
+        {
+          "claim_id": "92c3049677b94b13afa17166d851aa43",
+          "owner": "dsh-agent (lead)",
+          "pid": 82640,
+          "acquired_at": "2026-12-18T07:01:54.468857+00:00",
+          "expires_at": "2026-12-18T07:16:54.468857+00:00",
+          "outcome": "completed"
+        }
+      ]
     }
   }
 }
