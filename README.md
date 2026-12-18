@@ -167,12 +167,12 @@ Run syntax checks and the unit test suite. The behavioural tests need no `agy` a
 
 ```bash
 node scripts/prepare-test-runtime.mjs   # links the DSH runtime into .scratch/e2e-pkg
-node --test test/
+node --test test/*.test.js
 ```
 
 ```bash
 node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/probe-agy.mjs
-node --test test/
+node --test test/*.test.js
 ```
 
 Optional live integration probe (invokes real `agy` and consumes account quota):

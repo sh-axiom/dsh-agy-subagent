@@ -155,14 +155,14 @@ ACP 的帧层使用 DSH 共享的 `@deepseek-ai/dsh-sdk-protocol` `JsonRpcLineTr
 
 ```bash
 node scripts/prepare-test-runtime.mjs
-node --test test/
+node --test test/*.test.js
 ```
 
 运行语法检查与单元测试（不调用真实 `agy`，不依赖外部 DSH 安装包）：
 
 ```bash
 node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/probe-agy.mjs
-node --test test/
+node --test test/*.test.js
 ```
 
 确定性的接线测试不消耗配额：`scripts/fake-agy.mjs` 替代真实 CLI，`test/wiring.test.js` 跑通

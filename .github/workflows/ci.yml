@@ -17,9 +17,9 @@ jobs:
         with:
           node-version: '24'
       - name: Syntax checks
-        run: node --check lib/events.js lib/run.js lib/index.js scripts/fake-agy.mjs scripts/probe-agy.mjs scripts/provider-e2e.mjs scripts/prepare-test-runtime.mjs scripts/verify-publish.mjs scripts/scan-secrets.mjs
+        run: node --check lib/events.js lib/run.js lib/acp.js lib/index.js scripts/fake-agy.mjs scripts/fake-agy-acp.mjs scripts/probe-agy.mjs scripts/provider-e2e.mjs scripts/prepare-test-runtime.mjs scripts/verify-publish.mjs scripts/scan-secrets.mjs
       - name: Unit tests (the DSH-dependent suites skip themselves)
-        run: node --test test/
+        run: node --test test/*.test.js
       - name: Publish checks (offline)
         run: node scripts/verify-publish.mjs --offline
       - name: Secret and PII scan

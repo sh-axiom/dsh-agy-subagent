@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 80,
+  "revision": 81,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -6346,6 +6346,39 @@
         "dispositions_sha256": "50894d506816c73a6d00cf70e003a28657032684720eec0bbb6d1af0445e519c"
       },
       "sealed_git_revision": "1b6285dd8f1b430acc0cda63e15dbfcdc1036e89"
+    },
+    "INT-111": {
+      "id": "INT-111",
+      "title": "Make the CI test invocation work on Node 24",
+      "request": "CI 从 INT-107 起一直失败：node --test test/ 在 CI 的 Node 24 上被当成模块路径（MODULE_NOT_FOUND）。改用显式测试文件 glob，补齐 lib/acp.js 与 scripts/fake-agy-acp.mjs 的语法检查，并同步 README 的验证命令。",
+      "owner": "dsh-agent (lead)",
+      "source_intent": null,
+      "source": "user_request",
+      "requirements": {
+        "R147": "the ci workflow runs node --test test/*.test.js and node --check covers lib/acp.js and scripts/fake-agy-acp.mjs; the workflow run for the fix commit is green",
+        "R148": "README.md and README.zh.md verification commands use node --test test/*.test.js"
+      },
+      "state": "captured",
+      "acceptance_scope": "technical",
+      "user_acceptance": "UNVERIFIED",
+      "release_status": "NOT_RELEASED",
+      "artifacts": {
+        "intent": "intent/INT-111/intent.md"
+      },
+      "recommended_paths": {
+        "spec": "spec/INT-111.md",
+        "plan": "plans/INT-111.md",
+        "delivery": "delivery/INT-111.md",
+        "feedback": "feedback/INT-111.md",
+        "intent": "intent/INT-111/intent.md",
+        "evidence": "evidence/INT-111/verification.json"
+      },
+      "evidence": {},
+      "feedback": [],
+      "iterations": [],
+      "state_history": [],
+      "revision": 0,
+      "created_at": "2026-12-18T09:32:27.456971+00:00"
     }
   }
 }
