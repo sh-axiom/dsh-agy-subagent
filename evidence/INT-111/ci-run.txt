@@ -1,0 +1,24 @@
+CI run 50267432276 for commit 8bbd0bf
+{
+ "conclusion": "success",
+ "displayTitle": "ci: tolerate npm pack output shapes in the publish check",
+ "event": "push",
+ "headSha": "8bbd0bf102d318f6ab4d0034e05b8db7d3004a8e",
+ "url": "https://github.com/sh-axiom/dsh-agy-subagent/actions/runs/50267432276",
+ "workflowName": "ci"
+}
+
+
+✓ main ci · 50267432276
+Triggered via push less than a minute ago
+
+JOBS
+✓ test in 16s (ID 155040903305)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+test: .github#2
+
+
+For more information about the job, try: gh run view --job=155040903305
+View this run on GitHub: https://github.com/sh-axiom/dsh-agy-subagent/actions/runs/50267432276

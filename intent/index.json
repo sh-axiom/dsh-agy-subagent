@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 81,
+  "revision": 85,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -6358,12 +6358,16 @@
         "R147": "the ci workflow runs node --test test/*.test.js and node --check covers lib/acp.js and scripts/fake-agy-acp.mjs; the workflow run for the fix commit is green",
         "R148": "README.md and README.zh.md verification commands use node --test test/*.test.js"
       },
-      "state": "captured",
+      "state": "delivered",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
       "artifacts": {
-        "intent": "intent/INT-111/intent.md"
+        "intent": "intent/INT-111/intent.md",
+        "spec": "spec/INT-111.md",
+        "plan": "plans/INT-111.md",
+        "delivery": "delivery/INT-111.md",
+        "feedback": "feedback/INT-111.md"
       },
       "recommended_paths": {
         "spec": "spec/INT-111.md",
@@ -6373,12 +6377,407 @@
         "intent": "intent/INT-111/intent.md",
         "evidence": "evidence/INT-111/verification.json"
       },
-      "evidence": {},
-      "feedback": [],
+      "evidence": {
+        "R147": {
+          "path": "evidence/INT-111/ci-fix-checks-1-1.json",
+          "proof_sha256": "246203f93c4b3910ad427181acf34cf1ec8737c9a399e7f64ca06d1f75b95178",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T09:35:27.719444+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "246203f93c4b3910ad427181acf34cf1ec8737c9a399e7f64ca06d1f75b95178",
+            "started_at": "2026-12-18T09:35:27.642555+00:00",
+            "finished_at": "2026-12-18T09:35:27.705451+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+              "requirements": [
+                "R147",
+                "R148"
+              ],
+              "subjects": [
+                ".github/workflows/ci.yml",
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-111.md",
+                "evidence/INT-111/ci-run.txt",
+                "evidence/INT-111/local-checks.txt",
+                "feedback/INT-111.md",
+                "index.json",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/parse-json-prefix.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task111.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/verify-publish.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-111.md",
+              "declared_environment": {
+                "agy": "not used",
+                "network": "offline publish check",
+                "runtime": "node>=24.9.0 (local 26.15.1; CI 24.24.0)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+              "requirements": {
+                "R147": "the ci workflow runs node --test test/*.test.js and node --check covers lib/acp.js and scripts/fake-agy-acp.mjs; the workflow run for the fix commit is green",
+                "R148": "README.md and README.zh.md verification commands use node --test test/*.test.js"
+              },
+              "acceptance_sha256": "f7221d5d5ab1a545881b6154df7c149ba2a0a95bcec5e4e63f896bcf912da692",
+              "spec": "spec/INT-111.md",
+              "spec_sha256": "06513565f11ee00180f7a9a68b10f0ce3275faec2da72303ebcb1a518bda1a7f",
+              "subjects": {
+                ".github/workflows/ci.yml": "67e7bb4d6db42c406869dff8307342df7e62446324133478cc1e532d1c8a61d1",
+                "README.md": "d3d30910ad91fd6d238a20cbec8a4481ce67834f3471beb24da2c1787e99fb5e",
+                "README.zh.md": "befd6be51cc7134725ddaf87a80afce0edb7753d15f918c25c516d1d37d81442",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-111.md": "c2f5225196dd6b5c803d217ca6196c15e40bac7b5909e2bc9e45326a7a281c48",
+                "evidence/INT-111/ci-run.txt": "d8e37761f0788d7fcddd014794c08152241b13369574a725828506387cd94bfe",
+                "evidence/INT-111/local-checks.txt": "d2dbb04bdd7ee8fc6d8b7e3e6d9a47e9a7678254b11b287882e447bbd79ad2eb",
+                "feedback/INT-111.md": "709cfd4928cc4d476a185233b54a4940d6e7f1b79c52b94b0612f72854f47f29",
+                "index.json": "b3e6582efd1f65f47895d5477bcf6ec3c723c007e1e581dee98c0cb4b854965e",
+                "package.json": "eea1d1488460ae51654d802e8f8ec1cd7e7cb596b677622c6daad135db202f85",
+                "scripts/fake-agy-acp.mjs": "74d80858acbadfc43f9811b2664e76bf9ee020a285cfe41a236ed58e175894a3",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/parse-json-prefix.mjs": "0a9bde0f0a2f41ebfae7db9f3e43b64b4a6b19087d4db5d3d6e2d300e79aba05",
+                "scripts/prepare-test-runtime.mjs": "e0c5adb7aed52b8d91e07eaa873ace377ac112175b96145c3931c9165df0ad2d",
+                "scripts/provider-e2e.mjs": "6e155001472b190eedf9914ffa53d30c5ccd17bdfd6af82596f5e19efae0efbe",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0ca4860b88fecebf16313207ec135156099bb7e0951524f8d28adb9aa37737f5",
+                "task111.json": "0418bfb9fb864986100d63e4fe5b540d284d01dd7522334749c7f4dfddce4a71",
+                "test/acp.test.js": "18d0a7e903c590b711f175ab0f03db4778ed57f0596cfe4b5fbb31688acc4db6",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "f3a71a26cdf5c263f5315d452027ac600f98a227d8e72e601215954d64f00e8e",
+                "test/manifest.test.js": "1b0fce2eabc76ddba22f54eceb60a41c13ba1aad8e527ae2d07ed446c40414ce",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/verify-publish.test.js": "12a4eb87d6d38da9bccd3d963f0ac8351f7b8acce44f15f554823ab0a6507d4e",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not used",
+                "declared.network": "offline publish check",
+                "declared.runtime": "node>=24.9.0 (local 26.15.1; CI 24.24.0)"
+              }
+            },
+            "checked_at": "2026-12-18T09:35:27.719449+00:00",
+            "revalidated_at": "2026-12-18T09:35:27.719450+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        },
+        "R148": {
+          "path": "evidence/INT-111/ci-fix-checks-1-1.json",
+          "proof_sha256": "246203f93c4b3910ad427181acf34cf1ec8737c9a399e7f64ca06d1f75b95178",
+          "result": "pass",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+          "exit_code": 0,
+          "recorded_at": "2026-12-18T09:35:27.719444+00:00",
+          "protocol": "scoped-v1",
+          "snapshot_version": 3,
+          "execution": {
+            "proof_sha256": "246203f93c4b3910ad427181acf34cf1ec8737c9a399e7f64ca06d1f75b95178",
+            "started_at": "2026-12-18T09:35:27.642555+00:00",
+            "finished_at": "2026-12-18T09:35:27.705451+00:00",
+            "executed_intent_revision": 8,
+            "executed_iteration_id": null,
+            "executed_state": "captured"
+          },
+          "applicability": {
+            "contract": {
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+              "requirements": [
+                "R147",
+                "R148"
+              ],
+              "subjects": [
+                ".github/workflows/ci.yml",
+                "README.md",
+                "README.zh.md",
+                "cordis.patch.yml",
+                "delivery/INT-111.md",
+                "evidence/INT-111/ci-run.txt",
+                "evidence/INT-111/local-checks.txt",
+                "feedback/INT-111.md",
+                "index.json",
+                "package.json",
+                "scripts/fake-agy-acp.mjs",
+                "scripts/fake-agy.mjs",
+                "scripts/parse-json-prefix.mjs",
+                "scripts/prepare-test-runtime.mjs",
+                "scripts/provider-e2e.mjs",
+                "scripts/scan-secrets.mjs",
+                "scripts/verify-publish.mjs",
+                "task111.json",
+                "test/acp.test.js",
+                "test/events.test.js",
+                "test/index.test.js",
+                "test/manifest.test.js",
+                "test/run.test.js",
+                "test/verify-publish.test.js",
+                "test/wiring.test.js"
+              ],
+              "absent_subjects": [],
+              "merge_parents": [],
+              "spec": "spec/INT-111.md",
+              "declared_environment": {
+                "agy": "not used",
+                "network": "offline publish check",
+                "runtime": "node>=24.9.0 (local 26.15.1; CI 24.24.0)"
+              }
+            },
+            "dependencies": {
+              "protocol": "scoped-v1",
+              "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+              "requirements": {
+                "R147": "the ci workflow runs node --test test/*.test.js and node --check covers lib/acp.js and scripts/fake-agy-acp.mjs; the workflow run for the fix commit is green",
+                "R148": "README.md and README.zh.md verification commands use node --test test/*.test.js"
+              },
+              "acceptance_sha256": "f7221d5d5ab1a545881b6154df7c149ba2a0a95bcec5e4e63f896bcf912da692",
+              "spec": "spec/INT-111.md",
+              "spec_sha256": "06513565f11ee00180f7a9a68b10f0ce3275faec2da72303ebcb1a518bda1a7f",
+              "subjects": {
+                ".github/workflows/ci.yml": "67e7bb4d6db42c406869dff8307342df7e62446324133478cc1e532d1c8a61d1",
+                "README.md": "d3d30910ad91fd6d238a20cbec8a4481ce67834f3471beb24da2c1787e99fb5e",
+                "README.zh.md": "befd6be51cc7134725ddaf87a80afce0edb7753d15f918c25c516d1d37d81442",
+                "cordis.patch.yml": "43e97c1571abe408b6ad6db1ed37be2ccbcf3cd3edadf140d5d29d10d315187f",
+                "delivery/INT-111.md": "c2f5225196dd6b5c803d217ca6196c15e40bac7b5909e2bc9e45326a7a281c48",
+                "evidence/INT-111/ci-run.txt": "d8e37761f0788d7fcddd014794c08152241b13369574a725828506387cd94bfe",
+                "evidence/INT-111/local-checks.txt": "d2dbb04bdd7ee8fc6d8b7e3e6d9a47e9a7678254b11b287882e447bbd79ad2eb",
+                "feedback/INT-111.md": "709cfd4928cc4d476a185233b54a4940d6e7f1b79c52b94b0612f72854f47f29",
+                "index.json": "b3e6582efd1f65f47895d5477bcf6ec3c723c007e1e581dee98c0cb4b854965e",
+                "package.json": "eea1d1488460ae51654d802e8f8ec1cd7e7cb596b677622c6daad135db202f85",
+                "scripts/fake-agy-acp.mjs": "74d80858acbadfc43f9811b2664e76bf9ee020a285cfe41a236ed58e175894a3",
+                "scripts/fake-agy.mjs": "3e742f1bcb526a26c797fef4317bac098c81ca992186c554d8d66a90cf692de0",
+                "scripts/parse-json-prefix.mjs": "0a9bde0f0a2f41ebfae7db9f3e43b64b4a6b19087d4db5d3d6e2d300e79aba05",
+                "scripts/prepare-test-runtime.mjs": "e0c5adb7aed52b8d91e07eaa873ace377ac112175b96145c3931c9165df0ad2d",
+                "scripts/provider-e2e.mjs": "6e155001472b190eedf9914ffa53d30c5ccd17bdfd6af82596f5e19efae0efbe",
+                "scripts/scan-secrets.mjs": "e2d495ce550131dae7afb1627bc38816d5b26086ee8031350dad6a5312b23392",
+                "scripts/verify-publish.mjs": "0ca4860b88fecebf16313207ec135156099bb7e0951524f8d28adb9aa37737f5",
+                "task111.json": "0418bfb9fb864986100d63e4fe5b540d284d01dd7522334749c7f4dfddce4a71",
+                "test/acp.test.js": "18d0a7e903c590b711f175ab0f03db4778ed57f0596cfe4b5fbb31688acc4db6",
+                "test/events.test.js": "99c0d4b61fcff11c39379570795f686a992d37967040ad981a8ab818a691e0ec",
+                "test/index.test.js": "f3a71a26cdf5c263f5315d452027ac600f98a227d8e72e601215954d64f00e8e",
+                "test/manifest.test.js": "1b0fce2eabc76ddba22f54eceb60a41c13ba1aad8e527ae2d07ed446c40414ce",
+                "test/run.test.js": "7d60e045bb1a765fb0d6feb6c6ba3f7b5b78e37b217c127e76963a226ad0b812",
+                "test/verify-publish.test.js": "12a4eb87d6d38da9bccd3d963f0ac8351f7b8acce44f15f554823ab0a6507d4e",
+                "test/wiring.test.js": "f5c039bd488a659617997bb7ab4a85586c23a8b4a26fe98b2b2efb6dbbee70c8"
+              },
+              "absent_subjects": [],
+              "merge_parents": [],
+              "environment": {
+                "runtime.python": "3.14.10",
+                "runtime.implementation": "CPython",
+                "runtime.system": "Linux",
+                "runtime.machine": "x86_64",
+                "declared.agy": "not used",
+                "declared.network": "offline publish check",
+                "declared.runtime": "node>=24.9.0 (local 26.15.1; CI 24.24.0)"
+              }
+            },
+            "checked_at": "2026-12-18T09:35:27.719449+00:00",
+            "revalidated_at": "2026-12-18T09:35:27.719450+00:00",
+            "reason": "needs real execution: no current evidence"
+          }
+        }
+      },
+      "feedback": [
+        {
+          "id": "F147",
+          "text": "Node 24 test invocation uses test/*.test.js",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-111/ci-run.txt",
+          "evidence_sha256": "d8e37761f0788d7fcddd014794c08152241b13369574a725828506387cd94bfe",
+          "recorded_at": "2026-12-18T09:35:27.719501+00:00"
+        },
+        {
+          "id": "F148",
+          "text": "CI syntax checks cover lib/acp.js and fake-agy-acp",
+          "disposition": "resolved",
+          "evidence": ".github/workflows/ci.yml",
+          "evidence_sha256": "67e7bb4d6db42c406869dff8307342df7e62446324133478cc1e532d1c8a61d1",
+          "recorded_at": "2026-12-18T09:35:27.719538+00:00"
+        },
+        {
+          "id": "F149",
+          "text": "verify-publish tolerates npm pack output shapes",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-111/local-checks.txt",
+          "evidence_sha256": "d2dbb04bdd7ee8fc6d8b7e3e6d9a47e9a7678254b11b287882e447bbd79ad2eb",
+          "recorded_at": "2026-12-18T09:35:27.719572+00:00"
+        },
+        {
+          "id": "F150",
+          "text": "CI green on main at 8bbd0bf",
+          "disposition": "resolved",
+          "evidence": "evidence/INT-111/ci-run.txt",
+          "evidence_sha256": "d8e37761f0788d7fcddd014794c08152241b13369574a725828506387cd94bfe",
+          "recorded_at": "2026-12-18T09:35:27.719605+00:00"
+        }
+      ],
       "iterations": [],
-      "state_history": [],
-      "revision": 0,
-      "created_at": "2026-12-18T09:32:27.456971+00:00"
+      "state_history": [
+        {
+          "from": "captured",
+          "to": "delivered",
+          "reason": "flow completed current-version proofs",
+          "at": "2026-12-18T09:35:27.721760+00:00"
+        }
+      ],
+      "revision": 14,
+      "created_at": "2026-12-18T09:32:27.456971+00:00",
+      "artifact_versions": {
+        "spec": [
+          {
+            "path": "spec/INT-111.md",
+            "sha256": "06513565f11ee00180f7a9a68b10f0ce3275faec2da72303ebcb1a518bda1a7f",
+            "attached_at": "2026-12-18T09:35:23.756025+00:00"
+          }
+        ],
+        "plan": [
+          {
+            "path": "plans/INT-111.md",
+            "sha256": "2f87e9bcc29ecc932ab85213c878f6de3fc8361adbc677a9834005c717a0a3e3",
+            "attached_at": "2026-12-18T09:35:23.756185+00:00"
+          },
+          {
+            "path": "plans/INT-111.md",
+            "sha256": "7c74ae18d1bb1a23ac4f3520027d6103dc61b215925f430114832b210af0db1a",
+            "attached_at": "2026-12-18T09:35:27.617930+00:00"
+          }
+        ],
+        "delivery": [
+          {
+            "path": "delivery/INT-111.md",
+            "sha256": "c2f5225196dd6b5c803d217ca6196c15e40bac7b5909e2bc9e45326a7a281c48",
+            "attached_at": "2026-12-18T09:35:23.756364+00:00"
+          }
+        ],
+        "feedback": [
+          {
+            "path": "feedback/INT-111.md",
+            "sha256": "709cfd4928cc4d476a185233b54a4940d6e7f1b79c52b94b0612f72854f47f29",
+            "attached_at": "2026-12-18T09:35:23.756563+00:00"
+          }
+        ]
+      },
+      "claim_history": [
+        {
+          "claim_id": "a973298e61b44333ba10b780b11e2990",
+          "owner": "dsh-agent (lead)",
+          "pid": 564755,
+          "acquired_at": "2026-12-18T09:35:23.755855+00:00",
+          "expires_at": "2026-12-18T09:50:23.755855+00:00",
+          "outcome": "preflight-failed"
+        },
+        {
+          "claim_id": "04c3d41d724e4ea4ab811f30e2b46bed",
+          "owner": "dsh-agent (lead)",
+          "pid": 564777,
+          "acquired_at": "2026-12-18T09:35:27.617408+00:00",
+          "expires_at": "2026-12-18T09:50:27.617408+00:00",
+          "outcome": "completed"
+        }
+      ],
+      "execution_history": [
+        {
+          "run_id": "fc778f145b72437ba17b0f4b77090c49",
+          "intent_id": "INT-111",
+          "proof_name": "ci-fix-checks",
+          "kind": "code",
+          "requirements": [
+            "R147",
+            "R148"
+          ],
+          "path": "evidence/INT-111/ci-fix-checks-1-1.json",
+          "proof_sha256": "246203f93c4b3910ad427181acf34cf1ec8737c9a399e7f64ca06d1f75b95178",
+          "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+          "contract_sha256": "0506371d8bf96971c4a78ebac2a95d4d7bdd24e2472abda532bcb4672e2925c9",
+          "contract": {
+            "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+            "requirements": [
+              "R147",
+              "R148"
+            ],
+            "subjects": [
+              ".github/workflows/ci.yml",
+              "README.md",
+              "README.zh.md",
+              "cordis.patch.yml",
+              "delivery/INT-111.md",
+              "evidence/INT-111/ci-run.txt",
+              "evidence/INT-111/local-checks.txt",
+              "feedback/INT-111.md",
+              "index.json",
+              "package.json",
+              "scripts/fake-agy-acp.mjs",
+              "scripts/fake-agy.mjs",
+              "scripts/parse-json-prefix.mjs",
+              "scripts/prepare-test-runtime.mjs",
+              "scripts/provider-e2e.mjs",
+              "scripts/scan-secrets.mjs",
+              "scripts/verify-publish.mjs",
+              "task111.json",
+              "test/acp.test.js",
+              "test/events.test.js",
+              "test/index.test.js",
+              "test/manifest.test.js",
+              "test/run.test.js",
+              "test/verify-publish.test.js",
+              "test/wiring.test.js"
+            ],
+            "absent_subjects": [],
+            "merge_parents": [],
+            "spec": "spec/INT-111.md",
+            "declared_environment": {
+              "agy": "not used",
+              "network": "offline publish check",
+              "runtime": "node>=24.9.0 (local 26.15.1; CI 24.24.0)"
+            }
+          },
+          "exit_code": 0,
+          "inputs_unchanged": true,
+          "started_at": "2026-12-18T09:35:27.642555+00:00",
+          "finished_at": "2026-12-18T09:35:27.705451+00:00",
+          "runner": "project_chain.flow",
+          "recorded_at": "2026-12-18T09:35:27.710864+00:00",
+          "status": "registered",
+          "resolution": {
+            "kind": "registered",
+            "evidence_path": "evidence/INT-111/ci-fix-checks-1-1.json",
+            "reason": "registered or superseded by a successful flow",
+            "at": "2026-12-18T09:35:27.719458+00:00"
+          }
+        }
+      ],
+      "pending_executions": [],
+      "transitioned_at": "2026-12-18T09:35:27.721762+00:00"
     }
   }
 }

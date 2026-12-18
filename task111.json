@@ -1,0 +1,114 @@
+{
+  "protocol": "scoped-v1",
+  "intent": {
+    "id": "INT-111",
+    "title": "Make the CI test invocation work on Node 24",
+    "request": "CI 从 INT-107 起一直失败：node --test test/ 在 CI 的 Node 24 上被当成模块路径（MODULE_NOT_FOUND）。改用显式测试文件 glob，补齐 lib/acp.js 与 scripts/fake-agy-acp.mjs 的语法检查，并同步 README 的验证命令。",
+    "owner": "dsh-agent (lead)",
+    "requirements": {
+      "R147": "the ci workflow runs node --test test/*.test.js and node --check covers lib/acp.js and scripts/fake-agy-acp.mjs; the workflow run for the fix commit is green",
+      "R148": "README.md and README.zh.md verification commands use node --test test/*.test.js"
+    }
+  },
+  "artifacts": {
+    "spec": "spec/INT-111.md",
+    "plan": "plans/INT-111.md",
+    "delivery": "delivery/INT-111.md",
+    "feedback": "feedback/INT-111.md"
+  },
+  "proofs": [
+    {
+      "name": "ci-fix-checks",
+      "kind": "code",
+      "command": "node scripts/scan-secrets.mjs && node --test test/*.test.js && sh -c 'npm_config_cache=.scratch/npm-cache node scripts/verify-publish.mjs --offline'",
+      "subjects": [
+        ".github/workflows/ci.yml",
+        "README.md",
+        "README.zh.md",
+        "scripts/verify-publish.mjs",
+        "scripts/parse-json-prefix.mjs",
+        "test/verify-publish.test.js",
+        "test/events.test.js",
+        "test/run.test.js",
+        "test/index.test.js",
+        "test/manifest.test.js",
+        "test/wiring.test.js",
+        "test/acp.test.js",
+        "test/events.test.js",
+        "package.json",
+        "index.json",
+        "cordis.patch.yml",
+        "scripts/scan-secrets.mjs",
+        "scripts/prepare-test-runtime.mjs",
+        "scripts/fake-agy.mjs",
+        "scripts/fake-agy-acp.mjs",
+        "scripts/provider-e2e.mjs",
+        "evidence/INT-111/ci-run.txt",
+        "evidence/INT-111/local-checks.txt",
+        "delivery/INT-111.md",
+        "feedback/INT-111.md",
+        "task111.json"
+      ],
+      "spec": true,
+      "environment": {
+        "runtime": "node>=24.9.0 (local 26.15.1; CI 24.24.0)",
+        "network": "offline publish check",
+        "agy": "not used"
+      },
+      "requirements": [
+        "R147",
+        "R148"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    "evidence/INT-111/",
+    "task111.json",
+    ".github/workflows/ci.yml",
+    "README.md",
+    "README.zh.md",
+    "scripts/verify-publish.mjs",
+    "scripts/parse-json-prefix.mjs",
+    "test/verify-publish.test.js",
+    "spec/INT-111.md",
+    "plans/INT-111.md",
+    "delivery/INT-111.md",
+    "feedback/INT-111.md",
+    "intent/INT-111/intent.md",
+    "intent/index.json",
+    "sdlc-project.json"
+  ],
+  "feedback": [
+    {
+      "id": "F147",
+      "text": "Node 24 test invocation uses test/*.test.js",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-111/ci-run.txt"
+    },
+    {
+      "id": "F148",
+      "text": "CI syntax checks cover lib/acp.js and fake-agy-acp",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": ".github/workflows/ci.yml"
+    },
+    {
+      "id": "F149",
+      "text": "verify-publish tolerates npm pack output shapes",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-111/local-checks.txt"
+    },
+    {
+      "id": "F150",
+      "text": "CI green on main at 8bbd0bf",
+      "disposition": "resolved",
+      "owner": "lead",
+      "evidence": "evidence/INT-111/ci-run.txt"
+    }
+  ],
+  "to": "delivered",
+  "retries": 0,
+  "claim_ttl": 900
+}

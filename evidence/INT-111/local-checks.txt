@@ -1,0 +1,12 @@
+== local tests ==
+ℹ tests 47
+ℹ pass 47
+ℹ fail 0
+
+== verify-publish (offline) ==
+  ok   tarball ships the runtime files and nothing accidental — 19 files, 30.1 KiB
+
+verify-publish: all checks passed
+
+== scan-secrets ==
+scan-secrets: 0 total (0 report-only in receipts), 0 new, 0 baseline entries gone, 0 large file(s) skipped
