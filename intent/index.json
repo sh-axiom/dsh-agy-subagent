@@ -13,7 +13,7 @@
   },
   "overview": "intent.md",
   "created_at": "2026-11-29T11:43:18.428431+00:00",
-  "revision": 72,
+  "revision": 73,
   "claims": {},
   "intents": {
     "INT-100": {
@@ -5111,7 +5111,7 @@
         "R136": "P2: package metadata gains repository, locale covers 8 languages, and ACP conversation persistence is measured and documented",
         "R137": "P3: agent, thoughtLevel, mcpServers and mode=default are exposed, mapped to CLI flags/ACP calls, and covered by tests"
       },
-      "state": "delivered",
+      "state": "closed",
       "acceptance_scope": "technical",
       "user_acceptance": "UNVERIFIED",
       "release_status": "NOT_RELEASED",
@@ -5741,9 +5741,15 @@
           "to": "delivered",
           "reason": "flow completed current-version proofs",
           "at": "2026-12-18T08:25:48.225416+00:00"
+        },
+        {
+          "from": "delivered",
+          "to": "closed",
+          "reason": "project transition",
+          "at": "2026-12-18T08:25:56.113525+00:00"
         }
       ],
-      "revision": 15,
+      "revision": 16,
       "created_at": "2026-12-18T08:25:10.232095+00:00",
       "artifact_versions": {
         "spec": [
@@ -5859,7 +5865,7 @@
         }
       ],
       "pending_executions": [],
-      "transitioned_at": "2026-12-18T08:25:48.225419+00:00",
+      "transitioned_at": "2026-12-18T08:25:56.113534+00:00",
       "claim_history": [
         {
           "claim_id": "bde1ed03a25d4533a76850f996731529",
@@ -5869,7 +5875,12 @@
           "expires_at": "2026-12-18T08:40:48.125974+00:00",
           "outcome": "completed"
         }
-      ]
+      ],
+      "closed_feedback_snapshot": {
+        "path": "feedback/INT-108.md",
+        "document_sha256": "e28ed332b6b30780ef6656f289b2bedf03d34643fe11867b505a01f5cdecc5fb",
+        "dispositions_sha256": "b66ed92217d001b3f6874dc9859a4ad395f23b406d7108ca290a05a737ae7d37"
+      }
     }
   }
 }
